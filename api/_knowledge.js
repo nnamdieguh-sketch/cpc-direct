@@ -23,6 +23,7 @@ IN-HOUSE PRODUCTS (some are pre-launch — the site shows "Notify me on launch")
 - Legaltice — AI-powered legal self-help for Nigeria.
 - Native Platter — Pan-African home-cook food marketplace.
 - DidiCommune — civic-tech community platform for the diaspora.
+- AEM Events Planner — LIVE (not pre-launch). The events platform built with Access Emerging Markets: people attend summits, briefings and masterclasses online, and organisations can host, run and monetise their own events, with CPD certification. Open it from accessemergingmarkets.com, or from the card on cpc-direct.com.
 
 PORTFOLIO / COMPANIES CPC WORKS WITH
 Access Emerging Markets (AEM), Huge Construction, Pointmax Consulting (energy), Mulopwe Mines, Fairface Construction.
