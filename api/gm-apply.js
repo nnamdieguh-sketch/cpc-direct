@@ -1,4 +1,4 @@
-// Operations Manager application intake for CPC Direct.
+// General Manager application intake for CPC Direct.
 // Everything happens on the site: the page collects the candidate's details,
 // written answers and an in-browser voice recording, then this function runs an
 // automated first-pass review on the written answers and emails the founder the
@@ -19,7 +19,7 @@ module.exports.config = { maxDuration: 60 };
 
 const MODEL = 'claude-opus-4-8'; // deep first-pass; hiring is low-volume, high-stakes
 
-const RUBRIC = `You are the automated first-pass reviewer for the Operations Manager role at CPC Direct, a digital business-development company based in Abuja, Nigeria (it builds ventures and delivers digital services — automation, product build, advisory — including work with Access Emerging Markets). The Operations Manager runs the day-to-day of every CPC Direct app and service, must take the business to profitable by month 13, runs a lean systems-driven operation (much of the routine work is handled by software rather than people), builds a small team behind them, works from home, and is the confident, articulate face of the company. The founder intends to step back over about two years.
+const RUBRIC = `You are the automated first-pass reviewer for the General Manager role at CPC Direct, a digital business-development company based in Abuja, Nigeria (it builds ventures and delivers digital services — automation, product build, advisory — including work with Access Emerging Markets). The General Manager runs the day-to-day of every CPC Direct app and service, must take the business to profitable by month 13, runs a lean systems-driven operation (much of the routine work is handled by software rather than people), builds a small team behind them, works from home, and is the confident, articulate face of the company. The founder intends to step back over about two years.
 
 This is a CRITICAL hire and most applicants will not be a fit. Score the WRITTEN answers only. A separate voice recording lets the founder judge diction — do NOT comment on speech or accent. Score each dimension 1-10 and be STRICT and calibrated: 5 is an average applicant, 7 is clearly good, 9-10 is exceptional and rare. Do NOT inflate — a thin, vague or generic answer scores low (1-3). The "about you" answers are context only; score the task questions.
 - Strategy: clarity and realism of the growth / first-90-days plan, and prioritisation — including what they would deliberately NOT do. (Q2)
@@ -230,7 +230,7 @@ module.exports = async (req, res) => {
     body: JSON.stringify({
       from,
       to,
-      subject: `Ops Manager application — ${app.name}${tag}`,
+      subject: `GM application — ${app.name}${tag}`,
       reply_to: /@/.test(app.contact) ? app.contact : undefined,
       text,
       attachments,
