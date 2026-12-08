@@ -266,6 +266,9 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 
 
 /* ═══ PORTFOLIO TABS ═══ */
+.port-note{font-size:0.9rem;color:var(--muted);line-height:1.7;margin:28px 0 -16px}
+.port-note-link{background:none;border:none;padding:0;font-family:var(--body);font-size:inherit;color:var(--teal);font-weight:600;cursor:pointer}
+.port-note-link:hover{text-decoration:underline}
 .port-tabs{display:flex;gap:8px;margin-top:44px;border-bottom:1px solid var(--border);padding-bottom:0}
 .port-tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--head);font-size:0.82rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:12px 20px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px}
 .port-tab:hover{color:var(--white)}
@@ -731,6 +734,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
   </div>
 
   <div class="port-group" id="pgroup-apps">
+    <p class="port-note">Several of these are still in pilot. Interested in one of them for your own business? <button class="port-note-link" onclick="openNotify('')">Tell us and we'll be in touch →</button></p>
     <div class="port-grid">
       <!-- AEM Events Planner -->
       <div class="port-card">
@@ -931,8 +935,8 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
     <button class="moc" onclick="closeNotify()">×</button>
     <div id="nfw">
       <div class="mtag">Early Access</div>
-      <h3>Join the Launch Waitlist</h3>
-      <p class="mo-sub">Sign up and we'll notify you the moment <strong id="pname" style="color:var(--gold)"></strong> launches — with a special founding member offer.</p>
+      <h3>Tell us you are interested</h3>
+      <p class="mo-sub">Let us know which of <strong id="pname" style="color:var(--gold)"></strong> interests you and we will be in touch when it opens up.</p>
       <div class="nfi"><label>Full Name</label><input type="text" id="nn" placeholder="Your full name"/></div>
       <div class="nfi"><label>Email Address</label><input type="email" id="ne" placeholder="you@example.com"/></div>
       <div class="nfi"><label>Product</label>
@@ -945,7 +949,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
         </select>
       </div>
       <div id="nerr" style="display:none;color:#F56D6D;font-size:0.84rem;line-height:1.6;margin-bottom:12px"></div>
-      <button class="nsub" id="nsb" onclick="submitNotify()">Get early access →</button>
+      <button class="nsub" id="nsb" onclick="submitNotify()">Send →</button>
     </div>
     <div class="mo-suc" id="nsuc">
       <div class="tk">✅</div>
@@ -1035,7 +1039,7 @@ function showPortTab(t){
   document.getElementById('ptab-apps').classList.toggle('active', t==='apps');
   document.getElementById('ptab-sites').classList.toggle('active', t==='sites');
 }
-function openNotify(p){document.getElementById('pname').textContent=p;document.getElementById('np').value=p;document.getElementById('nfw').style.display='block';document.getElementById('nsuc').style.display='none';document.getElementById('notifyModal').classList.add('open');document.body.style.overflow='hidden'}
+function openNotify(p){document.getElementById('pname').textContent=p||'our products';if(p)document.getElementById('np').value=p;document.getElementById('nfw').style.display='block';document.getElementById('nsuc').style.display='none';document.getElementById('notifyModal').classList.add('open');document.body.style.overflow='hidden'}
 function closeNotify(){document.getElementById('notifyModal').classList.remove('open');document.body.style.overflow=''}
 document.getElementById('notifyModal').addEventListener('click',function(e){if(e.target===this)closeNotify()});
 
@@ -1064,7 +1068,7 @@ async function submitNotify(){
   }catch(err){
     showLeadErr('nerr',err.message);
   }finally{
-    b.textContent='Get early access →';b.disabled=false;
+    b.textContent='Send →';b.disabled=false;
   }
 }
 
