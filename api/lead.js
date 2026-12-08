@@ -27,7 +27,7 @@ const FALLBACK_SHEET = 'https://script.google.com/macros/s/AKfycbwGjO_HZRxeSJSiU
 
 // Fields we accept, per lead type. Anything else is ignored.
 const FIELDS = {
-  ideaforge: ['name', 'email', 'phone', 'country', 'ideaName', 'problem', 'customer', 'stage', 'need', 'extra'],
+  ideaforge: ['sector', 'name', 'email', 'phone', 'country', 'ideaName', 'problem', 'customer', 'stage', 'need', 'extra'],
   waitlist: ['name', 'email', 'product'],
 };
 
@@ -92,8 +92,9 @@ module.exports = async (req, res) => {
   if (rk && to.length) {
     const title = type === 'waitlist'
       ? `Waitlist — ${lead.product || 'product'} — ${lead.name}`
-      : `IdeaForge — ${lead.name}`;
+      : `Enquiry${lead.sector ? ' — ' + lead.sector : ''} — ${lead.name}`;
     let text = `NEW LEAD (${type})\n\nName: ${lead.name}\nEmail: ${lead.email}\n`;
+    if (lead.sector) text += `Sector: ${lead.sector}\n`;
     if (lead.phone) text += `Phone: ${lead.phone}\n`;
     if (lead.country) text += `Country: ${lead.country}\n`;
     if (lead.product) text += `Product: ${lead.product}\n`;
