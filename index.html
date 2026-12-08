@@ -53,7 +53,7 @@ section{padding:96px 52px}
 .h-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(224,155,26,0.08);border:1px solid rgba(224,155,26,0.2);border-radius:100px;padding:6px 14px 6px 8px;font-size:0.72rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;width:fit-content}
 .pdot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(0.65);opacity:0.4}}
-.hero h1{font-family:var(--head);font-size:clamp(2.6rem,6.5vw,6rem);font-weight:800;line-height:0.95;letter-spacing:-0.035em;max-width:780px}
+.hero h1{font-family:var(--head);font-size:clamp(1.9rem,4.4vw,3.7rem);font-weight:800;line-height:1.12;letter-spacing:-0.035em;max-width:900px}
 .hero h1 .ac{color:var(--gold);display:block}
 .h-note{margin-top:14px;font-size:0.9rem;color:var(--teal);font-weight:500;max-width:520px;line-height:1.6}
 .h-sub{margin-top:28px;font-size:1.1rem;font-weight:400;color:var(--muted);max-width:500px;line-height:1.75}
@@ -232,7 +232,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
   .nav-toggle{display:flex}
   section{padding:64px 20px}
   .hero{padding:100px 20px 60px;min-height:auto}
-  .hero h1{font-size:2.6rem;line-height:1.0}
+  .hero h1{font-size:1.9rem;line-height:1.15}
   .h-sub{font-size:1rem}
   .h-ctas{flex-direction:column;gap:12px}
   .btn-g,.btn-o{width:100%;text-align:center;padding:14px 20px}
@@ -480,7 +480,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
   <div class="hg1"></div><div class="hg2"></div><div class="hgrid"></div>
   <div class="hi">
     <div class="h-pill"><div class="pdot"></div>Automation for Nigerian Businesses</div>
-    <h1>Add automation<br>to your business.<br><span class="ac">Spend less running it.</span></h1>
+    <h1>Automation that grows your business,<br>saves money <span class="ac">and creates efficiency.</span></h1>
     <p class="h-sub">The repetitive work — bookings, quotes, invoices, follow-ups, compliance paperwork — eats hours your staff should be spending on customers. We build the automation that handles it, then either train your people to run it, or run it for you from our base.</p>
     <p class="h-note">Working with hotels, law firms, estate agents and growing businesses across Abuja.</p>
     <div class="h-ctas">
@@ -582,167 +582,16 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 <section class="port-bg" id="portfolio">
   <div class="eyebrow">Our Work</div>
   <div class="sec-title">What We've Built</div>
-  <p class="sec-sub">From mobile apps to institutional websites — every product and platform below was designed, built, and deployed by CPC Direct Ventures Ltd.</p>
+  <p class="sec-sub">Every website, platform and app below was designed, built and deployed by us — for clients, and for ourselves. It is the same team that would build yours.</p>
 
   <!-- PORTFOLIO TABS -->
   <div class="port-tabs" id="products">
-    <button class="port-tab active" id="ptab-apps" onclick="showPortTab('apps')">📱 Apps <span class="tab-count">4</span></button>
-    <button class="port-tab" id="ptab-sites" onclick="showPortTab('sites')">🌐 Websites <span class="tab-count">6</span></button>
+    <button class="port-tab active" id="ptab-sites" onclick="showPortTab('sites')">🌐 Websites &amp; Platforms <span class="tab-count">6</span></button>
+    <button class="port-tab" id="ptab-apps" onclick="showPortTab('apps')">📱 Apps <span class="tab-count">6</span></button>
   </div>
 
   <!-- APPS -->
-  <div class="port-group active" id="pgroup-apps">
-    <div class="port-grid">
-
-      <!-- Taxplify -->
-      <div class="port-card">
-        <div class="port-preview">
-          <div class="port-browser">
-            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
-            <div class="port-browser-bar"><div class="port-browser-url">taxplify.app</div></div>
-          </div>
-          <div style="background:linear-gradient(135deg,#080C1A 0%,#0E1428 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-size:9px;color:#E09B1A;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
-            <div style="font-size:20px;font-weight:800;color:#E09B1A;font-family:var(--head);margin-bottom:4px">Tax<span style="color:#fff">plify</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Nigeria's tax filing, made simple</div>
-            <div style="display:flex;gap:8px">
-              <div style="flex:1;background:#E09B1A;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">I'm an individual — file now</div>
-              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I run a business — file SME</div>
-            </div>
-          </div>
-        </div>
-        <div class="port-info">
-          <div class="port-info-top"><div class="port-name">Taxplify</div><div class="port-status" style="background:rgba(224,155,26,0.1);color:var(--gold);border:1px solid rgba(224,155,26,0.2)">In pilot</div></div>
-          <div class="port-desc">Nigeria's most accessible tax filing platform — 2026 Tax Reform Act compliant, available in 5 Nigerian languages.</div>
-          <div class="port-footer"><div class="port-tags"><span class="port-tag">Fintech</span><span class="port-tag">Compliance</span><span class="port-tag">PWA</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('Taxplify')">Join the pilot waitlist →</button></div>
-        </div>
-      </div>
-
-      <!-- Legaltice -->
-      <div class="port-card">
-        <div class="port-preview">
-          <div class="port-browser">
-            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
-            <div class="port-browser-bar"><div class="port-browser-url">legaltice.com</div></div>
-          </div>
-          <div style="background:linear-gradient(135deg,#050f05 0%,#0a1a0a 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-size:9px;color:#2d8a2d;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
-            <div style="font-size:20px;font-weight:800;color:#2d8a2d;font-family:var(--head);margin-bottom:4px">Legal<span style="color:#fff">tice</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Know your rights. Nigerian law made simple</div>
-            <div style="display:flex;gap:8px">
-              <div style="flex:1;background:#2d8a2d;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Know my rights</div>
-              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Generate a document</div>
-            </div>
-          </div>
-        </div>
-        <div class="port-info">
-          <div class="port-info-top"><div class="port-name">Legaltice</div><div class="port-status" style="background:rgba(224,155,26,0.1);color:var(--gold);border:1px solid rgba(224,155,26,0.2)">In pilot</div></div>
-          <div class="port-desc">Nigeria's legal information and self-help platform. Know your rights, generate legal documents, connect with qualified lawyers.</div>
-          <div class="port-footer"><div class="port-tags"><span class="port-tag">Legal</span><span class="port-tag">Self-Help</span><span class="port-tag">AI-Powered</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('Legaltice')">Join the pilot waitlist →</button></div>
-        </div>
-      </div>
-
-      <!-- Native Platter -->
-      <div class="port-card">
-        <div class="port-preview">
-          <div class="port-browser">
-            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
-            <div class="port-browser-bar"><div class="port-browser-url">nativeplatter.com</div></div>
-          </div>
-          <div style="background:linear-gradient(135deg,#1a0f05 0%,#2d1a08 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-size:9px;color:#c8860a;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
-            <div style="font-size:20px;font-weight:800;color:#2d6a2d;font-family:var(--head);margin-bottom:4px">Native Platter</div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Home food away from home</div>
-            <div style="display:flex;gap:8px">
-              <div style="flex:1;background:#2d6a2d;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I'm hungry — find a cook</div>
-              <div style="flex:1;background:#c8860a;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I cook — open kitchen</div>
-            </div>
-          </div>
-        </div>
-        <div class="port-info">
-          <div class="port-info-top"><div class="port-name">Native Platter</div><div class="port-status" style="background:rgba(224,155,26,0.1);color:var(--gold);border:1px solid rgba(224,155,26,0.2)">In pilot</div></div>
-          <div class="port-desc">Pan-African home cook marketplace connecting African travellers with authentic home cooks globally.</div>
-          <div class="port-footer"><div class="port-tags"><span class="port-tag">Pan-African</span><span class="port-tag">Marketplace</span><span class="port-tag">Food</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('Native Platter')">Join the pilot waitlist →</button></div>
-        </div>
-      </div>
-
-      <!-- DidiCommune -->
-      <div class="port-card">
-        <div class="port-preview">
-          <div class="port-browser">
-            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
-            <div class="port-browser-bar"><div class="port-browser-url">didicommune.com</div></div>
-          </div>
-          <div style="background:linear-gradient(135deg,#080C1A 0%,#0d1535 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-size:9px;color:#4D9EF5;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
-            <div style="font-size:20px;font-weight:800;color:#4D9EF5;font-family:var(--head);margin-bottom:4px">Didi<span style="color:#fff">Commune</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Connecting communities that matter</div>
-            <div style="display:flex;gap:8px">
-              <div style="flex:1;background:#4D9EF5;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">I'm diaspora — fund home</div>
-              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Track a project</div>
-            </div>
-          </div>
-        </div>
-        <div class="port-info">
-          <div class="port-info-top"><div class="port-name">DidiCommune</div><div class="port-status" style="background:rgba(224,155,26,0.1);color:var(--gold);border:1px solid rgba(224,155,26,0.2)">In pilot</div></div>
-          <div class="port-desc">Civic platform connecting Nigerian home communities, diaspora, and elected representatives for transparent project funding.</div>
-          <div class="port-footer"><div class="port-tags"><span class="port-tag">Civic Tech</span><span class="port-tag">Diaspora</span><span class="port-tag">Community</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('DidiCommune')">Join the pilot waitlist →</button></div>
-        </div>
-      </div>
-
-      <!-- PlotAHouse -->
-      <div class="port-card">
-        <div class="port-preview">
-          <div class="port-browser">
-            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
-            <div class="port-browser-bar"><div class="port-browser-url">plotahouse.com</div></div>
-          </div>
-          <div style="background:linear-gradient(135deg,#0d1a0d 0%,#1a2e0d 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-size:9px;color:#7DC95E;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Design your future home</div>
-            <div style="font-size:20px;font-weight:800;color:#7DC95E;font-family:var(--head);margin-bottom:4px">Plot<span style="color:#fff">AHouse</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Your home. Designed in minutes.</div>
-            <div style="display:flex;gap:8px">
-              <div style="flex:1;background:#7DC95E;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#0d1a0d">Design my home</div>
-              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">See examples</div>
-            </div>
-          </div>
-        </div>
-        <div class="port-info">
-          <div class="port-info-top"><div class="port-name">PlotAHouse</div><div class="port-status" style="background:rgba(224,155,26,0.1);color:var(--gold);border:1px solid rgba(224,155,26,0.2)">In pilot</div></div>
-          <div class="port-desc">Your home. Designed in minutes. AI-powered home design for diaspora builders and Nigerian estate developers.</div>
-          <div class="port-footer"><div class="port-tags"><span class="port-tag">PropTech</span><span class="port-tag">AI Design</span><span class="port-tag">Diaspora</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('PlotAHouse')">Join the pilot waitlist →</button></div>
-        </div>
-      </div>
-
-      <!-- AEM Events Planner -->
-      <div class="port-card">
-        <div class="port-preview">
-          <div class="port-browser">
-            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
-            <div class="port-browser-bar"><div class="port-browser-url">accessemergingmarkets.com</div></div>
-          </div>
-          <div style="background:linear-gradient(135deg,#080C1A 0%,#08201c 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-size:9px;color:#00C4A0;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
-            <div style="font-size:20px;font-weight:800;color:#00C4A0;font-family:var(--head);margin-bottom:4px">AEM<span style="color:#fff"> Events</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Summits, briefings and masterclasses — online</div>
-            <div style="display:flex;gap:8px">
-              <div style="flex:1;background:#00C4A0;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">Browse events</div>
-              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Host your own</div>
-            </div>
-          </div>
-        </div>
-        <div class="port-info">
-          <div class="port-info-top"><div class="port-name">AEM Events Planner</div><div class="port-status" style="background:rgba(0,196,160,0.1);color:var(--teal);border:1px solid rgba(0,196,160,0.25)">Live</div></div>
-          <div class="port-desc">Events platform for Africa's infrastructure community — attend summits and briefings, or host, run and monetise your own events online, with CPD certification.</div>
-          <div class="port-footer"><div class="port-tags"><span class="port-tag">Events</span><span class="port-tag">Platform</span><span class="port-tag">PWA</span></div><a class="port-link" href="https://www.accessemergingmarkets.com/?app=1" target="_blank" rel="noopener" style="text-decoration:none" onclick="event.stopPropagation()">Open the app →</a></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- WEBSITES -->
-  <div class="port-group" id="pgroup-sites">
+  <div class="port-group active" id="pgroup-sites">
     <div class="port-grid">
 
       <!-- AEM -->
@@ -878,6 +727,157 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
     </div>
   </div>
 
+  <div class="port-group" id="pgroup-apps">
+    <div class="port-grid">
+
+      <!-- Taxplify -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">taxplify.app</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#080C1A 0%,#0E1428 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#E09B1A;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
+            <div style="font-size:20px;font-weight:800;color:#E09B1A;font-family:var(--head);margin-bottom:4px">Tax<span style="color:#fff">plify</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Nigeria's tax filing, made simple</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#E09B1A;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">I'm an individual — file now</div>
+              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I run a business — file SME</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">Taxplify</div></div>
+          <div class="port-desc">Nigeria's most accessible tax filing platform — 2026 Tax Reform Act compliant, available in 5 Nigerian languages.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">Fintech</span><span class="port-tag">Compliance</span><span class="port-tag">PWA</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('Taxplify')">Get early access →</button></div>
+        </div>
+      </div>
+
+      <!-- Legaltice -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">legaltice.com</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#050f05 0%,#0a1a0a 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#2d8a2d;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
+            <div style="font-size:20px;font-weight:800;color:#2d8a2d;font-family:var(--head);margin-bottom:4px">Legal<span style="color:#fff">tice</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Know your rights. Nigerian law made simple</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#2d8a2d;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Know my rights</div>
+              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Generate a document</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">Legaltice</div></div>
+          <div class="port-desc">Nigeria's legal information and self-help platform. Know your rights, generate legal documents, connect with qualified lawyers.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">Legal</span><span class="port-tag">Self-Help</span><span class="port-tag">AI-Powered</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('Legaltice')">Get early access →</button></div>
+        </div>
+      </div>
+
+      <!-- Native Platter -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">nativeplatter.com</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#1a0f05 0%,#2d1a08 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#c8860a;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
+            <div style="font-size:20px;font-weight:800;color:#2d6a2d;font-family:var(--head);margin-bottom:4px">Native Platter</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Home food away from home</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#2d6a2d;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I'm hungry — find a cook</div>
+              <div style="flex:1;background:#c8860a;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I cook — open kitchen</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">Native Platter</div></div>
+          <div class="port-desc">Pan-African home cook marketplace connecting African travellers with authentic home cooks globally.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">Pan-African</span><span class="port-tag">Marketplace</span><span class="port-tag">Food</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('Native Platter')">Get early access →</button></div>
+        </div>
+      </div>
+
+      <!-- DidiCommune -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">didicommune.com</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#080C1A 0%,#0d1535 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#4D9EF5;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
+            <div style="font-size:20px;font-weight:800;color:#4D9EF5;font-family:var(--head);margin-bottom:4px">Didi<span style="color:#fff">Commune</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Connecting communities that matter</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#4D9EF5;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">I'm diaspora — fund home</div>
+              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Track a project</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">DidiCommune</div></div>
+          <div class="port-desc">Civic platform connecting Nigerian home communities, diaspora, and elected representatives for transparent project funding.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">Civic Tech</span><span class="port-tag">Diaspora</span><span class="port-tag">Community</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('DidiCommune')">Get early access →</button></div>
+        </div>
+      </div>
+
+      <!-- PlotAHouse -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">plotahouse.com</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#0d1a0d 0%,#1a2e0d 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#7DC95E;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Design your future home</div>
+            <div style="font-size:20px;font-weight:800;color:#7DC95E;font-family:var(--head);margin-bottom:4px">Plot<span style="color:#fff">AHouse</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Your home. Designed in minutes.</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#7DC95E;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#0d1a0d">Design my home</div>
+              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">See examples</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">PlotAHouse</div></div>
+          <div class="port-desc">Your home. Designed in minutes. AI-powered home design for diaspora builders and Nigerian estate developers.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">PropTech</span><span class="port-tag">AI Design</span><span class="port-tag">Diaspora</span></div><button class="port-link" style="background:none;border:none;font-family:var(--body);font-size:inherit;padding:0" onclick="event.stopPropagation();openNotify('PlotAHouse')">Get early access →</button></div>
+        </div>
+      </div>
+
+      <!-- AEM Events Planner -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">accessemergingmarkets.com</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#080C1A 0%,#08201c 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#00C4A0;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
+            <div style="font-size:20px;font-weight:800;color:#00C4A0;font-family:var(--head);margin-bottom:4px">AEM<span style="color:#fff"> Events</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Summits, briefings and masterclasses — online</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#00C4A0;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">Browse events</div>
+              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Host your own</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">AEM Events Planner</div><div class="port-status" style="background:rgba(0,196,160,0.1);color:var(--teal);border:1px solid rgba(0,196,160,0.25)">Live</div></div>
+          <div class="port-desc">Events platform for Africa's infrastructure community — attend summits and briefings, or host, run and monetise your own events online, with CPD certification.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">Events</span><span class="port-tag">Platform</span><span class="port-tag">PWA</span></div><a class="port-link" href="https://www.accessemergingmarkets.com/?app=1" target="_blank" rel="noopener" style="text-decoration:none" onclick="event.stopPropagation()">Open the app →</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WEBSITES -->
 </section>
 
 <section class="svbg" id="ideaforge">
@@ -942,7 +942,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
         </select>
       </div>
       <div id="nerr" style="display:none;color:#F56D6D;font-size:0.84rem;line-height:1.6;margin-bottom:12px"></div>
-      <button class="nsub" id="nsb" onclick="submitNotify()">Join the pilot waitlist →</button>
+      <button class="nsub" id="nsb" onclick="submitNotify()">Get early access →</button>
     </div>
     <div class="mo-suc" id="nsuc">
       <div class="tk">✅</div>
@@ -1061,7 +1061,7 @@ async function submitNotify(){
   }catch(err){
     showLeadErr('nerr',err.message);
   }finally{
-    b.textContent='Join the pilot waitlist →';b.disabled=false;
+    b.textContent='Get early access →';b.disabled=false;
   }
 }
 
