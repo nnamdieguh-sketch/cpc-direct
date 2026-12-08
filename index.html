@@ -969,6 +969,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           <option value="Taxplify">Taxplify — Tax Filing</option>
         </select>
       </div>
+      <div id="nerr" style="display:none;color:#F56D6D;font-size:0.84rem;line-height:1.6;margin-bottom:12px"></div>
       <button class="nsub" id="nsb" onclick="submitNotify()">Notify me on Launch →</button>
     </div>
     <div class="mo-suc" id="nsuc">
@@ -1029,6 +1030,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           </div>
         </div>
         <div class="fi"><label>Anything else?</label><textarea id="f-extra" placeholder="Links, competitors you've spotted, questions for us, or anything that will help us assess your idea..." style="min-height:70px"></textarea></div>
+        <div id="idea-err" style="display:none;color:#F56D6D;font-size:0.86rem;line-height:1.6;margin-bottom:14px"></div>
         <button class="sub-btn" id="idea-submit-btn" onclick="submitIdea()">Submit My Idea →</button>
         <p class="form-note">We never share your information with third parties. Every submission is treated with full confidentiality.</p>
       </div>
@@ -1043,7 +1045,6 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 </div>
 
 <script>
-var SHEET='https://script.google.com/macros/s/AKfycbwGjO_HZRxeSJSiUBpVd_Xv6rjkpkSgrllQUZex1o0mgFiTvW4IHC7CjH0hGaKR1hCacg/exec';
 
 function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open')}
 function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open')}
@@ -1060,34 +1061,53 @@ function openNotify(p){document.getElementById('pname').textContent=p;document.g
 function closeNotify(){document.getElementById('notifyModal').classList.remove('open');document.body.style.overflow=''}
 document.getElementById('notifyModal').addEventListener('click',function(e){if(e.target===this)closeNotify()});
 
-function submitNotify(){
+/* Lead capture goes through /api/lead, which writes to the Google Sheet AND
+   emails a copy. Unlike the old no-cors call, this one knows whether the lead
+   was actually saved — so a failure is shown instead of a false "success". */
+async function postLead(payload){
+  var r = await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  var d={}; try{ d=await r.json(); }catch(_){}
+  if(!r.ok || !d.ok) throw new Error((d&&d.error)||'We could not save your details just now. Please try again.');
+  return d;
+}
+function showLeadErr(id,msg){ var e=document.getElementById(id); if(e){ e.textContent=msg; e.style.display='block'; } }
+function hideLeadErr(id){ var e=document.getElementById(id); if(e) e.style.display='none'; }
+
+async function submitNotify(){
   var n=document.getElementById('nn').value.trim(),e=document.getElementById('ne').value.trim(),p=document.getElementById('np').value;
-  if(!n||!e){alert('Please enter your name and email.');return}
+  hideLeadErr('nerr');
+  if(!n||!e){showLeadErr('nerr','Please enter your name and email.');return}
   var b=document.getElementById('nsb');b.textContent='Saving...';b.disabled=true;
-  var d=new FormData();d.append('type','waitlist');d.append('name',n);d.append('email',e);d.append('product',p);d.append('date',new Date().toLocaleString());
-  fetch(SHEET,{method:'POST',body:d,mode:'no-cors'}).catch(function(){}).finally(function(){
+  try{
+    await postLead({type:'waitlist',name:n,email:e,product:p});
     document.getElementById('sp').textContent=p;
     document.getElementById('nfw').style.display='none';
     document.getElementById('nsuc').style.display='block';
-    b.textContent='Notify Me →';b.disabled=false;
-  });
+  }catch(err){
+    showLeadErr('nerr',err.message);
+  }finally{
+    b.textContent='Notify me on Launch →';b.disabled=false;
+  }
 }
 
-function submitIdea(){
+async function submitIdea(){
   var n=document.getElementById('f-name').value.trim(),e=document.getElementById('f-email').value.trim(),i=document.getElementById('f-idea').value.trim(),pr=document.getElementById('f-problem').value.trim(),cu=document.getElementById('f-customer').value.trim();
-  if(!n||!e||!i||!pr||!cu){alert('Please fill in all required fields marked with *.');return}
+  hideLeadErr('idea-err');
+  if(!n||!e||!i||!pr||!cu){showLeadErr('idea-err','Please fill in all required fields marked with *.');return}
   var b=document.getElementById('idea-submit-btn');b.textContent='Submitting...';b.disabled=true;
-  var d=new FormData();
-  d.append('type','ideaforge');d.append('name',n);d.append('email',e);
-  d.append('phone',document.getElementById('f-phone').value);d.append('country',document.getElementById('f-country').value);
-  d.append('ideaName',i);d.append('problem',pr);d.append('customer',cu);
-  d.append('stage',document.getElementById('f-stage').value);d.append('need',document.getElementById('f-need').value);
-  d.append('extra',document.getElementById('f-extra').value);d.append('date',new Date().toLocaleString());
-  fetch(SHEET,{method:'POST',body:d,mode:'no-cors'}).catch(function(){}).finally(function(){
+  try{
+    await postLead({type:'ideaforge',name:n,email:e,
+      phone:document.getElementById('f-phone').value,country:document.getElementById('f-country').value,
+      ideaName:i,problem:pr,customer:cu,
+      stage:document.getElementById('f-stage').value,need:document.getElementById('f-need').value,
+      extra:document.getElementById('f-extra').value});
     document.getElementById('idea-form-wrap').style.display='none';
     document.getElementById('idea-success').style.display='block';
+  }catch(err){
+    showLeadErr('idea-err',err.message);
+  }finally{
     b.textContent='Submit My Idea →';b.disabled=false;
-  });
+  }
 }
 
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePanel();closeNotify()}});
