@@ -80,7 +80,13 @@ module.exports = async (req, res) => {
       redirect: 'follow',          // Apps Script 302s to script.googleusercontent.com
     });
     sheetStatus = r.status;
-    sheetOk = r.ok;
+    // A 200 is not proof. Apps Script answers with {"status":"success"} when it
+    // has actually written the row, so require that rather than trusting the
+    // HTTP code — otherwise a script that errors internally still reads as OK.
+    let bodyText = '';
+    try { bodyText = (await r.text()).slice(0, 500); } catch (_) {}
+    sheetOk = r.ok && /"status"\s*:\s*"success"/i.test(bodyText);
+    if (r.ok && !sheetOk) sheetStatus = `200 but unexpected reply: ${bodyText.slice(0, 120) || '(empty)'}`;
   } catch (e) {
     sheetStatus = 'network error';
   }
