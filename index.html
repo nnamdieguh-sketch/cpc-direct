@@ -400,13 +400,13 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 .prev-taxplify p{font-size:8px;color:rgba(239,241,250,0.78);line-height:1.5}
 
 /* Engineering tool preview */
-.prev-cable{background:linear-gradient(135deg,#0a1628 0%,#0d2040 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center}
-.prev-cable .p-badge{font-size:7px;background:rgba(0,196,150,0.15);border:1px solid rgba(0,196,150,0.3);color:#00c496;padding:3px 8px;border-radius:100px;margin-bottom:10px;width:fit-content;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
-.prev-cable h3{font-size:16px;font-weight:800;color:#fff;line-height:1.1;font-family:var(--head);margin-bottom:6px}
-.prev-cable h3 span{color:#00c496}
-.prev-cable p{font-size:8px;color:rgba(255,255,255,0.45);line-height:1.5;margin-bottom:10px}
-.prev-cable .p-tags{display:flex;gap:4px}
-.prev-cable .p-tag{font-size:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);padding:2px 6px;border-radius:3px}
+.prev-engtool{background:linear-gradient(135deg,#0a1628 0%,#0d2040 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.prev-engtool .p-badge{font-size:7px;background:rgba(0,196,150,0.15);border:1px solid rgba(0,196,150,0.3);color:#00c496;padding:3px 8px;border-radius:100px;margin-bottom:10px;width:fit-content;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.prev-engtool h3{font-size:16px;font-weight:800;color:#fff;line-height:1.1;font-family:var(--head);margin-bottom:6px}
+.prev-engtool h3 span{color:#00c496}
+.prev-engtool p{font-size:8px;color:rgba(255,255,255,0.45);line-height:1.5;margin-bottom:10px}
+.prev-engtool .p-tags{display:flex;gap:4px}
+.prev-engtool .p-tag{font-size:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);padding:2px 6px;border-radius:3px}
 
 /* AEM preview */
 .prev-aem{background:linear-gradient(135deg,#0a0f1e 0%,#0d1535 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center}
@@ -441,7 +441,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 @media(max-width:768px){
   .port-grid{grid-template-columns:1fr}
   .port-preview{height:160px}
-  .prev-taxplify,.prev-cable,.prev-aem,.prev-hecl{height:120px}
+  .prev-taxplify,.prev-engtool,.prev-aem,.prev-hecl{height:120px}
 }
 
 </style>
@@ -596,7 +596,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
   <!-- PORTFOLIO TABS -->
   <div class="port-tabs" id="products">
     <button class="port-tab active" id="ptab-sites" onclick="showPortTab('sites')">🌐 Websites &amp; Platforms <span class="tab-count">6</span></button>
-    <button class="port-tab" id="ptab-apps" onclick="showPortTab('apps')">📱 Apps <span class="tab-count">6</span></button>
+    <button class="port-tab" id="ptab-apps" onclick="showPortTab('apps')">📱 Apps <span class="tab-count">8</span></button>
   </div>
 
   <!-- APPS -->
@@ -739,6 +739,54 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
   <div class="port-group" id="pgroup-apps">
     <p class="port-note">Several of these are still in pilot. Interested in one of them for your own business? <button class="port-note-link" onclick="openNotify('')">Tell us and we'll be in touch →</button></p>
     <div class="port-grid">
+      <!-- Engineering design tool (client build, unnamed) -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">engineering design tool</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#080C1A 0%,#0b1a24 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#4D9EF5;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Engineering tool</div>
+            <div style="font-size:18px;font-weight:800;color:#4D9EF5;font-family:var(--head);margin-bottom:4px">Design<span style="color:#fff"> &amp; Spec</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Select the system, size the channel</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#4D9EF5;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">Design my channel</div>
+              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Generate BOQ</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">Engineering Design Tools</div><div class="port-status port-live">● Live</div></div>
+          <div class="port-desc">Built for an engineering firm: takes project and site inputs, works out the right specification, and produces the recommendation, drawings, scope and bill of quantities — work that used to take an engineer a day.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">Engineering</span><span class="port-tag">Design Tool</span><span class="port-tag">Documents</span></div></div>
+        </div>
+      </div>
+
+      <!-- Construction management platform (client build, unnamed) -->
+      <div class="port-card">
+        <div class="port-preview">
+          <div class="port-browser">
+            <div class="port-browser-dots"><div class="port-browser-dot" style="background:#ff5f57"></div><div class="port-browser-dot" style="background:#febc2e"></div><div class="port-browser-dot" style="background:#28c840"></div></div>
+            <div class="port-browser-bar"><div class="port-browser-url">construction management</div></div>
+          </div>
+          <div style="background:linear-gradient(135deg,#080C1A 0%,#1c1608 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:9px;color:#E09B1A;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Site platform</div>
+            <div style="font-size:18px;font-weight:800;color:#E09B1A;font-family:var(--head);margin-bottom:4px">Construction<span style="color:#fff"> Management</span></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">From the field to head office</div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;background:#E09B1A;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">Site progress</div>
+              <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Daily reports</div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-info-top"><div class="port-name">Construction Management</div><div class="port-status port-live">● Live</div></div>
+          <div class="port-desc">Built for a construction firm: track work as it happens on site, with daily reporting from the field through to head office, instead of waiting on the weekly summary.</div>
+          <div class="port-footer"><div class="port-tags"><span class="port-tag">Construction</span><span class="port-tag">Site Management</span><span class="port-tag">Reporting</span></div></div>
+        </div>
+      </div>
+
       <!-- AEM Events Planner -->
       <div class="port-card">
         <div class="port-preview">
