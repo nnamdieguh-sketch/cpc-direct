@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#080C1A;--ink2:#0E1428;--card:#181E35;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);--gold:#E09B1A;--gold-lt:#F5C050;--teal:#00C4A0;--sky:#4D9EF5;--white:#EFF1FA;--muted:rgba(239,241,250,0.48);--dim:rgba(239,241,250,0.25);--head:'Syne',sans-serif;--body:'Outfit',sans-serif}
+:root{--ink:#080C1A;--ink2:#0E1428;--card:#181E35;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);--gold:#E09B1A;--gold-lt:#F5C050;--teal:#00C4A0;--sky:#4D9EF5;--white:#EFF1FA;--muted:rgba(239,241,250,0.78);--dim:rgba(239,241,250,0.62);--head:'Syne',sans-serif;--body:'Outfit',sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--white);font-family:var(--body);overflow-x:hidden}
@@ -42,7 +42,7 @@ section{padding:96px 52px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--gold)}
 .sec-title{font-family:var(--head);font-size:clamp(1.9rem,3vw,2.8rem);font-weight:800;line-height:1.12;letter-spacing:-0.025em}
-.sec-sub{color:var(--muted);font-size:1rem;line-height:1.75;margin-top:12px;max-width:520px;font-weight:300}
+.sec-sub{color:var(--muted);font-size:1rem;line-height:1.75;margin-top:12px;max-width:520px;font-weight:400}
 
 /* HERO */
 .hero{min-height:100vh;padding:130px 52px 80px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
@@ -56,7 +56,7 @@ section{padding:96px 52px}
 .hero h1{font-family:var(--head);font-size:clamp(2.6rem,6.5vw,6rem);font-weight:800;line-height:0.95;letter-spacing:-0.035em;max-width:780px}
 .hero h1 .ac{color:var(--gold);display:block}
 .h-note{margin-top:14px;font-size:0.9rem;color:var(--teal);font-weight:500;max-width:520px;line-height:1.6}
-.h-sub{margin-top:28px;font-size:1.1rem;font-weight:300;color:var(--muted);max-width:500px;line-height:1.75}
+.h-sub{margin-top:28px;font-size:1.1rem;font-weight:400;color:var(--muted);max-width:500px;line-height:1.75}
 .h-ctas{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap}
 .btn-g{background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:var(--head);font-weight:700;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;padding:14px 28px;border-radius:6px;transition:all .2s}
 .btn-g:hover{background:var(--gold-lt);transform:translateY(-2px)}
@@ -87,7 +87,7 @@ section{padding:96px 52px}
 .if-type-bottom{padding:24px 32px}
 .if-brings{display:flex;flex-direction:column;gap:8px}
 .if-brings-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.if-bring-item{display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:rgba(239,241,250,0.7)}
+.if-bring-item{display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:rgba(239,241,250,0.88)}
 .if-bring-item .dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px}
 .dot-gold{background:var(--gold)}
 .dot-teal{background:var(--teal)}
@@ -142,7 +142,7 @@ section{padding:96px 52px}
 .svc h4{font-family:var(--head);font-size:1.05rem;font-weight:700;margin-bottom:8px}
 .svc p{font-size:0.84rem;color:var(--muted);line-height:1.65}
 .svl{margin-top:14px;display:flex;flex-direction:column;gap:6px}
-.svi{display:flex;align-items:flex-start;gap:8px;font-size:0.8rem;color:rgba(239,241,250,0.6)}
+.svi{display:flex;align-items:flex-start;gap:8px;font-size:0.8rem;color:rgba(239,241,250,0.82)}
 .svi::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px}
 
 /* CTA */
@@ -151,7 +151,7 @@ section{padding:96px 52px}
 .ctar2{position:absolute;width:460px;height:460px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(224,155,26,0.09);border-radius:50%}
 .ctai{position:relative;z-index:1}
 .ctasec h2{font-family:var(--head);font-size:clamp(1.8rem,4vw,3.5rem);font-weight:800;letter-spacing:-0.025em;max-width:580px;margin:0 auto 16px}
-.ctasec p{color:var(--muted);font-size:1rem;margin-bottom:36px;font-weight:300}
+.ctasec p{color:var(--muted);font-size:1rem;margin-bottom:36px;font-weight:400}
 
 footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;color:var(--dim);flex-wrap:wrap;gap:12px}
 
@@ -194,7 +194,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 .pdot2{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2.2s ease-in-out infinite}
 .ifp-left h2{font-family:var(--head);font-size:1.8rem;font-weight:800;line-height:1.1;letter-spacing:-0.025em;margin-bottom:12px}
 .ifp-left h2 span{color:var(--gold)}
-.ifp-left p{font-size:0.88rem;color:var(--muted);line-height:1.7;font-weight:300}
+.ifp-left p{font-size:0.88rem;color:var(--muted);line-height:1.7;font-weight:400}
 .plist{margin-top:32px;display:flex;flex-direction:column;gap:14px}
 .pi-item{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px}
 .pi-em{font-size:1rem;flex-shrink:0;margin-top:1px}
@@ -285,7 +285,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 .mou-panel-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:#080C1A;border-bottom:3px solid #E09B1A;flex-shrink:0}
 .mou-panel-hdr .mou-logo{font-family:var(--head);font-weight:800;font-size:1rem;color:#fff}
 .mou-panel-hdr .mou-logo span{color:#E09B1A}
-.mou-back{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:rgba(239,241,250,0.7);font-size:0.82rem;font-family:var(--body);padding:7px 16px;border-radius:6px;cursor:pointer;transition:all .2s}
+.mou-back{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:rgba(239,241,250,0.88);font-size:0.82rem;font-family:var(--body);padding:7px 16px;border-radius:6px;cursor:pointer;transition:all .2s}
 .mou-back:hover{color:#fff;background:rgba(255,255,255,0.14)}
 .mou-disclaimer{background:#FEF3C7;border-bottom:2px solid #E09B1A;padding:16px 28px;flex-shrink:0}
 .mou-disclaimer-title{font-family:var(--head);font-size:0.82rem;font-weight:700;color:#92400E;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em}
@@ -352,7 +352,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 .lp-tab{padding:12px 20px;font-family:var(--head);font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;border:none;background:none;cursor:pointer;color:#6B7280;border-bottom:2px solid transparent;transition:all .2s}
 .lp-tab.active{color:#080C1A;border-bottom-color:#E09B1A;background:#fff}
 .lp-tab:hover{color:#080C1A}
-.legal-back{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:rgba(239,241,250,0.7);font-size:0.82rem;font-family:var(--body);padding:7px 16px;border-radius:6px;cursor:pointer;transition:all .2s}
+.legal-back{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:rgba(239,241,250,0.88);font-size:0.82rem;font-family:var(--body);padding:7px 16px;border-radius:6px;cursor:pointer;transition:all .2s}
 .legal-back:hover{color:#fff;background:rgba(255,255,255,0.14)}
 .legal-body{flex:1;overflow-y:auto;padding:36px 40px;background:#fff}
 .legal-doc{max-width:640px;margin:0 auto;font-family:'Georgia',serif;color:#1F2937}
@@ -394,7 +394,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
 .prev-taxplify .p-btn{font-size:7px;background:#E09B1A;color:#080C1A;padding:3px 7px;border-radius:3px;font-weight:700}
 .prev-taxplify h3{font-size:18px;font-weight:800;color:#fff;line-height:1.1;font-family:var(--head);margin-bottom:6px}
 .prev-taxplify h3 span{color:#E09B1A;display:block}
-.prev-taxplify p{font-size:8px;color:rgba(239,241,250,0.5);line-height:1.5}
+.prev-taxplify p{font-size:8px;color:rgba(239,241,250,0.78);line-height:1.5}
 
 /* Cable Concrete preview */
 .prev-cable{background:linear-gradient(135deg,#0a1628 0%,#0d2040 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center}
@@ -604,7 +604,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           <div style="background:linear-gradient(135deg,#080C1A 0%,#0E1428 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
             <div style="font-size:9px;color:#E09B1A;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
             <div style="font-size:20px;font-weight:800;color:#E09B1A;font-family:var(--head);margin-bottom:4px">Tax<span style="color:#fff">plify</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px">Nigeria's tax filing, made simple</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Nigeria's tax filing, made simple</div>
             <div style="display:flex;gap:8px">
               <div style="flex:1;background:#E09B1A;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">I'm an individual — file now</div>
               <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I run a business — file SME</div>
@@ -628,7 +628,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           <div style="background:linear-gradient(135deg,#050f05 0%,#0a1a0a 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
             <div style="font-size:9px;color:#2d8a2d;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
             <div style="font-size:20px;font-weight:800;color:#2d8a2d;font-family:var(--head);margin-bottom:4px">Legal<span style="color:#fff">tice</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px">Know your rights. Nigerian law made simple</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Know your rights. Nigerian law made simple</div>
             <div style="display:flex;gap:8px">
               <div style="flex:1;background:#2d8a2d;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Know my rights</div>
               <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Generate a document</div>
@@ -652,7 +652,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           <div style="background:linear-gradient(135deg,#1a0f05 0%,#2d1a08 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
             <div style="font-size:9px;color:#c8860a;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
             <div style="font-size:20px;font-weight:800;color:#2d6a2d;font-family:var(--head);margin-bottom:4px">Native Platter</div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px">Home food away from home</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Home food away from home</div>
             <div style="display:flex;gap:8px">
               <div style="flex:1;background:#2d6a2d;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I'm hungry — find a cook</div>
               <div style="flex:1;background:#c8860a;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">I cook — open kitchen</div>
@@ -676,7 +676,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           <div style="background:linear-gradient(135deg,#080C1A 0%,#0d1535 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
             <div style="font-size:9px;color:#4D9EF5;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
             <div style="font-size:20px;font-weight:800;color:#4D9EF5;font-family:var(--head);margin-bottom:4px">Didi<span style="color:#fff">Commune</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px">Connecting communities that matter</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Connecting communities that matter</div>
             <div style="display:flex;gap:8px">
               <div style="flex:1;background:#4D9EF5;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">I'm diaspora — fund home</div>
               <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Track a project</div>
@@ -700,7 +700,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           <div style="background:linear-gradient(135deg,#0d1a0d 0%,#1a2e0d 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
             <div style="font-size:9px;color:#7DC95E;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Design your future home</div>
             <div style="font-size:20px;font-weight:800;color:#7DC95E;font-family:var(--head);margin-bottom:4px">Plot<span style="color:#fff">AHouse</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px">Your home. Designed in minutes.</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Your home. Designed in minutes.</div>
             <div style="display:flex;gap:8px">
               <div style="flex:1;background:#7DC95E;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#0d1a0d">Design my home</div>
               <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">See examples</div>
@@ -724,7 +724,7 @@ footer{padding:32px 52px;border-top:1px solid var(--border);display:flex;align-i
           <div style="background:linear-gradient(135deg,#080C1A 0%,#08201c 100%);height:140px;padding:14px;display:flex;flex-direction:column;justify-content:center">
             <div style="font-size:9px;color:#00C4A0;text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px">Welcome to</div>
             <div style="font-size:20px;font-weight:800;color:#00C4A0;font-family:var(--head);margin-bottom:4px">AEM<span style="color:#fff"> Events</span></div>
-            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px">Summits, briefings and masterclasses — online</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.74);margin-bottom:12px">Summits, briefings and masterclasses — online</div>
             <div style="display:flex;gap:8px">
               <div style="flex:1;background:#00C4A0;border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#080C1A">Browse events</div>
               <div style="flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:7px;text-align:center;font-size:8px;font-weight:700;color:#fff">Host your own</div>
