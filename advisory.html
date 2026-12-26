@@ -470,7 +470,7 @@ textarea{resize:vertical;min-height:80px}
 <div class="portal" id="adminView">
   <div class="p-head">
     <div>
-      <h2>Super <span>Admin</span></h2>
+      <h2 id="portalTitle">Super <span>Admin</span></h2>
       <span class="role-badge" id="roleBadge">🛡 Super Admin · full access</span>
       <div class="p-who">Advisory Board administration</div>
       <div class="p-who" id="mcStatus" style="margin-top:4px;font-size:0.72rem"></div>
@@ -803,11 +803,14 @@ function enterTeamView(){
   document.body.classList.toggle('role-marketing', role==='marketing');
 
   // Hide the super-admin sign-out vs team: reuse the same button (logout clears team too).
-  // Role badge.
+  // Head the page with the person's own role, never "Super Admin". Mission Control calls the
+  // 'operations' view the GM.
+  const title = $('portalTitle');
+  if(title) title.innerHTML = role==='operations' ? 'General <span>Manager</span>' : 'Marketing <span>&amp; Sales</span>';
   const badge = $('roleBadge');
   if(badge){
     badge.classList.add('limited');
-    badge.textContent = (role==='operations' ? '👥 Operations' : '📣 Marketing') + ' · limited view';
+    badge.textContent = (role==='operations' ? '👥 GM' : '📣 Marketing') + ' · limited view';
   }
   const who = document.querySelector('#adminView .p-who');
   if(who) who.textContent = (teamSession.name? teamSession.name+' · ' : '') + 'Team access';
@@ -1279,7 +1282,9 @@ async function doAdminLogin(){
     // full super view: clear any team-mode styling and restore tabs/badge
     document.body.classList.remove('team-mode','role-operations','role-marketing');
     ['members','leads','messages','activity','ideasforge'].forEach(t=>{ const b=$('at-'+t); if(b) b.classList.remove('team-hide'); });
+    const title=$('portalTitle'); if(title) title.innerHTML='Super <span>Admin</span>';
     const badge=$('roleBadge'); if(badge){ badge.classList.remove('limited'); badge.textContent='🛡 Super Admin · full access'; }
+    const who=document.querySelector('#adminView .p-who'); if(who) who.textContent='Advisory Board administration';
     closeModal('adminModal'); setView('admin');
     loadMembers(); loadAllLeads(); loadActivity(); startMcReporting();
   }catch(e){$('akErr').textContent=e.message;show('akErr')}
@@ -1323,7 +1328,7 @@ function renderMembers(){
     return `<tr><td style="color:var(--white)">${esc(m.name)}</td><td>${esc(m.email)}</td><td>${pill}${accept}</td><td>${esc(m.lastLogin)}</td>
       <td>${actions}</td></tr>`;
   }).join('');
-  const empty = q ? 'No members match your search.' : 'No members yet — add your first board member above.';
+  const empty = q ? 'No members match your search.' : teamSession ? 'No members yet.' : 'No members yet — add your first board member above.';
   $('membersBody').innerHTML = rows || `<tr><td colspan="5" class="empty">${empty}</td></tr>`;
   $('membersCount').textContent = countLabel(list.length, membersData.length, q);
 }
