@@ -1328,7 +1328,7 @@ function renderMembers(){
     return `<tr><td style="color:var(--white)">${esc(m.name)}</td><td>${esc(m.email)}</td><td>${pill}${accept}</td><td>${esc(m.lastLogin)}</td>
       <td>${actions}</td></tr>`;
   }).join('');
-  const empty = q ? 'No members match your search.' : 'No members yet — add your first board member above.';
+  const empty = q ? 'No members match your search.' : teamSession ? 'No members yet.' : 'No members yet — add your first board member above.';
   $('membersBody').innerHTML = rows || `<tr><td colspan="5" class="empty">${empty}</td></tr>`;
   $('membersCount').textContent = countLabel(list.length, membersData.length, q);
 }
