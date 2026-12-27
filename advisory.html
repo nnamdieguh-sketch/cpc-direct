@@ -741,7 +741,7 @@ function resetIdle(){
   document.addEventListener(ev, resetIdle, { passive:true });
 });
 function logout(){
-  session = null; adminKey = null; teamSession = null; clearAuth(); clearIdle(); stopMcReporting();
+  session = null; adminKey = null; teamSession = null; clearInterval(teamWatch); clearAuth(); clearIdle(); stopMcReporting();
   document.body.classList.remove('team-mode','role-operations','role-marketing');
   if($('li-pass'))  $('li-pass').value  = '';
   if($('li-email')) $('li-email').value = '';
@@ -764,7 +764,7 @@ async function teamApi(payload){
 async function adminApi(payload){
   if(teamSession){
     const out = await teamApi({ action:'fetch', token: teamSession.token, payload });
-    if(out && out.reauth){ teamLogout('Your team session expired — please sign in again.'); }
+    if(out && out.reauth){ teamKick(out.error); }
     return out || { ok:false };
   }
   return api(Object.assign({}, payload, { adminKey }));
@@ -788,7 +788,29 @@ async function doTeamLogin(){
   hide('tmSpin'); $('tmBtn').disabled=false;
 }
 
+/* Access ended or changed: clear the session and reload, so nothing already loaded stays on the page. */
+const KICK_KEY = 'cpc_team_notice';
+function teamKick(msg){
+  teamSession=null; clearAuth();
+  try{ sessionStorage.setItem(KICK_KEY, msg || 'Your access has changed. Please sign in again.'); }catch(e){}
+  location.reload();
+}
+let teamWatch = null, teamChecking = false;
+async function teamCheck(){
+  if(!teamSession || teamChecking) return;
+  teamChecking = true;
+  try{ const out = await teamApi({ action:'check', token: teamSession.token }); if(out && out.reauth) teamKick(out.error); }
+  catch(e){ /* offline: the next request is checked on the server anyway */ }
+  teamChecking = false;
+}
+function watchTeamAccess(){
+  clearInterval(teamWatch);
+  teamWatch = setInterval(teamCheck, 20000);
+}
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) teamCheck(); });
+
 function teamLogout(msg){
+  clearInterval(teamWatch);
   teamSession=null; ideasForgeUrl='';
   document.body.classList.remove('team-mode','role-operations','role-marketing');
   clearAuth(); clearIdle(); setView('public');
@@ -826,6 +848,8 @@ function enterTeamView(){
   setView('admin');
   setupIdeasForge();
   adminTab(allowedTabs[0]);
+
+  watchTeamAccess();
 
   // Load the data this role is allowed to see.
   if(allowedTabs.includes('members')) loadMembers();
@@ -1544,6 +1568,8 @@ renderBoard();
 
 (async function restoreAuth(){
   const wantTeam = /[?&]team=1(?:&|$)/.test(location.search);
+  let notice; try{ notice = sessionStorage.getItem(KICK_KEY); sessionStorage.removeItem(KICK_KEY); }catch(e){}
+  if(notice){ clearAuth(); openTeamModal(); $('tmErr').textContent = notice; show('tmErr'); return; }
   let saved; try{ saved = JSON.parse(sessionStorage.getItem(STORE_KEY)||'null'); }catch(e){ saved=null; }
   if(saved && saved.teamSession && saved.teamSession.token){
     teamSession = saved.teamSession; ideasForgeUrl = saved.teamSession.ideasForgeUrl||'';
