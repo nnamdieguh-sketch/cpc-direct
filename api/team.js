@@ -97,7 +97,10 @@ function fval(v) {
   if ('arrayValue'   in v) return ((v.arrayValue && v.arrayValue.values) || []).map(fval);
   return undefined;
 }
+// Kept for 50 minutes, so checking every open session does not sign in again each time.
+let mcSession = null;
 async function mcToken() {
+  if (mcSession && mcSession.until > Date.now()) return mcSession.token;
   const { email, password } = courier();
   if (!password) return null;
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${MC.apiKey}`, {
@@ -105,15 +108,19 @@ async function mcToken() {
     body: JSON.stringify({ email, password, returnSecureToken: true }),
   });
   const j = await r.json().catch(() => null);
-  return (j && j.idToken) || null;
+  const token = (j && j.idToken) || null;
+  if (token) mcSession = { token, until: Date.now() + 50 * 60 * 1000 };
+  return token;
 }
-async function mcRoster() {
+// strict: throw when the list cannot be read, so "could not check" is never taken for "not on it".
+async function mcRoster(strict) {
   const tok = await mcToken();
-  if (!tok) return [];
+  if (!tok) { if (strict) throw new Error('no Mission Control sign-in'); return []; }
   const r = await fetch(`https://firestore.googleapis.com/v1/projects/${MC.projectId}/databases/(default)/documents/opsAccounts?pageSize=300`,
     { headers: { Authorization: `Bearer ${tok}` } });
-  if (!r.ok) return [];
+  if (!r.ok) { mcSession = null; if (strict) throw new Error('team list unreadable'); return []; }
   const j = await r.json().catch(() => null);
+  if (strict && !j) throw new Error('team list unreadable');
   const docs = (j && j.documents) || [];
   return docs.map((d) => { const o = {}; const f = d.fields || {}; for (const k in f) o[k] = fval(f[k]); return o; });
 }
@@ -146,6 +153,17 @@ async function resolveTeam(email, code) {
   return null;
 }
 
+// Is this signed-in person still allowed, with the same role? Asked on every request, so
+// suspending or ending access in Mission Control takes effect at once, not when the token expires.
+async function stillAllowed(sess) {
+  const same = (a) => a && !a.revoked && roleForApp(a) === sess.role;
+  const mine = (a) => String(a.email || '').toLowerCase().trim() === sess.email;
+  if (same(envAccounts().find(mine))) return 'yes';
+  let roster;
+  try { roster = await mcRoster(true); } catch (_) { return 'unknown'; }
+  return same(roster.find(mine)) ? 'yes' : 'no';
+}
+
 async function gas(payload) {
   const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   return r.json();
@@ -174,9 +192,13 @@ module.exports = async (req, res) => {
       return;
     }
 
-    if (body.action === 'fetch') {
+    if (body.action === 'fetch' || body.action === 'check') {
       const sess = verify(body.token);
       if (!sess) { res.status(401).json({ ok: false, reauth: true, error: 'Session expired — please sign in again.' }); return; }
+      const allowed = await stillAllowed(sess);
+      if (allowed === 'no') { res.status(401).json({ ok: false, reauth: true, error: 'Your access has changed. Please sign in again.' }); return; }
+      if (allowed === 'unknown') { res.status(200).json({ ok: false, error: 'Your access could not be confirmed. Please try again in a moment.' }); return; }
+      if (body.action === 'check') { res.status(200).json({ ok: true }); return; }
       const inner = body.payload || {};
       const act = String(inner.action || '');
       if (!(ALLOW[sess.role] || []).includes(act)) {
