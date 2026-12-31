@@ -291,7 +291,7 @@ body.preview .card{border-color:var(--border2)}
         <p class="sub">The basics. We'll reach out on the contact you give.</p>
         <div class="field"><label>Full name <span class="req">*</span></label><input id="name" maxlength="120" placeholder="Your name" autocomplete="name"></div>
         <div class="two">
-          <div class="field"><label>Age <span class="hint">Optional</span></label><input id="age" maxlength="12" placeholder="e.g. 29" inputmode="numeric"></div>
+          <div class="field"><label for="age">Age range <span class="hint">Optional</span></label><select id="age"><option value="">Prefer not to say</option><option>Under 20</option><option>20 to 24</option><option>25 to 29</option><option>30 to 34</option><option>35 to 39</option><option>40 to 44</option><option>45 to 49</option><option>50 to 54</option><option>55 or older</option></select></div>
           <div class="field"><label>Where you're based <span class="hint">Optional — city / area</span></label><input id="location" maxlength="140" placeholder="e.g. Abuja" autocomplete="address-level2"></div>
         </div>
         <div class="field"><label>How we reach you <span class="req">*</span><span class="hint">Email or phone (WhatsApp is fine)</span></label><input id="contact" maxlength="160" placeholder="email@example.com or +234…"></div>
@@ -448,7 +448,7 @@ body.preview .card{border-color:var(--border2)}
     <h4>2. What we collect</h4>
     <ul>
       <li><strong>Required:</strong> your name and one contact detail (email or phone).</li>
-      <li><strong>Optional:</strong> your age, location, accounting or finance background, and any links you choose to share. Your age is not given to the automated review.</li>
+      <li><strong>Optional:</strong> your age range, location, accounting or finance background, and any links you choose to share. Your age range is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
       <li><strong>While you are applying,</strong> what you type is kept in this browser tab so that a reload doesn't lose it. It is removed when you submit or close the tab.</li>
       <li><strong>A voice recording</strong> you make in your browser. It is audio only; no video or image of you is captured, and your camera is never accessed.</li>
@@ -623,7 +623,7 @@ function checkNews(){
    Kept in this tab only (sessionStorage), so a shared computer forgets it when
    the tab closes; cleared on submit. The recording is not kept. */
 var KEEP='gm_draft', CUR=0;
-function draftFields(){ return document.querySelectorAll('#gmForm input[id], #gmForm textarea[id]'); }
+function draftFields(){ return document.querySelectorAll('#gmForm input[id], #gmForm textarea[id], #gmForm select[id]'); }
 function saveDraft(){
   if(PREVIEW || SUBMITTED) return;
   var d={f:{},step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT};
@@ -728,7 +728,7 @@ function rblock(title,val,stepIdx){
 }
 function buildReview(){
   var name=v('name'), age=v('age'), loc=v('location'), contact=v('contact'), links=v('links');
-  var who = esc(name) + (age?(' · '+esc(age)):'') + (loc?(' · '+esc(loc)):'');
+  var who = esc(name) + (age?(' · Age '+esc(age)):'') + (loc?(' · '+esc(loc)):'');
   var html='';
   html+='<div class="review-block"><span class="edit" onclick="showStep(1)">edit</span><h4>Candidate</h4><p>'+who+'<br>'+esc(contact)+(links?('<br>'+esc(links)):'')+'</p></div>';
   var about=[];

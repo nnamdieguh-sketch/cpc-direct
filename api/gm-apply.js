@@ -215,7 +215,7 @@ module.exports = async (req, res) => {
 
   const text = `NEW GENERAL MANAGER APPLICATION\n\n`
     + reviewBlock
-    + `— CANDIDATE —\nName: ${app.name}\nAge: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\nAccounting or finance: ${app.finance || '—'}\n\n`
+    + `— CANDIDATE —\nName: ${app.name}\nAge range: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\nAccounting or finance: ${app.finance || '—'}\n\n`
     + `— A LITTLE ABOUT THEM —\nWhat draws them to the role:\n${app.x1 || '—'}\n\nThis past year (study/work + likes/dislikes):\n${app.x_recent || '—'}\n\nExcites them beyond money:\n${app.x_excite || '—'}\n\nLooking forward to:\n${app.x_forward || '—'}\n\nProud of (not on a CV):\n${app.x3 || '—'}\n\nLatest Nigerian news that caught their eye:\n${app.x_news || '—'}\n\nTheir take on it:\n${app.x_news_take || '—'}\n\n`
     + `— WRITTEN TASK —\nQ1 (CPC Direct + opportunity):\n${app.q1}\n\nQ2 (first 90 days / path to profit):\n${app.q2}\n\nQ3 (figured-it-out / led-without-a-playbook):\n${app.q3 || '—'}\n\nQ4 (events online — did they actually look at the Events Portal?):\n${app.q9 || '—'}\n\n`
     + `— RUNNING THE BUSINESS —\nBreak-even (one sale covers the costs, profit starts with the second; look for margin thinking):\n${app.q4 || '—'}\n\nMonth four, founder unreachable:\n${app.q5 || '—'}\n\nTelling a friend about something they love:\n${app.q6 || '—'}\n\nTheir first hire:\n${app.q7 || '—'}\n\nLast tool they taught themselves:\n${app.q8 || '—'}\n\n`
