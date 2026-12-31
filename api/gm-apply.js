@@ -8,7 +8,7 @@
 // The verdict is computed here from the scored dimensions (deterministic), NOT
 // taken from the model's own say-so — so it always tracks the scores.
 //
-// POST { name, gender, age, location, contact, links, x1/x_recent/x_excite/
+// POST { name, age, location, contact, links, x1/x_recent/x_excite/
 //        x_forward/x3/x_news/x_news_take, q1..q9, audio(base64) } -> { ok }
 // GET  -> { configured }
 //
@@ -45,7 +45,7 @@ ASK LIVE:
 async function review(app) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return null;
-  const content = `Candidate: ${app.name || '—'} (${app.gender || '—'}, age ${app.age || '—'}, ${app.location || '—'})
+  const content = `Candidate: ${app.name || '—'} (${app.location || '—'})
 Contact: ${app.contact || '—'} · Links: ${app.links || '—'}
 
 A LITTLE ABOUT THEM (context only, do not score — use to shape the live questions):
@@ -143,7 +143,6 @@ module.exports = async (req, res) => {
   body = body || {};
   const app = {
     name: String(body.name || '').slice(0, 120),
-    gender: String(body.gender || '').slice(0, 40),
     age: String(body.age || '').slice(0, 12),
     location: String(body.location || '').slice(0, 140),
     contact: String(body.contact || '').slice(0, 160),
@@ -209,7 +208,7 @@ module.exports = async (req, res) => {
 
   const text = `NEW OPERATIONS MANAGER APPLICATION\n\n`
     + reviewBlock
-    + `— CANDIDATE —\nName: ${app.name}\nGender: ${app.gender || '—'}\nAge: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\n\n`
+    + `— CANDIDATE —\nName: ${app.name}\nAge: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\n\n`
     + `— A LITTLE ABOUT THEM —\nWhat draws them to the role:\n${app.x1 || '—'}\n\nThis past year (study/work + likes/dislikes):\n${app.x_recent || '—'}\n\nExcites them beyond money:\n${app.x_excite || '—'}\n\nLooking forward to:\n${app.x_forward || '—'}\n\nProud of (not on a CV):\n${app.x3 || '—'}\n\nLatest Nigerian news that caught their eye:\n${app.x_news || '—'}\n\nTheir take on it:\n${app.x_news_take || '—'}\n\n`
     + `— WRITTEN TASK —\nQ1 (CPC Direct + opportunity):\n${app.q1}\n\nQ2 (first 90 days / path to profit):\n${app.q2}\n\nQ3 (figured-it-out / led-without-a-playbook):\n${app.q3 || '—'}\n\nQ4 (events online — did they actually look at the Events Center?):\n${app.q9 || '—'}\n\n`
     + `— RUNNING THE BUSINESS —\nBreak-even (1/month is the answer; look for margin thinking):\n${app.q4 || '—'}\n\nMonth four, founder unreachable:\n${app.q5 || '—'}\n\nTelling a friend about something they love:\n${app.q6 || '—'}\n\nTheir first hire:\n${app.q7 || '—'}\n\nLast tool they taught themselves:\n${app.q8 || '—'}\n\n`
