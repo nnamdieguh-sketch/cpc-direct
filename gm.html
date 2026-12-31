@@ -15,6 +15,9 @@ body{background:var(--ink);color:var(--white);font-family:var(--body);overflow-x
 a{color:var(--teal)}
 img{max-width:100%}
 
+.kept{background:rgba(0,196,160,0.1);border:1px solid rgba(0,196,160,0.35);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:0.9rem}
+.kept[hidden]{display:none}
+
 /* Top bar */
 .bar{position:sticky;top:0;z-index:50;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,12,26,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
 .logo{font-family:var(--head);font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;color:var(--white);text-decoration:none;display:inline-flex;align-items:center;gap:9px}
@@ -216,7 +219,7 @@ body.preview .card{border-color:var(--border2)}
   <!-- INTRO -->
   <div class="eyebrow">Now hiring · Abuja · Applications close 12&nbsp;January&nbsp;2027</div>
   <h1>General Manager,<br><span class="ac">CPC Direct</span></h1>
-  <p class="lede">We're looking for someone to run the day-to-day of CPC Direct — every app, every service — with good systems doing much of the heavy lifting. You'll build a small team behind you, take the business to profitable by month 13, and grow into running it independently. You'll be the face of the company. This first step is done entirely here: a few questions, a short written exercise, and a voice pitch you record in your browser. Set aside about 30 minutes.</p>
+  <p class="lede">We're looking for someone to run the day-to-day of CPC Direct — every app, every service — with good systems doing much of the heavy lifting. You'll build a small team behind you, help the business break even by month 6 and make a profit by month 9, and grow into running it independently. You'll be the face of the company. This first step is done entirely here: a few questions, a short written exercise, and a voice pitch you record in your browser. Set aside about 30 minutes.</p>
   <div class="facts">
     <span class="fact"><span class="d"></span>Abuja · work from home</span>
     <span class="fact"><span class="d"></span>Salary + commission + profit-share</span>
@@ -227,7 +230,7 @@ body.preview .card{border-color:var(--border2)}
     <span class="ico">💻📱</span>
     <div>
       <b>Best done on a laptop, with your phone beside you</b>
-      <p>There's a good amount of writing, so a proper keyboard will make this much easier on you — and keep your phone to hand for looking around our sites as you go. You'll also need a working microphone for the short voice recording at the end; your browser will ask permission when you get there. Give yourself about 30 uninterrupted minutes somewhere quiet, and answer in one sitting — your progress isn't saved if you close the page.</p>
+      <p>There's a good amount of writing, so a proper keyboard will make this much easier on you — and keep your phone to hand for looking around our sites as you go. You'll also need a working microphone for the short voice recording at the end; your browser will ask permission when you get there. Give yourself about 30 uninterrupted minutes somewhere quiet, and try to answer in one sitting. What you type stays saved while this tab is open, so you can look around our sites and come back. If you close the tab, you'll have to start again.</p>
     </div>
   </div>
 
@@ -236,14 +239,14 @@ body.preview .card{border-color:var(--border2)}
     <p>CPC Direct is a digital business-development company. We build and run our own products — Taxplify, Legaltice, Native Platter and DidiCommune — and deliver digital services to other businesses, alongside our work with Access Emerging Markets. The General Manager runs all of it, day to day.</p>
     <ul>
       <li><span class="dot"></span><span class="txt"><b>Run everything, day to day.</b> Across every CPC Direct app and service — launches, delivery, customers, and the reporting that shows how we're doing.</span></li>
-      <li><span class="dot"></span><span class="txt"><b>Get us profitable by month 13</b> — and keep us there.</span></li>
+      <li><span class="dot"></span><span class="txt"><b>Break even by month 6 and make a profit by month 9</b> — and keep us there.</span></li>
       <li><span class="dot"></span><span class="txt"><b>Run a lean, systems-driven operation.</b> Much of the routine work here is handled by software rather than people, so you should be comfortable with tools, and quick to pick up new ones.</span></li>
       <li><span class="dot"></span><span class="txt"><b>Build the team behind you.</b> You decide who you need, and when.</span></li>
       <li><span class="dot"></span><span class="txt"><b>Be the face of the company.</b> Clear, articulate and credible with clients and partners.</span></li>
     </ul>
     <div class="package"><b>The package:</b> salary + commission + profit-sharing, so you share directly in what you build. <b>You work from home</b> — all equipment is provided, including transport to meetings. This is a thinking job, not a routine one: real ownership, and real upside if you deliver.</div>
-    <p>We particularly welcome applications from women.</p>
-    <p class="links">New to us? Take a few minutes to look around before you answer — it genuinely helps. Explore <a href="https://www.cpc-direct.com" target="_blank" rel="noopener">cpc-direct.com</a>, and on <a href="https://www.accessemergingmarkets.com" target="_blank" rel="noopener">accessemergingmarkets.com</a> be sure to find the <b>Events Center</b> — it's a real part of what you'd be running day to day, so it's worth understanding how it works and who it serves.</p>
+    <p><b>Accountants and people with a finance background are especially encouraged to apply.</b> We also particularly welcome applications from women.</p>
+    <p class="links">New to us? Take a few minutes to look around before you answer — it genuinely helps. Explore <a href="https://www.cpc-direct.com" target="_blank" rel="noopener">cpc-direct.com</a>, and on <a href="https://www.accessemergingmarkets.com" target="_blank" rel="noopener">accessemergingmarkets.com</a> be sure to open the <a href="https://www.accessemergingmarkets.com/planner" target="_blank" rel="noopener"><b>Events Portal</b></a> — it's a real part of what you'd be running day to day, so it's worth understanding how it works and who it serves. Each link opens in a new tab, so this page stays where it is.</p>
   </div>
 
   <!-- PREVIEW BANNER (founder-only) -->
@@ -264,6 +267,8 @@ body.preview .card{border-color:var(--border2)}
   </div>
 
   <form id="gmForm" onsubmit="return false" data-clarity-mask="True">
+
+    <div class="kept" id="keptNote" hidden>Welcome back. Your answers are still here. If you had recorded your voice, please record it again.</div>
 
     <!-- STEP 0 — Start & consent -->
     <div class="step on" data-step="0">
@@ -290,6 +295,7 @@ body.preview .card{border-color:var(--border2)}
           <div class="field"><label>Where you're based <span class="hint">Optional — city / area</span></label><input id="location" maxlength="140" placeholder="e.g. Abuja" autocomplete="address-level2"></div>
         </div>
         <div class="field"><label>How we reach you <span class="req">*</span><span class="hint">Email or phone (WhatsApp is fine)</span></label><input id="contact" maxlength="160" placeholder="email@example.com or +234…"></div>
+        <div class="field"><label>Accounting or finance background <span class="hint">Optional — qualifications (ICAN, ACCA, a degree) or work you've done with accounts</span></label><input id="finance" maxlength="400" placeholder="e.g. ICAN, 5 years as an accountant"></div>
         <div class="field"><label>Links <span class="hint">Optional — LinkedIn, portfolio, anything that shows your work</span></label><input id="links" maxlength="500" placeholder="https://…"></div>
         <div class="err-msg" id="e1"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(1)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(1)">Continue →</button></div>
@@ -324,8 +330,8 @@ body.preview .card{border-color:var(--border2)}
           <div class="count" id="cc1">0 / 5000</div>
         </div>
         <div class="field">
-          <label>2. Your first 90 days, and your path to profitable by month 13. <span class="req">*</span><span class="hint">What would you do first, what would you measure, and how does it become profitable?</span></label>
-          <textarea id="q2" maxlength="5000" oninput="cc(this,'cc2')" placeholder="First 90 days → the plan to profit by month 13…"></textarea>
+          <label>2. Your first 90 days, and your path to profit. <span class="req">*</span><span class="hint">Our target is to break even by month 6 and make a profit by month 9. What would you do first, what would you measure, and how would you get us there? If you think it can be faster, or needs longer, tell us why.</span></label>
+          <textarea id="q2" maxlength="5000" oninput="cc(this,'cc2')" placeholder="First 90 days → the plan to reach a profit…"></textarea>
           <div class="count" id="cc2">0 / 5000</div>
         </div>
         <div class="field">
@@ -334,7 +340,7 @@ body.preview .card{border-color:var(--border2)}
           <div class="count" id="cc3">0 / 5000</div>
         </div>
         <div class="field">
-          <label>4. Events, online. <span class="req">*</span><span class="hint">Access Emerging Markets runs an Events Center — its own summits and briefings, plus a platform where other organisations host their events online. Have a look at it, then tell us what you make of running trade shows and events online: where's the opportunity, and what would worry you?</span></label>
+          <label>4. Events, online. <span class="req">*</span><span class="hint">Access Emerging Markets is building an <a href="https://www.accessemergingmarkets.com/planner" target="_blank" rel="noopener">Events Portal</a> for online summits and briefings, where other organisations can also host their own. Have a look at it (it opens in a new tab and your answers stay here), then tell us what you make of running trade shows and events online: where's the opportunity, and what would worry you?</span></label>
           <textarea id="q9" maxlength="4000" placeholder="What you saw, what you'd do with it, and what gives you pause…"></textarea>
         </div>
         <div class="err-msg" id="e3"></div>
@@ -346,13 +352,13 @@ body.preview .card{border-color:var(--border2)}
     <div class="step" data-step="4">
       <div class="card">
         <h3>Running the business</h3>
-        <p class="sub">Four practical ones. These are the real things the job throws at you — answer them the way you'd talk them through with a colleague, not the way you'd write an exam. 🙂</p>
+        <p class="sub">Five practical ones. These are the real things the job throws at you — answer them the way you'd talk them through with a colleague, not the way you'd write an exam. 🙂</p>
         <div class="field">
-          <label>1. Here's something we actually think about. <span class="req">*</span><span class="hint">Say we sell a service for ₦500,000, and it costs us around ₦300,000 to deliver it. Our running costs are about ₦200,000 a month. How many would we need to sell in a month before we're genuinely making money — and what would you change to make that easier? Rough thinking is fine, we're not testing your arithmetic.</span></label>
+          <label>1. Here's something we actually think about. <span class="req">*</span><span class="hint">We sell a service for ₦500,000. Each one costs us ₦300,000 to deliver. We also spend ₦200,000 every month on things like tools, data and pay, however many we sell. How many must we sell in a month before we start to make a profit? And what would you change to make it easier? Show us how you think it through. That matters more than the exact number.</span></label>
           <textarea id="q4" maxlength="4000" placeholder="How you'd work it out, and what you'd change…"></textarea>
         </div>
         <div class="field">
-          <label>2. Picture month four. <span class="req">*</span><span class="hint">Sales are slower than we hoped, and I've gone off-grid for two weeks — genuinely unreachable. What do you get on with while I'm away?</span></label>
+          <label>2. Picture month four. <span class="req">*</span><span class="hint">Sales are slower than we hoped, and we're away for two weeks and can't be reached. What do you get on with until we're back?</span></label>
           <textarea id="q5" maxlength="4000" placeholder="What you'd do, and in what order…"></textarea>
         </div>
         <div class="field">
@@ -380,7 +386,7 @@ body.preview .card{border-color:var(--border2)}
         <div class="rec">
           <div class="rec-prompt"><span class="rp-step">First</span>say your <b>full name</b> and <b>today's date</b> — <span id="todayDate"></span>.</div>
           <div class="rec-prompt rp-live"><span class="rp-step">Then</span><span id="voicePromptText">…</span></div>
-          <div class="rec-note">Aim for <b>60–90 seconds</b>, and once you've covered that, feel free to <b>talk about anything else you like</b>. 😊 There's no script and no wrong answer — we just want to hear you in your own voice, so relax and be yourself.</div>
+          <div class="rec-note">Aim for <b>60–90 seconds</b>, and once you've covered that, feel free to <b>talk about anything else you like</b>. 😊 There's no script and no wrong answer — we just want to hear you in your own voice, so relax and be yourself. <b>This counts for a large part of your result:</b> a person listens for your ideas and how clearly you share them.</div>
           <div class="dial" id="dial">🎙️</div>
           <div class="timer" id="timer">0:00</div>
           <div class="rec-hint" id="recHint">Up to 100 seconds · required · your mic stays on this page only</div>
@@ -442,8 +448,9 @@ body.preview .card{border-color:var(--border2)}
     <h4>2. What we collect</h4>
     <ul>
       <li><strong>Required:</strong> your name and one contact detail (email or phone).</li>
-      <li><strong>Optional:</strong> your age, location, and any links you choose to share. Your age is not given to the automated review.</li>
+      <li><strong>Optional:</strong> your age, location, accounting or finance background, and any links you choose to share. Your age is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
+      <li><strong>While you are applying,</strong> what you type is kept in this browser tab so that a reload doesn't lose it. It is removed when you submit or close the tab.</li>
       <li><strong>A voice recording</strong> you make in your browser. It is audio only; no video or image of you is captured, and your camera is never accessed.</li>
       <li><strong>How this page is used.</strong> We use a session-analytics tool (Microsoft Clarity) that records page activity — clicks, scrolling, how long you spend on each step, and whether text was typed or pasted. It helps us improve the page and satisfy ourselves that an application was genuinely completed by the person applying. <strong>What you write is masked and is not captured in those recordings</strong> — we read your answers from the application you submit, not from a replay. It runs only on our own pages: we do not follow you to other websites, and we never sell or share this for advertising.</li>
     </ul>
@@ -451,7 +458,7 @@ body.preview .card{border-color:var(--border2)}
 
     <h4>3. How your application is reviewed</h4>
     <p>The first step is <strong>reviewed automatically</strong>. An automated system reads your written answers and scores them to help us shortlist fairly and consistently. Based on that review we decide on next steps, which may also be automated or handled by a member of our team.</p>
-    <p>Your voice recording is <strong>not scored automatically</strong> — it is listened to by our hiring team. No decision to reject you is made by automated means alone at the stages that follow: a person reviews anyone we consider taking forward.</p>
+    <p>Your voice recording is <strong>not scored automatically</strong> — it is listened to by our hiring team, and it counts for a large part of your result. No decision to reject you is made by automated means alone at the stages that follow: a person reviews anyone we consider taking forward.</p>
 
     <h4>4. Who sees your information</h4>
     <p>Only people involved in hiring at CPC Direct. We do not sell your information, share it for marketing, publish it, or pass it to anyone outside the company for their own purposes. We use ordinary service providers to operate this process — website hosting, email delivery, the automated review, and the page analytics described above — and they process your information only on our instructions.</p>
@@ -489,6 +496,7 @@ function showStep(n){
   document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', +s.dataset.step===n); });
   STEP=n; if(n>MAXVISITED)MAXVISITED=n;
   // progress: steps 0..6 map to dots; 7 (done) keeps all lit
+  CUR=n; if(booted) saveDraft();
   var pi = n>=7 ? 7 : n;
   document.querySelectorAll('#prog .pstep').forEach(function(st){
     var s=+st.dataset.s;
@@ -525,7 +533,7 @@ function next(from){
   if(from===3){
     if(v('q1').length<40){ e.textContent='Please answer question 1 — a few sentences at least.'; return; }
     if(v('q2').length<40){ e.textContent='Please answer question 2 — a few sentences at least.'; return; }
-    if(v('q9').length<40){ e.textContent='Please answer the question on running events online — have a look at the Events Center first if you haven\'t.'; return; }
+    if(v('q9').length<40){ e.textContent='Please answer the question on running events online — have a look at the Events Portal first if you haven\'t.'; return; }
   }
   if(from===4){
     if(v('q4').length<40){ e.textContent='Please have a go at the first one — rough thinking is genuinely fine.'; return; }
@@ -566,14 +574,14 @@ function buildVoicePrompt(){
   add(v('x_recent'),'you described what you’ve been doing this past year. Talk us through it in your own words — what you enjoyed, and what frustrated you.');
   add(v('x_excite'),'you told us what excites you beyond money. Say more about that out loud.');
   add(v('x_news'),  'you mentioned a Nigerian news story that caught your attention. Talk us through why it stuck with you.');
-  add(v('q5'),      'you wrote what you’d get on with in month four while I’m unreachable. Say it out loud — as if you were leaving me a voicemail update.');
+  add(v('q5'),      'you wrote what you’d get on with in month four while we’re unreachable. Say it out loud — as if you were leaving us a voicemail update.');
   add(v('q4'),      'explain out loud how you’d get this business making money — as if you were explaining it to a friend who isn’t in business.');
-  add(v('q7'),      'tell us about the first person you’d hire and why — out loud, as if you were convincing me.');
+  add(v('q7'),      'tell us about the first person you’d hire and why — out loud, as if you were convincing us.');
   add(v('q6'),      'you wrote about something you love. Say that same thing out loud, the way you’d actually say it to a friend.');
   add(v('q8'),      'you told us about the last new tool you taught yourself. Talk us through that out loud — what it was, and how you got to grips with it.');
   add(v('q9'),      'you gave us your view on running events and trade shows online. Say that out loud — the opportunity you see, and what worries you.');
   add(v('q1'),      'in your own words, tell us what you think CPC Direct does — and where you’d grow it first.');
-  if(!pool.length) pool.push('introduce yourself and tell us why you’re the right person to run CPC Direct’s operations and take it to profitable by month 13.');
+  if(!pool.length) pool.push('introduce yourself and tell us why you’re the right person to run CPC Direct and take it to a profit.');
   VOICE_PROMPT = pool[Math.floor(Math.random()*pool.length)];
   var el=document.getElementById('voicePromptText'); if(el) el.textContent=VOICE_PROMPT;
 }
@@ -610,7 +618,35 @@ function checkNews(){
   f.hidden = !NEWS_RE.test(el.value||'');
 }
 
-/* character counters restore on back nav already handled by value */
+/* ---------- Keep what is typed while the tab is open ----------
+   A phone often reloads this page after the candidate visits our other sites.
+   Kept in this tab only (sessionStorage), so a shared computer forgets it when
+   the tab closes; cleared on submit. The recording is not kept. */
+var KEEP='gm_draft', CUR=0;
+function draftFields(){ return document.querySelectorAll('#gmForm input[id], #gmForm textarea[id]'); }
+function saveDraft(){
+  if(PREVIEW || SUBMITTED) return;
+  var d={f:{},step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT};
+  draftFields().forEach(function(el){ d.f[el.id] = el.type==='checkbox' ? el.checked : el.value; });
+  try{ sessionStorage.setItem(KEEP,JSON.stringify(d)); }catch(_){}
+}
+function clearDraft(){ try{ sessionStorage.removeItem(KEEP); }catch(_){} }
+function restoreDraft(){
+  var d=null; try{ d=JSON.parse(sessionStorage.getItem(KEEP)||'null'); }catch(_){}
+  if(!d || !d.f) return false;
+  draftFields().forEach(function(el){ if(!(el.id in d.f)) return; if(el.type==='checkbox') el.checked=!!d.f[el.id]; else el.value=d.f[el.id]||''; });
+  startedAt=d.at||0; pasted=d.pasted||{}; VOICE_PROMPT=d.voice||'';
+  ['1','2','3'].forEach(function(n){ var q=document.getElementById('q'+n); if(q && document.getElementById('cc'+n)) cc(q,'cc'+n); });
+  checkNews();
+  var step=Math.min(+d.step||0,5);                 // the recording has to be made again
+  if(!step) return false;
+  if(VOICE_PROMPT) document.getElementById('voicePromptText').textContent=VOICE_PROMPT;
+  showToday(); document.getElementById('keptNote').hidden=false;
+  booted=true; showStep(step);
+  return true;
+}
+document.getElementById('gmForm').addEventListener('input',saveDraft);
+document.getElementById('gmForm').addEventListener('change',saveDraft);
 
 /* ---------- Recording ---------- */
 function fmt(s){ var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
@@ -696,6 +732,7 @@ function buildReview(){
   var html='';
   html+='<div class="review-block"><span class="edit" onclick="showStep(1)">edit</span><h4>Candidate</h4><p>'+who+'<br>'+esc(contact)+(links?('<br>'+esc(links)):'')+'</p></div>';
   var about=[];
+  if(v('finance')) about.push('Accounting or finance: '+v('finance'));
   if(v('x1')) about.push('What draws you: '+v('x1'));
   if(v('x_recent')) about.push('This past year: '+v('x_recent'));
   if(v('x_excite')) about.push('Excites you (beyond money): '+v('x_excite'));
@@ -726,7 +763,7 @@ async function submitApp(){
   var btn=document.getElementById('submitBtn');
   btn.disabled=true; btn.textContent='Sending…';
   var payload={
-    name:v('name'), age:v('age'), location:v('location'), contact:v('contact'), links:v('links'),
+    name:v('name'), age:v('age'), location:v('location'), contact:v('contact'), links:v('links'), finance:v('finance'),
     x1:v('x1'), x_recent:v('x_recent'), x_excite:v('x_excite'), x_forward:v('x_forward'), x3:v('x3'), x_news:v('x_news'), x_news_take:v('x_news_take'),
     q1:v('q1'), q2:v('q2'), q3:v('q3'), q4:v('q4'), q5:v('q5'), q6:v('q6'), q7:v('q7'), q8:v('q8'), q9:v('q9'), audio:audioB64,
     voicePrompt:VOICE_PROMPT,
@@ -735,7 +772,7 @@ async function submitApp(){
   try{
     var r=await fetch('/api/gm-apply',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
     var d={}; try{ d=await r.json(); }catch(_){}
-    if(r.ok && d && d.ok){ SUBMITTED=true; showStep(7); return; }
+    if(r.ok && d && d.ok){ SUBMITTED=true; clearDraft(); showStep(7); return; }
     if(d && d.notConfigured){ e.textContent='The applications inbox isn’t set up yet. Please try again shortly, or email careers@cpc-direct.com.'; }
     else{ e.textContent=(d && d.error) || 'Something went wrong sending your application. Please try again.'; }
   }catch(_){
@@ -755,8 +792,7 @@ function previewAll(){
   document.querySelectorAll('.step').forEach(function(s){ s.classList.add('on'); });
 }
 
-/* Nothing is saved yet, so warn before a click, a refresh or a closed tab
-   throws away a part-finished application. */
+/* Closing the tab throws away a part-finished application, so warn first. */
 var SUBMITTED=false;
 window.addEventListener('beforeunload', function(e){
   if(SUBMITTED || PREVIEW) return;
@@ -766,7 +802,7 @@ window.addEventListener('beforeunload', function(e){
   e.preventDefault(); e.returnValue='';
 });
 
-if(PREVIEW) previewAll(); else showStep(0);
+if(PREVIEW) previewAll(); else if(!restoreDraft()) showStep(0);
 booted=true;   // scrolling only kicks in once the candidate starts navigating
 </script>
 
