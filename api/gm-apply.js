@@ -9,7 +9,7 @@
 // taken from the model's own say-so — so it always tracks the scores.
 //
 // POST { name, age, location, contact, links, finance, fibrex, x1/x_recent/x_excite/
-//        x_forward/x3/x_news/x_news_take, s1..s3, q2..q6, q8, audio(base64) } -> { ok }
+//        x_forward/x3/x_news/x_news_take, s1..s3, q2..q6, q8, audio(base64), cv(base64) } -> { ok }
 // GET  -> { configured }
 //
 // Env: MC_REPORTER_PW (time and devices), ANTHROPIC_API_KEY (review), RESEND_API_KEY + GM_NOTIFY_EMAIL
@@ -26,21 +26,21 @@ const RUBRIC = `You are the automated first-pass reviewer for the General Manage
 WHO WE ARE LOOKING FOR: a SIMPLIFIER first, and a DREAMER. Someone who takes something complicated and makes it so plain that a market trader gets it at once, and who can picture how separate apps come together to solve one person's real problems. They must also finish things and understand money, at least at a basic level. Accounting experience is a plus, never a requirement.
 
 Score the WRITTEN answers only. A separate voice recording is marked by a person: do NOT comment on speech or accent. Score each dimension 1-10 and be FAIR and encouraging: 5 is acceptable, 6-7 good, 8 very good, 9-10 outstanding. Only an empty, off-topic or generic answer scores 1-3.
-SHORT IS NOT A FAULT: a clear two-line answer beats a polished page. Pidgin, plain words, small mistakes and lack of experience must never cost marks. Business jargon, buzzwords and academic padding DO cost marks under Simplicity, however polished. The "about you" answers are context only.
+SHORT IS NOT A FAULT: the answer boxes are small on purpose (300 to 600 characters), so nobody can say everything. Reward people who say a lot in few words, and never complain that an answer is brief. Plain words, small mistakes and lack of experience must never cost marks. We ask for plain English: a little Pidgin neither gains nor loses marks. Business jargon, buzzwords and academic padding DO cost marks under Simplicity, however polished. The "about you" answers are context only.
 
-- Simplicity: the heaviest mark. Would the woman in Wuse Market understand the first answer straight away, and could she repeat it to a friend? Does it say what the apps do FOR her rather than what the company is? Is it still accurate? Is the "cut it" answer a real simplification, with a reason that starts from the user? Is the rest of the application plain and easy to follow? (S1, S3, Q6 and all)
-- Vision: can they SEE it? Is the person in the story real and specific, and do the apps work together around that person's week rather than being listed one by one? Are the ideas original and useful, even if unfinished? A bold idea that fits beats a safe common one. (S2, S3, Q2)
-- Commercial: on the break-even question, do they see that only N200,000 of each N500,000 sale is left after delivery? One sale a month only covers the costs; profit starts with the second. Accept "one" or "two" when the reasoning is sound, and value the reasoning over the number. Are their improvements concrete? (Q4)
-- Ownership: would they drive and FINISH things with nobody watching? The month-four answer is the tell: do they act, choose and decide, or wait? Dreaming without doing scores low here. (Q5, Q3)
-- Strategy: is the 90-day plan clear and realistic, and do they say what they would leave for later? (Q2)
-- Learning: a specific tool they really taught themselves, and how. Specific and modest beats a list of names. Mark down any sign of someone who thinks they know it all. (Q8)
-- Drive: curiosity and working things out without instructions. (Q3)
+- Simplicity: the heaviest mark. Would the woman in Wuse Market understand the first answer straight away, and could she repeat it to a friend? Does it say what the apps do FOR her rather than what the company is? Is it still accurate? Is the "Cut it" answer a real simplification, with a reason that starts from the user? Is the rest of the application plain and easy to follow? (Explain it, Cut it, Tell a friend, and all)
+- Vision: can they SEE it? Is the person in the story real and specific, and do the apps work together around that person's week rather than being listed one by one? Are the ideas original and useful, even if unfinished? A bold idea that fits beats a safe common one. (Picture it, Cut it, Your first 90 days)
+- Commercial: on the break-even question, do they see that only N200,000 of each N500,000 sale is left after delivery? One sale a month only covers the costs; profit starts with the second. Accept "one" or "two" when the reasoning is sound, and value the reasoning over the number. Are their improvements concrete? (Do the sums)
+- Ownership: would they drive and FINISH things with nobody watching? The month-four answer is the tell: do they act, choose and decide, or wait? Dreaming without doing scores low here. (You are in charge, You worked it out yourself)
+- Strategy: is the 90-day plan clear and realistic, and do they say what they would leave for later? (Your first 90 days)
+- Learning: a specific tool they really taught themselves, and how. Specific and modest beats a list of names. Mark down any sign of someone who thinks they know it all. (Something new you learned)
+- Drive: curiosity and working things out without instructions. (You worked it out yourself)
 
 Then judge AUTHENTICITY: whether this reads like the candidate's own work. Candidates have 48 hours, and we ASK them to take a full day to think away from the form. So a long time is normal, and so is pasting in notes they wrote elsewhere: neither is a concern by itself, and neither is finishing quickly. Real concerns are in the words: generic essay-speak that never touches THIS business, or answers that contradict each other. Say plainly if nothing concerns you; most applicants are honest.
 
 Finally write two sharp, simple questions the founder should ask this person live. At least one must ask them to make something simpler on the spot.
 
-Write the notes in plain, short sentences with no jargon.
+Write the notes in plain, short sentences with no jargon. Call each answer by its name, for example "Tell a friend". Never use codes or numbers for the questions.
 
 Reply in EXACTLY this plain-text format, nothing else, no markdown, no verdict line:
 SCORES: Simplicity _/10 · Vision _/10 · Commercial _/10 · Ownership _/10 · Strategy _/10 · Learning _/10 · Drive _/10
@@ -67,31 +67,31 @@ Latest Nigerian news that caught their eye: ${app.x_news || '—'}
 Their take on it (if it touches our space): ${app.x_news_take || '—'}
 
 WRITTEN TASK (score this):
-S1 — Explaining CPC Direct to a woman who sells tomatoes in Wuse Market (about three sentences, 400 characters at most):
+Explain it — CPC Direct, to a woman who sells tomatoes in Wuse Market (two or three short sentences, 300 characters at most):
 ${app.s1 || '—'}
 
-S2 — One week in one Nigerian's life, with the apps working together:
+Picture it — One week in one Nigerian's life, with the apps working together:
 ${app.s2 || '—'}
 
-S3 — What they would remove, join together or rename, and why:
+Cut it — What they would remove, join together or rename, and why:
 ${app.s3 || '—'}
 
-Q2 — First 90 days / path to profit (target: break even by month 6, profit by month 9):
+Your first 90 days — path to profit (target: break even by month 6, profit by month 9):
 ${app.q2 || '—'}
 
-Q3 — A time they figured something out alone or led without a playbook:
+You worked it out yourself — A time they figured something out alone or led without a playbook:
 ${app.q3 || '—'}
 
-Q4 — Break-even (sells for N500,000, costs N300,000 to deliver, N200,000/month overhead — how many a month before a profit, and what would they change?):
+Do the sums — Break-even (sells for N500,000, costs N300,000 to deliver, N200,000/month overhead — how many a month before a profit, and what would they change?):
 ${app.q4 || '—'}
 
-Q5 — Month four, sales behind plan, founder unreachable for two weeks — what do they get on with?:
+You are in charge — Month four, sales behind plan, founder unreachable for two weeks — what do they get on with?:
 ${app.q5 || '—'}
 
-Q6 — Telling a friend in Abuja about something they love (persuasion in their own voice):
+Tell a friend — Telling a friend in Abuja about something they love (persuasion in their own voice):
 ${app.q6 || '—'}
 
-Q8 — The last new tool they taught themselves, and how they went about learning it:
+Something new you learned — The last new tool they taught themselves, and how they went about learning it:
 ${app.q8 || '—'}
 
 COMPLETION SIGNALS (context for AUTHENTICITY only — never score these):
@@ -163,6 +163,20 @@ function timing(list, mine, ownMinutes, now) {
   return { text: t + '\n', tag };
 }
 
+// Look at the file itself, not the name or type the browser gives it.
+function kindOfFile(b64) {
+  const b = Buffer.from(String(b64).slice(0, 64), 'base64');
+  const hex = b.toString('hex'), txt = b.toString('latin1');
+  if (txt.startsWith('ID3') || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)) return ['mp3', 'audio/mpeg'];
+  if (hex.startsWith('1a45dfa3')) return ['webm', 'audio/webm'];
+  if (txt.slice(4, 8) === 'ftyp') return ['m4a', 'audio/mp4'];
+  if (txt.startsWith('OggS')) return ['ogg', 'audio/ogg'];
+  if (txt.startsWith('%PDF')) return ['pdf', 'application/pdf'];
+  if (hex.startsWith('504b0304')) return ['docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+  if (hex.startsWith('d0cf11e0')) return ['doc', 'application/msword'];
+  return null;
+}
+
 function grade(txt) {
   if (!txt) return null;
   const s = {
@@ -225,6 +239,13 @@ module.exports = async (req, res) => {
 
   if (!app.name || !app.contact || !app.s1 || !app.q2) { res.status(400).json({ ok: false, error: 'Some answers are missing. If this page has been open for a while, please refresh it and check every question.' }); return; }
 
+  const cv = typeof body.cv === 'string' ? body.cv : '';
+  const cvKind = cv ? kindOfFile(cv) : null;
+  if (!cv) { res.status(400).json({ ok: false, error: 'Please go back and add your CV. If you can’t see a place for it, refresh this page. Your typed answers are saved.' }); return; }
+  if (!cvKind || !['pdf', 'docx', 'doc'].includes(cvKind[0]) || cv.length > 2900000) {
+    res.status(400).json({ ok: false, error: 'We couldn’t use your CV file. Please go back, and choose a PDF or Word file up to 2 MB.' }); return;
+  }
+
   const rk = process.env.RESEND_API_KEY;
   const to = (process.env.GM_NOTIFY_EMAIL || process.env.SUPPORT_NOTIFY_EMAIL || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (!rk || !to.length) { res.status(200).json({ ok: false, notConfigured: true, error: 'The applications inbox isn’t set up yet.' }); return; }
@@ -254,23 +275,26 @@ module.exports = async (req, res) => {
   }
 
   const attachments = [];
+  const safe = (app.name.replace(/[^a-z0-9]+/gi, '-') || 'candidate').toLowerCase();
   const audioTooBig = !!(body.audio && typeof body.audio === 'string' && body.audio.length >= 3400000);
   if (body.audio && typeof body.audio === 'string' && !audioTooBig) {
-    const safe = (app.name.replace(/[^a-z0-9]+/gi, '-') || 'candidate').toLowerCase();
-    attachments.push({ filename: 'voice-pitch-' + safe + '.webm', content: body.audio });
+    const k = kindOfFile(body.audio) || ['webm', 'audio/webm'];
+    attachments.push({ filename: `voice-${safe}.${k[0]}`, content: body.audio, content_type: k[1] });
   }
+  const voiceSent = attachments.length > 0;
+  attachments.push({ filename: `cv-${safe}.${cvKind[0]}`, content: cv, content_type: cvKind[1] });
 
   const text = `NEW GENERAL MANAGER APPLICATION\n\n`
-    + `MTN FibreX at home: ${app.fibrex || 'not answered'}\n\n`
+    + `MTN FibreX at home: ${app.fibrex || 'not answered'}\nCV: attached\n\n`
     + time.text
     + reviewBlock
     + `— CANDIDATE —\nName: ${app.name}\nAge range: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\nAccounting or finance: ${app.finance || '—'}\n\n`
     + `— A LITTLE ABOUT THEM —\nWhat draws them to the role:\n${app.x1 || '—'}\n\nThis past year (study/work + likes/dislikes):\n${app.x_recent || '—'}\n\nExcites them beyond money:\n${app.x_excite || '—'}\n\nLooking forward to:\n${app.x_forward || '—'}\n\nProud of (not on a CV):\n${app.x3 || '—'}\n\nLatest Nigerian news that caught their eye:\n${app.x_news || '—'}\n\nTheir take on it:\n${app.x_news_take || '—'}\n\n`
-    + `— MAKE IT SIMPLE —\nExplaining CPC Direct to a woman in Wuse Market:\n${app.s1}\n\nOne week in one Nigerian's life, with our apps:\n${app.s2 || '—'}\n\nWhat they would remove, join or rename:\n${app.s3 || '—'}\n\nFirst 90 days:\n${app.q2}\n\n`
-    + `— RUNNING THE BUSINESS —\nCovering our costs (one sale covers them, profit starts with the second):\n${app.q4 || '—'}\n\nMonth four, founder unreachable:\n${app.q5 || '—'}\n\nTelling a friend about something they love:\n${app.q6 || '—'}\n\nA time they figured something out:\n${app.q3 || '—'}\n\nLast tool they taught themselves:\n${app.q8 || '—'}\n\n`
+    + `— MAKE IT SIMPLE —\nExplain it (CPC Direct, to a woman in Wuse Market):\n${app.s1}\n\nPicture it (one week in one Nigerian's life, with our apps):\n${app.s2 || '—'}\n\nCut it (what they would remove, join or rename):\n${app.s3 || '—'}\n\nYour first 90 days:\n${app.q2}\n\n`
+    + `— RUNNING THE BUSINESS —\nDo the sums (one sale covers our costs, profit starts with the second):\n${app.q4 || '—'}\n\nYou are in charge (month four, founder unreachable):\n${app.q5 || '—'}\n\nTell a friend (about something they love):\n${app.q6 || '—'}\n\nYou worked it out yourself:\n${app.q3 || '—'}\n\nSomething new you learned:\n${app.q8 || '—'}\n\n`
     + `— HOW IT WAS COMPLETED —\nPasted rather than typed: ${app.pastedList || 'none detected'}\n\n`
-    + (attachments.length
-        ? `A voice pitch is attached to this email.\nThey were asked to say their full name and today's date, then: ${app.voicePrompt || '(prompt not recorded)'}`
+    + (voiceSent
+        ? `Their voice recording is attached to this email. Tap it to listen.\nThey were asked to say their full name and today's date, then: ${app.voicePrompt || '(prompt not recorded)'}`
         : (audioTooBig
             ? `THEY DID RECORD A VOICE PITCH, but the file was too large to attach. Ask them for it directly — do not read this as a skipped recording.`
             : `No voice pitch was recorded.`));

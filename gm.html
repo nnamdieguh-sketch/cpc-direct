@@ -21,13 +21,20 @@ img{max-width:100%}
 .savebtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}
 .wipe{background:none;border:none;color:inherit;opacity:.75;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:8px 0}
 body.preview .savebar,body.preview .clock,body.preview #askNote{display:none}
-.ask{border:1px solid var(--border2);border-radius:12px;padding:14px 18px;margin:22px 0 0;font-size:0.92rem;line-height:1.6;scroll-margin-top:170px;outline:none}
+.ask{border:1px solid var(--border2);border-radius:12px;padding:14px 18px;margin:22px 0 0;font-size:0.92rem;line-height:1.6;scroll-margin-top:190px;outline:none}
 .ask[hidden],.clock[hidden],#askNote[hidden]{display:none}
 .askhead{color:var(--gold)}
 .clock{border:1px solid var(--border2);border-radius:12px;padding:10px 16px;margin-bottom:16px;font-size:0.88rem;line-height:1.5;position:sticky;top:78px;z-index:5;background:#14182b}
 .two{margin-bottom:26px}
-#gmForm input,#gmForm textarea,#gmForm select{scroll-margin-top:170px}
+#gmForm input,#gmForm textarea,#gmForm select{scroll-margin-top:190px}
 .clock b{color:var(--gold)}
+.clock .tl{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.clock .tl>b{flex:none}
+.digits{display:inline-flex;gap:8px;font-variant-numeric:tabular-nums}
+.digits span{display:inline-flex;flex-direction:column;align-items:center;min-width:54px;background:rgba(224,155,26,0.12);border-radius:8px;padding:5px 6px 4px;line-height:1.15}
+.digits b{font-size:1.35rem;font-weight:600;color:var(--gold-lt)}
+.digits i{font-style:normal;font-size:0.68rem;color:var(--muted)}
+.clock .by{margin-top:6px}
 .clock.last{border-color:var(--gold)}
 .ask ol{margin:14px 0 0;padding-left:20px}
 .ask li{margin-bottom:12px}
@@ -104,8 +111,9 @@ select option{color:#000}
 .role .links a:hover{text-decoration:underline}
 .role .links b{color:var(--white);font-weight:600}
 input::placeholder,textarea::placeholder{color:var(--dim)}
-textarea{resize:vertical;min-height:130px;line-height:1.6}
-.count{font-size:0.74rem;color:var(--dim);text-align:right;margin-top:5px}
+textarea{resize:none;min-height:84px;line-height:1.6;overflow:hidden}
+.count{font-size:0.78rem;color:var(--dim);text-align:right;margin-top:5px}
+.count.low{color:var(--gold-lt);font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
 /* Consent */
@@ -128,7 +136,14 @@ textarea{resize:vertical;min-height:130px;line-height:1.6}
 .timer{font-family:var(--head);font-size:1.5rem;font-weight:800;margin:6px 0 2px;letter-spacing:0.02em}
 .rec-hint{font-size:0.8rem;color:var(--muted);margin-bottom:20px}
 .rec-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-audio{width:100%;margin-top:18px;filter:saturate(0.9)}
+audio{width:100%;margin-top:18px}
+audio[hidden],.rec-btns [hidden],.level[hidden],.cvrow[hidden]{display:none}
+.level{height:8px;max-width:260px;margin:10px auto 12px;border-radius:8px;background:rgba(255,255,255,0.08);overflow:hidden}
+.level div{height:100%;width:0;background:var(--teal);transition:width .1s linear}
+.cv{margin-bottom:28px}
+.cvrow{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:0.9rem;word-break:break-word}
+input[type=file]{padding:10px}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--ink);background:var(--gold);border:none;border-radius:7px;padding:9px 14px;margin-right:12px;cursor:pointer}
 .rec-status{font-size:0.82rem;margin-top:14px;min-height:1.2em}
 .rec-status.ok{color:var(--teal)}
 .rec-status.err{color:var(--red)}
@@ -246,7 +261,7 @@ body.preview .card{border-color:var(--border2)}
     <div>
       <b>You have 48 hours. Take a full day to think</b>
       <p>Read the questions today, then leave them alone. Go to the market, cook, sleep on it. Good ideas often come when you're busy with something else. Come back tomorrow and write. Nobody gets extra marks for being quick.</p>
-      <p style="margin-top:8px">Your 48 hours start when you open the questions, and the page shows how much time you have left. Your answers are saved on this phone or computer as you type, so come back on the same one, in the same browser. You'll need a microphone at the end.</p>
+      <p style="margin-top:8px">Your 48 hours start when you open the questions, and the page shows how much time you have left. Your answers are saved on this phone or computer as you type, so come back on the same one, in the same browser. You'll need your CV (PDF or Word) and a microphone at the end.</p>
       <p style="margin-top:8px"><b style="display:inline">Please use one device only.</b> Our system shows us if the questions were opened on more than one.</p>
     </div>
   </div>
@@ -262,7 +277,7 @@ body.preview .card{border-color:var(--border2)}
       <li><span class="dot"></span><span class="txt"><b>Use good tools, and a small team.</b> Software does much of the routine work here. You decide who you need, and when.</span></li>
     </ul>
     <div class="package"><b>The package:</b> salary + commission + profit-sharing, so you share directly in what you build. <b>You work from home</b> — all equipment is provided, including transport to meetings. Good home internet matters here, so please <a href="https://www.mtn.ng/fibrex-coverage/" target="_blank" rel="noopener">check that MTN FibreX reaches your area</a> before you apply. You'll have real freedom here, and you'll share in the results.</div>
-    <p><b>You don't need a particular degree or job title.</b> Experience with accounts is a plus, not a must. We particularly welcome applications from women.</p>
+    <p><b>You don't need a particular degree or job title,</b> but we do ask for your CV. Experience with accounts is a plus, not a must. We particularly welcome applications from women.</p>
     <p class="links">New to us? Look around before you answer. Start with <a href="https://www.cpc-direct.com" target="_blank" rel="noopener">cpc-direct.com</a>. Then see <a href="https://www.accessemergingmarkets.com" target="_blank" rel="noopener">accessemergingmarkets.com</a> and its <a href="https://www.accessemergingmarkets.com/planner" target="_blank" rel="noopener"><b>Events Portal</b></a>, which you would also look after. Each link opens in a new tab.</p>
   </div>
 
@@ -286,7 +301,7 @@ body.preview .card{border-color:var(--border2)}
   <form id="gmForm" onsubmit="return false" data-clarity-mask="True">
 
     <div class="clock" id="clock" hidden></div>
-    <div class="kept" id="keptNote" hidden>Welcome back. Your answers are still here. If you had recorded your voice, please record it again.</div>
+    <div class="kept" id="keptNote" hidden>Welcome back. Your answers are still here. If you had added your CV or your voice, please add them again.</div>
 
     <!-- STEP 0 — Start & consent -->
     <div class="step on" data-step="0">
@@ -328,13 +343,13 @@ body.preview .card{border-color:var(--border2)}
       <div class="card">
         <h3>A little about you 😊</h3>
         <p class="sub">This part is just a chat. There are no marks here, and you can skip anything. We'd simply like to know you.</p>
-        <div class="field"><label>What do you like about this job? 💡<span class="hint">Optional</span></label><textarea id="x1" maxlength="3000" placeholder="What I like is…"></textarea></div>
-        <div class="field"><label>What have you been doing this past year? 🌱<span class="hint">Optional. A job, a business, school, raising children: it all counts. What did you enjoy, and what annoyed you?</span></label><textarea id="x_recent" maxlength="3000" placeholder="This past year, I…"></textarea></div>
-        <div class="field"><label>Apart from money, what makes you happy? ⚡<span class="hint">Optional</span></label><textarea id="x_excite" maxlength="3000" placeholder="I love…"></textarea></div>
-        <div class="field"><label>What are you looking forward to? 🌟<span class="hint">Optional. Big or small.</span></label><textarea id="x_forward" maxlength="3000" placeholder="I can't wait for…"></textarea></div>
-        <div class="field"><label>What are you proud of that is not on your CV? 🙌<span class="hint">Optional</span></label><textarea id="x3" maxlength="3000" placeholder="I once…"></textarea></div>
-        <div class="field"><label>Which news story in Nigeria caught your attention lately? 📰<span class="hint">Optional. Tell us why it stayed with you.</span></label><textarea id="x_news" maxlength="3000" oninput="checkNews()" placeholder="I read that…"></textarea></div>
-        <div class="field" id="newsFollow" hidden><label>That is close to what we do. What do you think about it? 💬<span class="hint">Optional. What could a company like ours do about it?</span></label><textarea id="x_news_take" maxlength="3000" placeholder="I think…"></textarea></div>
+        <div class="field"><label>What do you like about this job? 💡<span class="hint">Optional</span></label><textarea id="x1" maxlength="250" placeholder="What I like is…"></textarea></div>
+        <div class="field"><label>What have you been doing this past year? 🌱<span class="hint">Optional. A job, a business, school, raising children: it all counts. What did you enjoy, and what annoyed you?</span></label><textarea id="x_recent" maxlength="250" placeholder="This past year, I…"></textarea></div>
+        <div class="field"><label>Apart from money, what makes you happy? ⚡<span class="hint">Optional</span></label><textarea id="x_excite" maxlength="250" placeholder="I love…"></textarea></div>
+        <div class="field"><label>What are you looking forward to? 🌟<span class="hint">Optional. Big or small.</span></label><textarea id="x_forward" maxlength="250" placeholder="I can't wait for…"></textarea></div>
+        <div class="field"><label>What are you proud of that is not on your CV? 🙌<span class="hint">Optional</span></label><textarea id="x3" maxlength="250" placeholder="I once…"></textarea></div>
+        <div class="field"><label>Which news story in Nigeria caught your attention lately? 📰<span class="hint">Optional. Tell us why it stayed with you.</span></label><textarea id="x_news" maxlength="250" oninput="checkNews()" placeholder="I read that…"></textarea></div>
+        <div class="field" id="newsFollow" hidden><label>That is close to what we do. What do you think about it? 💬<span class="hint">Optional. What could a company like ours do about it?</span></label><textarea id="x_news_take" maxlength="250" placeholder="I think…"></textarea></div>
         <div class="err-msg" id="e2"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(2)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(2)">Continue →</button></div>
       </div>
@@ -344,24 +359,22 @@ body.preview .card{border-color:var(--border2)}
     <div class="step" data-step="3">
       <div class="card">
         <h3>Make it simple</h3>
-        <p class="sub">No big grammar needed. Short and clear is better than long. Pidgin is welcome. Not ready? Leave it and come back later.</p>
+        <p class="sub">Use plain English. The boxes are small on purpose, so choose your words well. Not ready? Leave it and come back later.</p>
         <div class="field">
-          <label>1. Explain it. <span class="req">*</span><span class="hint">A woman who sells tomatoes in Wuse Market asks you what CPC Direct does. Tell her in about three sentences, using words she would use herself.</span></label>
-          <textarea id="s1" maxlength="400" oninput="cc(this,'cc1')" placeholder="Madam, you know how…"></textarea>
-          <div class="count" id="cc1">0 / 400</div>
+          <label>1. Explain it. <span class="req">*</span><span class="hint">A woman who sells tomatoes in Wuse Market asks you what CPC Direct does. Tell her in two or three short sentences of simple English.</span></label>
+          <textarea id="s1" maxlength="300" placeholder="Madam, you know how…"></textarea>
         </div>
         <div class="field">
           <label>2. Picture it. <span class="req">*</span><span class="hint">Choose one Nigerian: a trader, a student, a landlord, anyone. Take us through one week of their life, and show how our apps, working together, make it easier. Dream a little. It doesn't have to exist yet.</span></label>
-          <textarea id="s2" maxlength="3000" placeholder="On Monday morning, she…"></textarea>
+          <textarea id="s2" maxlength="600" placeholder="On Monday morning, she…"></textarea>
         </div>
         <div class="field">
           <label>3. Cut it. <span class="req">*</span><span class="hint">Look at our apps and our site. What would you remove, join together or rename, and why? Be honest. We can take it.</span></label>
-          <textarea id="s3" maxlength="2000" placeholder="I would remove… because…"></textarea>
+          <textarea id="s3" maxlength="350" placeholder="I would remove… because…"></textarea>
         </div>
         <div class="field">
           <label>4. Your first 90 days. <span class="req">*</span><span class="hint">We want to cover our costs by month 6 and make a profit by month 9. What would you do first, what would you leave for later, and how would you know it's working?</span></label>
-          <textarea id="q2" maxlength="5000" oninput="cc(this,'cc2')" placeholder="First, I would…"></textarea>
-          <div class="count" id="cc2">0 / 5000</div>
+          <textarea id="q2" maxlength="600" placeholder="First, I would…"></textarea>
         </div>
         <div class="err-msg" id="e3"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(3)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(3)">Continue →</button></div>
@@ -375,24 +388,23 @@ body.preview .card{border-color:var(--border2)}
         <p class="sub">These are real things you would deal with in this job. Answer the way you would talk to a friend. 🙂</p>
         <div class="field">
           <label>1. Do the sums. <span class="req">*</span><span class="hint">We sell a service for ₦500,000. Each one costs us ₦300,000 to deliver. We also spend ₦200,000 every month on things like tools, data and pay, however many we sell. How many must we sell in a month before we start to make a profit? And what would you change to make it easier? Show us how you thought about it. That matters more than the exact number.</span></label>
-          <textarea id="q4" maxlength="4000" placeholder="This is how I see it…"></textarea>
+          <textarea id="q4" maxlength="500" placeholder="This is how I see it…"></textarea>
         </div>
         <div class="field">
           <label>2. You are in charge. <span class="req">*</span><span class="hint">It is your fourth month. Sales are slow. We are away for two weeks and you can't reach us. What do you do?</span></label>
-          <textarea id="q5" maxlength="4000" placeholder="First, I would…"></textarea>
+          <textarea id="q5" maxlength="400" placeholder="First, I would…"></textarea>
         </div>
         <div class="field">
           <label>3. Tell a friend.<span class="hint">Optional, but we would love to read it. Think of something you love: a shop, an app, a place to eat. Tell a friend in Abuja why they should try it. Write it the way you would say it.</span></label>
-          <textarea id="q6" maxlength="4000" placeholder="You have to try…"></textarea>
+          <textarea id="q6" maxlength="350" placeholder="You have to try…"></textarea>
         </div>
         <div class="field">
           <label>4. You worked it out yourself.<span class="hint">Optional, but we would love to read it. Tell us about a time nobody showed you how, and you found a way.</span></label>
-          <textarea id="q3" maxlength="5000" oninput="cc(this,'cc3')" placeholder="Nobody told me how to…"></textarea>
-          <div class="count" id="cc3">0 / 5000</div>
+          <textarea id="q3" maxlength="400" placeholder="Nobody told me how to…"></textarea>
         </div>
         <div class="field">
           <label>5. Something new you learned. <span class="req">*</span><span class="hint">What is the last app, tool or skill you taught yourself? Why did you want it, and how did you learn it?</span></label>
-          <textarea id="q8" maxlength="4000" placeholder="I taught myself…"></textarea>
+          <textarea id="q8" maxlength="300" placeholder="I taught myself…"></textarea>
         </div>
         <div class="err-msg" id="e4"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(4)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(4)">Continue →</button></div>
@@ -402,21 +414,32 @@ body.preview .card{border-color:var(--border2)}
     <!-- STEP 5 — Voice pitch -->
     <div class="step" data-step="5">
       <div class="card">
-        <h3>Your voice <span class="req">*</span></h3>
-        <p class="sub">This is the last step. It's sound only, so <b>nobody sees you</b>. Try as many times as you like. We only get the one you keep. The recording is not saved if you leave this page, so do this when you're ready to send.</p>
+        <h3>Your CV and your voice</h3>
+        <p class="sub">This is the last step before you send. Your CV and your recording are not saved if you leave this page, so do this when you're ready to send.</p>
+        <div class="field cv">
+          <label for="cv">Your CV <span class="req">*</span><span class="hint">PDF or Word, up to 2 MB.</span></label>
+          <input type="file" id="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="pickCv()">
+          <div class="cvrow" id="cvRow" hidden><span id="cvName"></span><button type="button" class="wipe" onclick="dropCv()">Remove</button></div>
+          <div class="rec-status" id="cvMsg" role="status"></div>
+        </div>
+        <label>Your voice <span class="req">*</span><span class="hint">Sound only, so nobody sees you. Try as many times as you like. We only get the one you keep.</span></label>
         <div class="rec">
           <div class="rec-prompt"><span class="rp-step">First</span>say your <b>full name</b> and <b>today's date</b> — <span id="todayDate"></span>.</div>
           <div class="rec-prompt rp-live"><span class="rp-step">Then</span><span id="voicePromptText">…</span></div>
           <div class="rec-note">Talk for <b>about a minute</b>, the way you talk to a friend. When you finish, you can add anything else you like. 😊 <b>This is a big part of your result.</b> A person listens for your ideas, and for how simply you explain them.</div>
           <div class="dial" id="dial">🎙️</div>
           <div class="timer" id="timer">0:00</div>
-          <div class="rec-hint" id="recHint">Up to 100 seconds · required · your mic stays on this page only</div>
+          <div class="level" id="level" hidden><div id="levelBar"></div></div>
+          <div class="rec-hint" id="recHint">Up to 100 seconds in total. You can stop, listen, then continue.</div>
           <div class="rec-btns">
-            <button class="btn btn-g btn-sm" type="button" id="recBtn" onclick="toggleRec()">Start recording</button>
-            <button class="btn btn-o btn-sm" type="button" id="reRecBtn" onclick="resetRec()" style="display:none">Re-record</button>
+            <button class="btn btn-g btn-sm" type="button" id="recBtn" onclick="startRec()">● Start recording</button>
+            <button class="btn btn-red btn-sm" type="button" id="stopBtn" onclick="stopRec()" hidden>■ Stop</button>
+            <button class="btn btn-g btn-sm" type="button" id="playBtn" onclick="playRec()" hidden>▶ Play it back</button>
+            <button class="btn btn-o btn-sm" type="button" id="contBtn" onclick="startRec()" hidden>● Continue recording</button>
+            <button class="btn btn-o btn-sm" type="button" id="delBtn" onclick="deleteRec()" hidden>Delete recording</button>
           </div>
-          <audio id="player" controls style="display:none"></audio>
-          <div class="rec-status" id="recStatus"></div>
+          <audio id="player" controls hidden></audio>
+          <div class="rec-status" id="recStatus" role="status"></div>
         </div>
         <div class="err-msg" id="e5"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(5)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(5)">Review →</button></div>
@@ -481,12 +504,12 @@ body.preview .card{border-color:var(--border2)}
 
     <h4>2. What we collect</h4>
     <ul>
-      <li><strong>Required:</strong> your name, one contact detail (email or phone), and whether MTN FibreX reaches the area where you live. That last answer is not given to the automated review.</li>
+      <li><strong>Required:</strong> your name, one contact detail (email or phone), whether MTN FibreX reaches the area where you live, and your CV. Your FibreX answer and your CV are not given to the automated review. A person reads your CV.</li>
       <li><strong>Optional:</strong> your age range, location, accounting or finance background, and any links you choose to share. Your age range is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
       <li><strong>While you are applying,</strong> what you type is saved in this browser, on this device, so you can take your time and come back. We can't see it until you submit. It is removed when you submit, when you press “Delete my answers from this device”, or when you open this page after your 48 hours have ended. On a shared computer, please delete it before you leave.</li>
       <li><strong>Time and device.</strong> When you open the questions, we record the time, the type of device and browser (for example, “Android phone, Chrome”), and a random number we give your browser, with a scrambled form of your name and contact detail. This shows us how long you took and whether more than one device was used. It does not change your marks. The random number stays in your browser after your answers are deleted.</li>
-      <li><strong>A voice recording</strong> you make in your browser. It is audio only; no video or image of you is captured, and your camera is never accessed.</li>
+      <li><strong>A voice recording</strong> you make in your browser. It is audio only; no video or image of you is captured, and your camera is never accessed. The recording stays on your device until you submit.</li>
       <li><strong>How this page is used.</strong> We use a session-analytics tool (Microsoft Clarity) that records page activity — clicks, scrolling, how long you spend on each step, and whether text was typed or pasted. It helps us improve the page and satisfy ourselves that an application was genuinely completed by the person applying. <strong>What you write is masked and is not captured in those recordings</strong> — we read your answers from the application you submit, not from a replay. It runs only on our own pages: we do not follow you to other websites, and we never sell or share this for advertising.</li>
     </ul>
     <p>The question you are asked to speak about is chosen for you at the recording step, and is drawn from what you have written. This is simply so we can be confident we are hearing from you.</p>
@@ -525,13 +548,16 @@ body.preview .card{border-color:var(--border2)}
 
 <script>
 var STEP=0, MAXVISITED=0, booted=false;
-var mediaRec=null, chunks=[], audioBlob=null, audioB64='', stream=null, tInt=null, seconds=0, MAXSEC=100;
+var mediaRec=null, chunks=[], audioB64='', stream=null, tInt=null, seconds=0, MAXSEC=100;
 
 function showStep(n){
   document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', +s.dataset.step===n); });
   STEP=n; if(n>MAXVISITED)MAXVISITED=n;
   // progress: steps 0..6 map to dots; 7 (done) keeps all lit
   CUR=n; if(booted) saveDraft();
+  if(n!==5 && recording()) stopRec();
+  if(n===5) loadMp3();
+  rooms();
   document.getElementById('saveBar').hidden = n<1 || n>6;
   if(n>=7) document.getElementById('clock').hidden=true;
   var pi = n>=7 ? 7 : n;
@@ -552,7 +578,25 @@ function showStep(n){
   }
 }
 function v(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
-function cc(el,id){ document.getElementById(id).textContent = el.value.length + ' / ' + el.maxLength; }
+/* Every answer box shows the room that is left, and grows to fit what is in it. */
+function room(el){
+  var c=document.getElementById('cc_'+el.id), left=el.maxLength-el.value.length;
+  c.textContent = left<0 ? (-left)+' characters too long. Please shorten it.' : left===0 ? 'The box is full' : left+' characters left';
+  c.classList.toggle('low', left<=40);
+  el.style.height='auto'; if(el.scrollHeight) el.style.height=(el.scrollHeight+2)+'px';
+}
+function rooms(){ document.querySelectorAll('#gmForm textarea').forEach(room); }
+document.querySelectorAll('#gmForm textarea').forEach(function(el){
+  var c=document.createElement('div'); c.className='count'; c.id='cc_'+el.id; el.after(c);
+  el.addEventListener('input',function(){ room(el); });
+});
+window.addEventListener('resize',rooms);
+/* Answers saved before the boxes were made smaller can be too long: say so, never cut them silently. */
+function tooLong(step,e){
+  var el=Array.prototype.find.call(document.querySelectorAll('.step[data-step="'+step+'"] textarea'),function(t){ return t.value.length>t.maxLength; });
+  if(!el) return false;
+  e.textContent='One answer is too long for its box. Please shorten it.'; el.focus(); return true;
+}
 function isEmail(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
 function isReach(s){ return isEmail(s) || /[0-9]{7,}/.test(s.replace(/[^0-9]/g,'')); }
 
@@ -568,26 +612,32 @@ function next(from){
     if(!v('fibrex')){ e.textContent='Please tell us if MTN FibreX reaches the area where you live.'; return; }
     if(!startedAt){ openQuestions(); return; }      // first press opens the questions; the next one continues
   }
-  // step 2 (a little about you) is all optional — nothing to validate
+  if(from===2 && tooLong(2,e)) return;   // otherwise step 2 is all optional
   if(from===3){
     if(v('s1').length<30){ e.textContent='Please answer question 1. Two or three short sentences are enough.'; return; }
     if(v('s2').length<40){ e.textContent='Please answer question 2. A few sentences are enough.'; return; }
     if(v('s3').length<30){ e.textContent='Please answer question 3. One or two things you would change are enough.'; return; }
     if(v('q2').length<40){ e.textContent='Please answer question 4. A few sentences are enough.'; return; }
+    if(tooLong(3,e)) return;
   }
   if(from===4){
     if(v('q4').length<40){ e.textContent='Please try question 1. Rough thinking is fine.'; return; }
     if(v('q5').length<40){ e.textContent='Please answer question 2. A few sentences are enough.'; return; }
     if(v('q8').length<25){ e.textContent='Please answer question 5. A short, honest answer is fine.'; return; }
+    if(tooLong(4,e)) return;
     if(!VOICE_PROMPT) buildVoicePrompt();   // drawn from their own answers, revealed only now
     showToday();
   }
   if(from===5){
     // the voice pitch is required
+    if(!cvB64){ e.textContent='Please add your CV to continue. A PDF or Word file is fine.'; return; }
+    if(recording()){ e.textContent='Please press Stop first.'; return; }
+    if(busy){ e.textContent='Your recording is nearly ready. Please try again in a moment.'; return; }
     if(!audioB64){
       e.textContent='Please record your voice to continue 🎙️. About a minute is enough, and you can try again as many times as you want.';
       return;
     }
+    if(audioB64.length+cvB64.length>4200000){ e.textContent='Your CV and recording are too large to send together. Please choose a smaller CV file.'; return; }
     buildReview();
   }
   showStep(from+1);
@@ -663,7 +713,7 @@ function checkNews(){
    and sent nowhere until they submit. Cleared on submit, or with the delete button
    on a shared computer. The recording is not kept. */
 var KEEP='gm_draft', HOURS=48, LAST_HOUR=3600000, CLOSES=Date.parse('2027-01-31T23:59:00+01:00'), CUR=0, SAVED_AT=0, SAVE_OK=false, SUBMITTED=false;
-function draftFields(){ return document.querySelectorAll('#gmForm input[id], #gmForm textarea[id], #gmForm select[id]'); }
+function draftFields(){ return document.querySelectorAll('#gmForm input[id]:not([type=file]), #gmForm textarea[id], #gmForm select[id]'); }
 function saveDraft(){
   if(PREVIEW || SUBMITTED) return;
   var d={f:{},saved:Date.now(),step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT,sc:START_CONTACT,nm:START_NAME,sn:START_NOTED};
@@ -708,7 +758,6 @@ function noteStart(){
     .then(function(r){ if(r.ok){ START_NOTED=true; if(!SUBMITTED) saveDraft(); } }).catch(function(){}).then(function(){ NOTING=false; });
 }
 window.addEventListener('online',noteStart);
-function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
 function endText(){
   try{ return new Date(endsAt()).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}); }
   catch(_){ return new Date(endsAt()).toString().slice(0,21); }
@@ -718,24 +767,26 @@ function tick(){
   var left=endsAt()-Date.now(), c=document.getElementById('clock');
   if(left < -LAST_HOUR){ closeForm(); return; }
   c.hidden=false; c.classList.toggle('last',left<3*3600000);
-  var m=Math.ceil(left/60000), h=Math.floor(m/60), t;
-  if(left<=0) t='⏳ <b>Your time is up.</b> You have '+plural(Math.max(1,Math.ceil((left+LAST_HOUR)/60000)),'minute')+' to finish and send.';
-  else t='⏳ <b>Time left: '+(h ? plural(h,'hour') : plural(m,'minute'))+'</b>. Please send by '+endText()+'.';
-  if(c.innerHTML!==t) c.innerHTML=t;
+  var over=left<=0, s=Math.max(0,Math.ceil((over?left+LAST_HOUR:left)/1000));
+  if(c.dataset.over!==String(over)){
+    c.dataset.over=over;
+    c.innerHTML='<div class="tl"><b>'+(over?'⏳ Time is up. Finish and send in':'⏳ Time left')+'</b><span class="digits" role="timer" aria-live="off"><span><b></b><i>hours</i></span><span><b></b><i>minutes</i></span><span><b></b><i>seconds</i></span></span></div><div class="by"></div>';
+  }
+  var d=c.querySelectorAll('.digits b'); [Math.floor(s/3600),Math.floor(s/60)%60,s%60].forEach(function(n,i){ d[i].textContent=(n<10?'0':'')+n; });
+  c.querySelector('.by').textContent = over ? '' : 'Please send by '+endText()+'.';
 }
 function closeForm(){
-  if(mediaRec && mediaRec.state==='recording') stopRec();
   SUBMITTED=true;
   try{ localStorage.setItem(KEEP,JSON.stringify({ended:true})); }catch(_){}
   draftFields().forEach(function(el){ if(el.type==='checkbox') el.checked=false; else el.value=''; });
-  resetRec(); document.getElementById('reviewBox').innerHTML='';
+  clearRec(); dropCv(); document.getElementById('reviewBox').innerHTML='';
   document.getElementById('keptNote').hidden=true; document.getElementById('prog').style.display='none';
   showStep(8);
 }
-setInterval(tick,15000);
+setInterval(tick,1000);
 function comeBack(){
   saveDraft();
-  if(SAVE_OK) saveNote('✓ Saved. You can close this page now. Open the same link on this same device and browser. Please send by '+endText()+'.'+(audioB64?' You will need to record your voice again.':''));
+  if(SAVE_OK) saveNote('✓ Saved. You can close this page now. Open the same link on this same device and browser. Please send by '+endText()+'.'+(audioB64||cvB64?' You will need to add your CV and your voice again.':''));
 }
 function wipeDraft(){
   if(!window.confirm('Delete everything you have typed here? You can’t get it back.')) return;
@@ -749,7 +800,6 @@ function restoreDraft(){
   SAVED_AT=d.saved||0;
   draftFields().forEach(function(el){ if(!(el.id in d.f)) return; if(el.type==='checkbox') el.checked=!!d.f[el.id]; else el.value=d.f[el.id]||''; });
   startedAt=d.at||0; pasted=d.pasted||{}; VOICE_PROMPT=d.voice||''; START_CONTACT=d.sc||''; START_NAME=d.nm||''; START_NOTED=!!d.sn;
-  [['s1','cc1'],['q2','cc2'],['q3','cc3']].forEach(function(p){ cc(document.getElementById(p[0]),p[1]); });
   checkNews();
   if(startedAt){ tick(); if(SUBMITTED) return true; showQuestions(); noteStart(); }
   var step=Math.min(+d.step||0,5);                 // the recording has to be made again
@@ -764,7 +814,7 @@ document.getElementById('gmForm').addEventListener('change',saveDraft);
 /* Left open in two tabs? When someone returns to an older one, show the newer answers. */
 function catchUp(){
   tick();
-  if(PREVIEW || SUBMITTED || document.hidden || audioB64 || (mediaRec && mediaRec.state==='recording')) return;
+  if(PREVIEW || SUBMITTED || document.hidden || audioB64 || cvB64 || busy || recording()) return;
   var d=readDraft(); if(d && (d.saved||0)>SAVED_AT) restoreDraft();
 }
 document.addEventListener('visibilitychange',catchUp);
@@ -781,77 +831,165 @@ function listQuestions(){
 }
 listQuestions();
 
-/* ---------- Recording ---------- */
+/* ---------- Recording ----------
+   Start, stop, play it back, continue, delete. Each time they stop, the new part is
+   added to what they already have and the whole thing is made into one MP3, because
+   every phone, computer and email app can play an MP3. */
+var RATE=24000, parts=[], busy=false, hearing=null, takeNo=0;
+function el(id){ return document.getElementById(id); }
 function fmt(s){ var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+function recording(){ return !!(mediaRec && mediaRec.state==='recording'); }
+function say(t,kind){ var st=el('recStatus'); st.className='rec-status'+(kind?' '+kind:''); st.textContent=t; }
+function buttons(state){   // 'none', 'rec', 'wait' or 'done'
+  el('recBtn').hidden=state!=='none'; el('stopBtn').hidden=state!=='rec';
+  el('playBtn').hidden=el('delBtn').hidden=el('player').hidden=state!=='done';
+  el('contBtn').hidden=!(state==='done' && parts.length && seconds<MAXSEC-2);
+  el('dial').classList.toggle('live',state==='rec'); el('level').hidden=state!=='rec';
+}
+var mp3Lib=null;
+function loadMp3(){
+  if(!mp3Lib) mp3Lib=new Promise(function(ok,no){
+    var s=document.createElement('script'); s.src='/lame.min.js'; s.onload=ok;
+    s.onerror=function(){ mp3Lib=null; s.remove(); no(new Error('mp3')); }; document.head.appendChild(s);
+  });
+  mp3Lib.catch(function(){}); return mp3Lib;
+}
 function pickMime(){
   var opts=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'];
-  for(var i=0;i<opts.length;i++){ if(window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(opts[i])) return opts[i]; }
+  for(var i=0;i<opts.length;i++){ if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(opts[i])) return opts[i]; }
   return '';
 }
-async function toggleRec(){
-  var st=document.getElementById('recStatus');
-  if(mediaRec && mediaRec.state==='recording'){ stopRec(); return; }
+async function startRec(){
+  if(busy || recording()) return;
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
-    st.className='rec-status err'; st.textContent='This browser can’t record. Please copy your answers first, then open this page in Chrome or Safari and paste them in.'; return;
+    say('This browser can’t record. Please copy your answers first, then open this page in Chrome or Safari and paste them in.','err'); return;
   }
-  try{
-    stream = await navigator.mediaDevices.getUserMedia({audio:true});
-  }catch(err){
-    st.className='rec-status err'; st.textContent='We couldn’t access your microphone. Please allow mic access and try again.'; return;
+  busy=true; el('player').pause(); say('Please allow the microphone if your browser asks.');
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(err){
+    busy=false;
+    say(err && err.name==='NotFoundError' ? 'We couldn’t find a microphone on this device.' : 'We couldn’t use your microphone. Please allow it in your browser, close any other app that is using it, and try again.','err'); return;
   }
-  chunks=[]; audioBlob=null; audioB64='';
-  var mime=pickMime();
+  if(STEP!==5 && !PREVIEW){ stream.getTracks().forEach(function(t){ t.stop(); }); busy=false; return; }
+  chunks=[]; var mime=pickMime();
   try{ mediaRec = mime ? new MediaRecorder(stream,{mimeType:mime}) : new MediaRecorder(stream); }
   catch(_){ mediaRec = new MediaRecorder(stream); }
   mediaRec.ondataavailable=function(ev){ if(ev.data && ev.data.size>0) chunks.push(ev.data); };
-  mediaRec.onstop=onStop;
-  mediaRec.start();
-  seconds=0; document.getElementById('timer').textContent='0:00';
-  document.getElementById('dial').classList.add('live');
-  document.getElementById('recBtn').textContent='Stop';
-  document.getElementById('recBtn').classList.remove('btn-g'); document.getElementById('recBtn').classList.add('btn-red');
-  document.getElementById('reRecBtn').style.display='none';
-  document.getElementById('player').style.display='none';
-  st.className='rec-status'; st.textContent='Recording… speak naturally.';
-  tInt=setInterval(function(){ seconds++; document.getElementById('timer').textContent=fmt(seconds); if(seconds>=MAXSEC) stopRec(); },1000);
+  mediaRec.onstop=onStop; mediaRec.start();
+  stream.getTracks().forEach(function(t){ t.onended=stopRec; });   // microphone unplugged
+  audioB64=''; busy=false; buttons('rec'); say('Recording… speak naturally.'); watchLevel();
+  var from=seconds, t0=Date.now();
+  tInt=setInterval(function(){
+    seconds=Math.min(MAXSEC,from+Math.floor((Date.now()-t0)/1000)); el('timer').textContent=fmt(seconds);
+    if(hearing && !hearing.heard && hearing.ctx.state==='running' && Date.now()-t0>4000) say('We can’t hear you yet. Is your microphone on?','err');
+    else if(hearing && hearing.heard) say('Recording… speak naturally.');
+    if(seconds>=MAXSEC) stopRec();
+  },250);
 }
-function stopRec(){
-  if(mediaRec && mediaRec.state==='recording') mediaRec.stop();
+/* The green bar moves when the microphone hears something. */
+function watchLevel(){
+  hearing=null;
+  try{
+    var ctx=new (window.AudioContext||window.webkitAudioContext)(), an=ctx.createAnalyser(), me={ctx:ctx,heard:false}; hearing=me;
+    an.fftSize=1024; ctx.createMediaStreamSource(stream).connect(an); var b=new Uint8Array(an.fftSize);
+    if(ctx.state==='suspended') ctx.resume();
+    (function look(){
+      if(hearing!==me) return;
+      an.getByteTimeDomainData(b); var top=0; for(var i=0;i<b.length;i++) top=Math.max(top,Math.abs(b[i]-128));
+      if(top>4) me.heard=true;
+      el('levelBar').style.width=Math.min(100,top*1.6)+'%'; setTimeout(look,80);
+    })();
+  }catch(_){ hearing=null; }
+}
+function stopRec(){ clearInterval(tInt); if(recording()) mediaRec.stop(); }
+function letGo(){
   clearInterval(tInt);
+  if(hearing){ try{ hearing.ctx.close(); }catch(_){} hearing=null; }
+  if(stream){ stream.getTracks().forEach(function(t){ t.onended=null; t.stop(); }); stream=null; }
 }
-function onStop(){
-  document.getElementById('dial').classList.remove('live');
-  var btn=document.getElementById('recBtn'); btn.textContent='Start recording'; btn.classList.add('btn-g'); btn.classList.remove('btn-red');
-  if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; }
-  if(!chunks.length){ return; }
-  var type=(mediaRec && mediaRec.mimeType) || 'audio/webm';
-  audioBlob=new Blob(chunks,{type:type});
-  var url=URL.createObjectURL(audioBlob);
-  var pl=document.getElementById('player'); pl.src=url; pl.style.display='block';
-  document.getElementById('reRecBtn').style.display='inline-block';
-  btn.style.display='none';
-  var st=document.getElementById('recStatus'); st.className='rec-status ok'; st.textContent='Got it ('+fmt(seconds)+'). Play it back — or re-record if you want another take.';
-  // to base64 for upload
-  var fr=new FileReader();
-  fr.onloadend=function(){
-    audioB64=String(fr.result||'').split(',')[1]||'';
-    if(audioB64.length>=3400000){
-      audioB64='';
-      var s2=document.getElementById('recStatus');
-      s2.className='rec-status err';
-      s2.textContent='That take is too large to send. Please record again and keep it under about 90 seconds.';
+async function toSound(blob){            // any recording this browser makes -> plain mono sound
+  var buf=await blob.arrayBuffer(), AC=window.AudioContext||window.webkitAudioContext, ctx=new AC(), a;
+  try{ a=await ctx.decodeAudioData(buf); } finally{ ctx.close(); }
+  var off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.max(1,Math.ceil(a.duration*RATE)),RATE), src=off.createBufferSource();
+  src.buffer=a; src.connect(off.destination); src.start();
+  return (await off.startRendering()).getChannelData(0);
+}
+async function toMp3(list){
+  await loadMp3();
+  var enc=new lamejs.Mp3Encoder(1,RATE,48), out=[], step=1152, n=0;
+  for(var p=0;p<list.length;p++){
+    for(var i=0;i<list[p].length;i+=step){
+      var f=list[p].subarray(i,i+step), pcm=new Int16Array(step);
+      for(var k=0;k<f.length;k++) pcm[k]=Math.max(-1,Math.min(1,f[k]))*32767;
+      var d=enc.encodeBuffer(pcm); if(d.length) out.push(new Uint8Array(d));
+      if(++n%200===0) await new Promise(function(r){ setTimeout(r,0); });   // keep the page moving on a slow phone
     }
-  };
-  fr.readAsDataURL(audioBlob);
+  }
+  var e=enc.flush(); if(e.length) out.push(new Uint8Array(e));
+  return new Blob(out,{type:'audio/mpeg'});
 }
-function resetRec(){
-  audioBlob=null; audioB64=''; chunks=[]; seconds=0;
-  document.getElementById('timer').textContent='0:00';
-  document.getElementById('player').style.display='none';
-  document.getElementById('reRecBtn').style.display='none';
-  var btn=document.getElementById('recBtn'); btn.style.display='inline-block'; btn.textContent='Start recording'; btn.classList.add('btn-g'); btn.classList.remove('btn-red');
-  var st=document.getElementById('recStatus'); st.className='rec-status'; st.textContent='';
+function loudest(f){ var m=0; for(var i=0;i<f.length;i++){ var a=Math.abs(f[i]); if(a>m) m=a; } return m; }
+function b64(blob){
+  return new Promise(function(ok,no){ var fr=new FileReader(); fr.onload=function(){ ok(String(fr.result).split(',')[1]||''); }; fr.onerror=no; fr.readAsDataURL(blob); });
 }
+async function onStop(){
+  var raw=new Blob(chunks,{type:(mediaRec && mediaRec.mimeType)||'audio/webm'}), mine=++takeNo, blob=null, sound=null, first=!parts.length;
+  letGo(); chunks=[]; busy=true; buttons('wait'); say('Getting your recording ready…');
+  try{ sound=await toSound(raw); }catch(_){}
+  if(mine!==takeNo) return;
+  if(sound && loudest(sound)<0.004){      // a muted microphone gives silence
+    busy=false; seconds=Math.round(lengthOf());
+    el('timer').textContent=fmt(seconds);
+    if(first){ buttons('none'); say('We didn’t hear anything. Please check that your microphone is on and not muted, then try again.','err'); }
+    else{ await ready(el('player')._blob); say('We didn’t hear anything in that last part, so we left it out. Please check your microphone.','err'); }
+    return;
+  }
+  if(sound){
+    parts.push(sound);
+    try{ blob=await toMp3(parts); }catch(_){ parts.pop(); }
+    if(mine!==takeNo) return;
+  }
+  if(!blob && !first){ seconds=Math.round(lengthOf()); el('timer').textContent=fmt(seconds); await ready(el('player')._blob); say('We couldn’t add that last part. What you recorded before is safe.','err'); return; }
+  if(parts.length){ seconds=Math.min(MAXSEC,Math.round(lengthOf())); el('timer').textContent=fmt(seconds); }
+  await ready(blob || raw);               // no MP3 on this browser: send what it made
+}
+function lengthOf(){ return parts.reduce(function(a,p){ return a+p.length; },0)/RATE; }
+async function ready(blob){
+  var mine=takeNo, t=''; try{ t=await b64(blob); }catch(_){}
+  if(mine!==takeNo) return;
+  busy=false;
+  if(!t || t.length>=3400000){ clearRec(); say('That recording could not be used. Please record again and keep it under about 90 seconds.','err'); return; }
+  audioB64=t; var pl=el('player');
+  if(pl._blob!==blob){ if(pl._url) URL.revokeObjectURL(pl._url); pl._blob=blob; pl._url=URL.createObjectURL(blob); pl.src=pl._url; }
+  buttons('done'); el('e5').textContent='';
+  say('Recorded ('+fmt(seconds)+'). Play it back'+(el('contBtn').hidden?', or delete it and start again.':', continue from where you stopped, or delete it and start again.'),'ok');
+}
+function playRec(){
+  var pl=el('player'); if(!pl.paused){ pl.pause(); return; }
+  pl.play().catch(function(){ say('This browser couldn’t play it. Your recording is still here, and you can send it.','err'); });
+}
+['play','pause','ended'].forEach(function(n){ el('player').addEventListener(n,function(){ el('playBtn').textContent=el('player').paused?'▶ Play it back':'❚❚ Pause'; }); });
+function deleteRec(){ if(window.confirm('Delete this recording? You can’t get it back.')) clearRec(); }
+function clearRec(){
+  takeNo++; if(recording()){ mediaRec.onstop=null; mediaRec.stop(); }
+  letGo(); busy=false; parts=[]; chunks=[]; audioB64=''; seconds=0;
+  var pl=el('player'); pl.pause(); if(pl._url) URL.revokeObjectURL(pl._url); pl._url=pl._blob=null; pl.removeAttribute('src');
+  el('timer').textContent='0:00'; buttons('none'); say('');
+}
+
+/* ---------- CV ---------- */
+var cvB64='', cvFile='', CV_MAX=2*1024*1024;
+async function pickCv(){
+  var f=el('cv').files[0], m=el('cvMsg'); if(!f) return;
+  cvB64=cvFile=''; el('cvRow').hidden=true; m.className='rec-status err';
+  if(!/\.(pdf|docx?)$/i.test(f.name)){ m.textContent='Please choose a PDF or a Word file.'; el('cv').value=''; return; }
+  if(f.size>CV_MAX){ m.textContent='That file is larger than 2 MB. Please save a smaller copy and choose it again.'; el('cv').value=''; return; }
+  var t=''; try{ t=await b64(f); }catch(_){}
+  if(el('cv').files[0]!==f) return;
+  if(!t){ m.textContent='We couldn’t read that file. Please choose it again.'; el('cv').value=''; return; }
+  cvB64=t; cvFile=f.name; el('cvName').textContent='✓ Added'; el('cvRow').hidden=false; m.className='rec-status'; m.textContent='';
+}
+function dropCv(){ cvB64=cvFile=''; el('cv').value=''; el('cvRow').hidden=true; el('cvMsg').textContent=''; }
 
 /* ---------- Review ---------- */
 function esc(s){ return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
@@ -885,7 +1023,7 @@ function buildReview(){
   html+=rblock('Running the business · Tell a friend', v('q6'), 4);
   html+=rblock('Running the business · You worked it out yourself', v('q3'), 4);
   html+=rblock('Running the business · Something new you learned', v('q8'), 4);
-  html+='<div class="review-block"><span class="edit" onclick="showStep(5)">edit</span><h4>Your voice</h4><p>'+(audioB64?('Recorded ('+fmt(seconds)+') ✓'):'<span class="empty">— no recording —</span>')+(VOICE_PROMPT?('<br><span class="empty">You were asked to: '+esc(VOICE_PROMPT)+'</span>'):'')+'</p></div>';
+  html+='<div class="review-block"><span class="edit" onclick="showStep(5)">edit</span><h4>Your CV and your voice</h4><p>CV: '+(cvFile?esc(cvFile):'<span class="empty">— not provided —</span>')+'<br>Voice: '+(audioB64?('Recorded ('+fmt(seconds)+') ✓'):'<span class="empty">— no recording —</span>')+(VOICE_PROMPT?('<br><span class="empty">You were asked to: '+esc(VOICE_PROMPT)+'</span>'):'')+'</p></div>';
   document.getElementById('reviewBox').innerHTML=html;
 }
 
@@ -898,7 +1036,7 @@ async function submitApp(){
   var payload={
     name:v('name'), age:v('age'), location:v('location'), contact:v('contact'), links:v('links'), finance:v('finance'), fibrex:v('fibrex'),
     x1:v('x1'), x_recent:v('x_recent'), x_excite:v('x_excite'), x_forward:v('x_forward'), x3:v('x3'), x_news:v('x_news'), x_news_take:v('x_news_take'),
-    s1:v('s1'), s2:v('s2'), s3:v('s3'), q2:v('q2'), q3:v('q3'), q4:v('q4'), q5:v('q5'), q6:v('q6'), q8:v('q8'), audio:audioB64,
+    s1:v('s1'), s2:v('s2'), s3:v('s3'), q2:v('q2'), q3:v('q3'), q4:v('q4'), q5:v('q5'), q6:v('q6'), q8:v('q8'), audio:audioB64, cv:cvB64,
     voicePrompt:VOICE_PROMPT,
     signals:{ minutes: startedAt ? Math.round((Date.now()-startedAt)/60000) : null, pasted: Object.keys(pasted), device:DEVICE, startContact:START_CONTACT, startName:START_NAME }
   };
@@ -921,14 +1059,14 @@ function previewAll(){
   var b=document.getElementById('previewBanner'); if(b) b.hidden=false;
   var p=document.getElementById('prog'); if(p) p.style.display='none';
   var f=document.getElementById('newsFollow'); if(f) f.hidden=false;   // reveal the conditional question
-  buildVoicePrompt(); showToday();                                     // show one example of the randomised prompt
+  rooms(); buildVoicePrompt(); showToday();                                     // show one example of the randomised prompt
   document.querySelectorAll('.step').forEach(function(s){ s.classList.add('on'); });
 }
 
 /* Typed answers are saved, so leaving is fine. Warn only if a recording would be lost, or this browser can't save. */
 window.addEventListener('beforeunload', function(e){
   if(SUBMITTED || PREVIEW) return;
-  if(!audioB64 && (SAVE_OK || !['name','s1','s2','s3','q2','q4','q5'].some(function(id){ return v(id); }))) return;
+  if(!audioB64 && !cvB64 && (SAVE_OK || !['name','s1','s2','s3','q2','q4','q5'].some(function(id){ return v(id); }))) return;
   e.preventDefault(); e.returnValue='';
 });
 
