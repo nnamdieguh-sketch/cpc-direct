@@ -20,11 +20,12 @@ img{max-width:100%}
 .savebar{border:1px solid rgba(0,196,160,0.25);border-radius:12px;padding:16px 18px;margin-top:16px;font-size:0.88rem;line-height:1.6}
 .savebtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}
 .wipe{background:none;border:none;color:inherit;opacity:.75;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:8px 0}
-body.preview .savebar,body.preview .clock,body.preview #askBtn{display:none}
-.ask{border:1px solid var(--border2);border-radius:12px;padding:14px 18px;margin:0 0 22px;font-size:0.92rem;line-height:1.6}
-.ask[hidden],.clock[hidden],#askBtn[hidden]{display:none}
+body.preview .savebar,body.preview .clock,body.preview #askNote{display:none}
+.ask{border:1px solid var(--border2);border-radius:12px;padding:14px 18px;margin:22px 0 0;font-size:0.92rem;line-height:1.6;scroll-margin-top:170px;outline:none}
+.ask[hidden],.clock[hidden],#askNote[hidden]{display:none}
 .askhead{color:var(--gold)}
 .clock{border:1px solid var(--border2);border-radius:12px;padding:10px 16px;margin-bottom:16px;font-size:0.88rem;line-height:1.5;position:sticky;top:78px;z-index:5;background:#14182b}
+.two{margin-bottom:26px}
 #gmForm input,#gmForm textarea,#gmForm select{scroll-margin-top:170px}
 .clock b{color:var(--gold)}
 .clock.last{border-color:var(--gold)}
@@ -246,6 +247,7 @@ body.preview .card{border-color:var(--border2)}
       <b>You have 48 hours. Take a full day to think</b>
       <p>Read the questions today, then leave them alone. Go to the market, cook, sleep on it. Good ideas often come when you're busy with something else. Come back tomorrow and write. Nobody gets extra marks for being quick.</p>
       <p style="margin-top:8px">Your 48 hours start when you open the questions, and the page shows how much time you have left. Your answers are saved on this phone or computer as you type, so come back on the same one, in the same browser. You'll need a microphone at the end.</p>
+      <p style="margin-top:8px"><b style="display:inline">Please use one device only.</b> Our system shows us if the questions were opened on more than one.</p>
     </div>
   </div>
 
@@ -291,10 +293,8 @@ body.preview .card{border-color:var(--border2)}
       <div class="card">
         <h3>Before you begin</h3>
         <p class="sub"><strong style="color:var(--white);font-weight:600">Applications close 31&nbsp;January&nbsp;2027.</strong> Start when you know you'll have the next two days. If you start after 29 January, you have until midnight on the 31st.</p>
-        <p class="sub" style="margin-top:-14px">🌱 <strong style="color:var(--white);font-weight:600">You have 48 hours from when you open the questions.</strong> Read them, carry them around with you for a full day, then come back and write.</p>
+        <p class="sub" style="margin-top:-14px">🌱 <strong style="color:var(--white);font-weight:600">You have 48 hours from when you open the questions.</strong> They come after the next page. Read them, carry them around with you for a full day, then come back and write.</p>
         <p class="sub" style="margin-top:-14px">🗣️ Use your own words. If you reach the next stage, we'll <strong style="color:var(--white);font-weight:600">talk about your answers together</strong>.</p>
-        <button type="button" class="btn btn-o" id="askBtn" onclick="openQuestions()" style="margin-bottom:22px">Show the questions and start my 48 hours</button>
-        <div class="ask" id="askList" hidden><b class="askhead">The main questions</b><ol id="askItems"></ol></div>
         <label class="consent"><input type="checkbox" id="c1"><span>I agree that CPC Direct may review my answers and my voice recording for this job. I understand that a computer reads the written answers first. Later steps may be done by a computer or a person.</span></label>
         <label class="consent"><input type="checkbox" id="c2"><span>My answers are true and are my own work. I agree to the <a href="#terms" onclick="openTerms(event)">terms of this process</a>. My information is used only for this application and is kept private.</span></label>
         <div class="err-msg" id="e0"></div>
@@ -316,8 +316,10 @@ body.preview .card{border-color:var(--border2)}
         <div class="field"><label for="fibrex">Does MTN FibreX reach the area where you live? <span class="req">*</span><span class="hint">You'll work from home, so this matters. Not sure? <a href="https://www.mtn.ng/fibrex-coverage/" target="_blank" rel="noopener">Check your area on MTN's website</a>. It opens in a new tab and your answers stay here.</span></label><select id="fibrex"><option value="">Choose one</option><option>Yes, I already have it at home</option><option>Yes, it reaches my area</option><option>No, not yet</option><option>I checked but couldn't tell</option></select></div>
         <div class="field"><label>Accounting or finance background <span class="hint">Optional — qualifications (ICAN, ACCA, a degree) or work you've done with accounts</span></label><input id="finance" maxlength="400" placeholder="e.g. ICAN, 5 years as an accountant"></div>
         <div class="field"><label>Links <span class="hint">Optional — LinkedIn, portfolio, anything that shows your work</span></label><input id="links" maxlength="500" placeholder="https://…"></div>
+        <p class="sub" id="askNote" style="margin:18px 0 0">📱 <b>Ready?</b> The button below opens the questions and starts your 48 hours. Please stay on this device and browser until you send. Our system shows us if you use more than one.</p>
+        <div class="ask" id="askList" tabindex="-1" hidden><b class="askhead">The main questions</b><ol id="askItems"></ol><p style="margin:14px 0 0">Now close this page and go and live your day. Come back on this same device and browser when the ideas come.</p></div>
         <div class="err-msg" id="e1"></div>
-        <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(1)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(1)">Continue →</button></div>
+        <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(1)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" id="next1" onclick="next(1)">Show the questions and start my 48 hours</button></div>
       </div>
     </div>
 
@@ -483,6 +485,7 @@ body.preview .card{border-color:var(--border2)}
       <li><strong>Optional:</strong> your age range, location, accounting or finance background, and any links you choose to share. Your age range is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
       <li><strong>While you are applying,</strong> what you type is saved in this browser, on this device, so you can take your time and come back. We can't see it until you submit. It is removed when you submit, when you press “Delete my answers from this device”, or when you open this page after your 48 hours have ended. On a shared computer, please delete it before you leave.</li>
+      <li><strong>Time and device.</strong> When you open the questions, we record the time, the type of device and browser (for example, “Android phone, Chrome”), and a random number we give your browser, with a scrambled form of your contact detail. This shows us how long you took and whether more than one device was used. It does not change your marks. The random number stays in your browser after your answers are deleted.</li>
       <li><strong>A voice recording</strong> you make in your browser. It is audio only; no video or image of you is captured, and your camera is never accessed.</li>
       <li><strong>How this page is used.</strong> We use a session-analytics tool (Microsoft Clarity) that records page activity — clicks, scrolling, how long you spend on each step, and whether text was typed or pasted. It helps us improve the page and satisfy ourselves that an application was genuinely completed by the person applying. <strong>What you write is masked and is not captured in those recordings</strong> — we read your answers from the application you submit, not from a replay. It runs only on our own pages: we do not follow you to other websites, and we never sell or share this for advertising.</li>
     </ul>
@@ -557,12 +560,12 @@ function next(from){
   var e=document.getElementById('e'+from); if(e)e.textContent='';
   if(from===0){
     if(!document.getElementById('c1').checked || !document.getElementById('c2').checked){ e.textContent='Please tick both boxes to continue.'; return; }
-    startClock();
   }
   if(from===1){
     if(!v('name')){ e.textContent='Please tell us your name.'; return; }
     if(!v('contact') || !isReach(v('contact'))){ e.textContent='Please give a valid email or phone number so we can reach you.'; return; }
     if(!v('fibrex')){ e.textContent='Please tell us if MTN FibreX reaches the area where you live.'; return; }
+    if(!startedAt){ openQuestions(); return; }      // first press opens the questions; the next one continues
   }
   // step 2 (a little about you) is all optional — nothing to validate
   if(from===3){
@@ -662,7 +665,7 @@ var KEEP='gm_draft', HOURS=48, LAST_HOUR=3600000, CLOSES=Date.parse('2027-01-31T
 function draftFields(){ return document.querySelectorAll('#gmForm input[id], #gmForm textarea[id], #gmForm select[id]'); }
 function saveDraft(){
   if(PREVIEW || SUBMITTED) return;
-  var d={f:{},saved:Date.now(),step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT};
+  var d={f:{},saved:Date.now(),step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT,sc:START_CONTACT,sn:START_NOTED};
   draftFields().forEach(function(el){ d.f[el.id] = el.type==='checkbox' ? el.checked : el.value; });
   try{ localStorage.setItem(KEEP,JSON.stringify(d)); SAVE_OK=true; SAVED_AT=d.saved; }catch(_){ SAVE_OK=false; }
   saveNote(SAVE_OK ? '✓ Your answers are saved on this device.' : 'This browser can’t save your answers. Please copy them somewhere safe before you leave this page.');
@@ -679,8 +682,31 @@ function readDraft(){
    midnight that day, Nigerian time. */
 function endsAt(){ var e=startedAt+HOURS*3600000; return startedAt<CLOSES ? Math.min(e,CLOSES) : e; }
 function startClock(){ if(PREVIEW) return; if(!startedAt) startedAt=Date.now(); tick(); }
-function openQuestions(){ startClock(); showQuestions(); saveDraft(); }
-function showQuestions(){ document.getElementById('askBtn').hidden=true; document.getElementById('askList').hidden=false; }
+function openQuestions(){
+  startClock(); START_CONTACT=v('contact'); showQuestions(); saveDraft(); noteStart();
+  var l=document.getElementById('askList'); l.scrollIntoView({block:'start',behavior:'smooth'}); l.focus({preventScroll:true});
+}
+function showQuestions(){
+  document.getElementById('askNote').hidden=true; document.getElementById('askList').hidden=false;
+  document.getElementById('next1').textContent='Continue →';
+}
+/* Tells our server when, and on what kind of device, the questions were opened.
+   DEVICE is a random number for this browser; it stays after the answers are deleted. */
+var START_CONTACT='', START_NOTED=false, NOTING=false, DEVICE=(function(){
+  var k='gm_device', d=''; try{ d=localStorage.getItem(k)||''; }catch(_){}
+  if(!/^[a-f0-9]{32}$/.test(d)){
+    d=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)),function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+    try{ localStorage.setItem(k,d); }catch(_){}
+  }
+  return d;
+})();
+function noteStart(){
+  if(PREVIEW || START_NOTED || NOTING || !startedAt || !START_CONTACT) return;
+  NOTING=true;
+  fetch('/api/gm-start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contact:START_CONTACT,device:DEVICE})})
+    .then(function(r){ if(r.ok){ START_NOTED=true; if(!SUBMITTED) saveDraft(); } }).catch(function(){}).then(function(){ NOTING=false; });
+}
+window.addEventListener('online',noteStart);
 function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
 function endText(){
   try{ return new Date(endsAt()).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}); }
@@ -721,10 +747,10 @@ function restoreDraft(){
   if(!d || !d.f) return false;
   SAVED_AT=d.saved||0;
   draftFields().forEach(function(el){ if(!(el.id in d.f)) return; if(el.type==='checkbox') el.checked=!!d.f[el.id]; else el.value=d.f[el.id]||''; });
-  startedAt=d.at||0; pasted=d.pasted||{}; VOICE_PROMPT=d.voice||'';
+  startedAt=d.at||0; pasted=d.pasted||{}; VOICE_PROMPT=d.voice||''; START_CONTACT=d.sc||''; START_NOTED=!!d.sn;
   [['s1','cc1'],['q2','cc2'],['q3','cc3']].forEach(function(p){ cc(document.getElementById(p[0]),p[1]); });
   checkNews();
-  if(startedAt){ tick(); if(SUBMITTED) return true; showQuestions(); }
+  if(startedAt){ tick(); if(SUBMITTED) return true; showQuestions(); noteStart(); }
   var step=Math.min(+d.step||0,5);                 // the recording has to be made again
   if(!step) return false;
   if(VOICE_PROMPT) document.getElementById('voicePromptText').textContent=VOICE_PROMPT;
@@ -873,7 +899,7 @@ async function submitApp(){
     x1:v('x1'), x_recent:v('x_recent'), x_excite:v('x_excite'), x_forward:v('x_forward'), x3:v('x3'), x_news:v('x_news'), x_news_take:v('x_news_take'),
     s1:v('s1'), s2:v('s2'), s3:v('s3'), q2:v('q2'), q3:v('q3'), q4:v('q4'), q5:v('q5'), q6:v('q6'), q8:v('q8'), audio:audioB64,
     voicePrompt:VOICE_PROMPT,
-    signals:{ minutes: startedAt ? Math.round((Date.now()-startedAt)/60000) : null, pasted: Object.keys(pasted) }
+    signals:{ minutes: startedAt ? Math.round((Date.now()-startedAt)/60000) : null, pasted: Object.keys(pasted), device:DEVICE, startContact:START_CONTACT }
   };
   try{
     var r=await fetch('/api/gm-apply',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });

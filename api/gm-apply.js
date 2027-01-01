@@ -12,10 +12,12 @@
 //        x_forward/x3/x_news/x_news_take, s1..s3, q2..q6, q8, audio(base64) } -> { ok }
 // GET  -> { configured }
 //
-// Env: ANTHROPIC_API_KEY (review), RESEND_API_KEY + GM_NOTIFY_EMAIL
+// Env: MC_REPORTER_PW (time and devices), ANTHROPIC_API_KEY (review), RESEND_API_KEY + GM_NOTIFY_EMAIL
 //      (or SUPPORT_NOTIFY_EMAIL) for the email, optional SUPPORT_FROM_EMAIL.
 
 module.exports.config = { maxDuration: 60 };
+
+const { devicesFor, goodDevice, kindOf } = require('./_gm-devices.js');
 
 const MODEL = 'claude-opus-4-8'; // deep first-pass; hiring is low-volume, high-stakes
 
@@ -130,6 +132,31 @@ function howLong(m) {
   return Math.round(m / 60) + ' hours';
 }
 
+// Time taken and devices, for the founder's email only. Uses the first time any of
+// their devices opened the questions, so starting again elsewhere doesn't reset it.
+const LIMIT_MIN = 49 * 60; // 48 hours plus the last hour the page allows
+function wat(ms) {
+  return new Date(ms).toLocaleString('en-GB', { timeZone: 'Africa/Lagos', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+}
+function timing(list, mine, ownMinutes, now) {
+  const first = list && list.length ? Math.round((now - list[0].at) / 60000) : null;
+  const took = Math.max(first === null ? -1 : first, ownMinutes === null ? -1 : ownMinutes);
+  const over = took > LIMIT_MIN;
+  let t = `TIME TAKEN: ${took < 0 ? 'unknown' : howLong(took)}${over ? ' (MORE THAN THE 48 HOURS ALLOWED)' : ''}\n`;
+  if (took >= 0) t += `Opened the questions: ${wat(now - took * 60000)}. Sent: ${wat(now)} (Nigerian time)\n`;
+  let count = 0;
+  if (!list) t += `DEVICES: couldn't be checked this time. Sent from: ${mine.kind}\n`;
+  else {
+    const all = list.some((d) => d.device === mine.device) ? list : list.concat([{ device: mine.device, kind: mine.kind, at: null }]);
+    count = all.length;
+    t += count === 1 ? `DEVICES: 1 (${all[0].kind})\n`
+      : `DEVICES: ${count} (two browsers on one phone or computer also count as two)\n`
+        + all.map((d, i) => `  ${i + 1}. ${d.kind}. ${d.at ? 'Opened the questions ' + wat(d.at) : 'Opening time not recorded'}${d.device === mine.device ? '. Sent from this one' : ''}\n`).join('');
+  }
+  const tag = (count > 1 ? ` — ${count} DEVICES` : '') + (over ? ' — OVER TIME' : '');
+  return { text: t + '\n', tag };
+}
+
 function grade(txt) {
   if (!txt) return null;
   const s = {
@@ -196,9 +223,15 @@ module.exports = async (req, res) => {
   const to = (process.env.GM_NOTIFY_EMAIL || process.env.SUPPORT_NOTIFY_EMAIL || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (!rk || !to.length) { res.status(200).json({ ok: false, notConfigured: true, error: 'The applications inbox isn’t set up yet.' }); return; }
 
-  const raw = await review(app);
+  const mine = { device: goodDevice(sig.device), kind: kindOf(req.headers && req.headers['user-agent']) };
+  const sentAt = Date.now();
+  const [raw, list] = await Promise.all([
+    review(app),
+    devicesFor([app.contact, String(sig.startContact || '').slice(0, 160)]).catch(() => null),
+  ]);
+  const time = timing(list, mine, app.minutes, sentAt);
   const g = grade(raw);
-  const tag = g ? ' — ' + g.verdict : '';
+  const tag = (g ? ' — ' + g.verdict : '') + time.tag;
 
   let reviewBlock;
   if (g) {
@@ -223,12 +256,13 @@ module.exports = async (req, res) => {
 
   const text = `NEW GENERAL MANAGER APPLICATION\n\n`
     + `MTN FibreX at home: ${app.fibrex || 'not answered'}\n\n`
+    + time.text
     + reviewBlock
     + `— CANDIDATE —\nName: ${app.name}\nAge range: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\nAccounting or finance: ${app.finance || '—'}\n\n`
     + `— A LITTLE ABOUT THEM —\nWhat draws them to the role:\n${app.x1 || '—'}\n\nThis past year (study/work + likes/dislikes):\n${app.x_recent || '—'}\n\nExcites them beyond money:\n${app.x_excite || '—'}\n\nLooking forward to:\n${app.x_forward || '—'}\n\nProud of (not on a CV):\n${app.x3 || '—'}\n\nLatest Nigerian news that caught their eye:\n${app.x_news || '—'}\n\nTheir take on it:\n${app.x_news_take || '—'}\n\n`
     + `— MAKE IT SIMPLE —\nExplaining CPC Direct to a woman in Wuse Market:\n${app.s1}\n\nOne week in one Nigerian's life, with our apps:\n${app.s2 || '—'}\n\nWhat they would remove, join or rename:\n${app.s3 || '—'}\n\nFirst 90 days:\n${app.q2}\n\n`
     + `— RUNNING THE BUSINESS —\nCovering our costs (one sale covers them, profit starts with the second):\n${app.q4 || '—'}\n\nMonth four, founder unreachable:\n${app.q5 || '—'}\n\nTelling a friend about something they love:\n${app.q6 || '—'}\n\nA time they figured something out:\n${app.q3 || '—'}\n\nLast tool they taught themselves:\n${app.q8 || '—'}\n\n`
-    + `— HOW IT WAS COMPLETED —\nFrom starting to sending, including breaks: ${howLong(app.minutes)}\nPasted rather than typed: ${app.pastedList || 'none detected'}\n\n`
+    + `— HOW IT WAS COMPLETED —\nPasted rather than typed: ${app.pastedList || 'none detected'}\n\n`
     + (attachments.length
         ? `A voice pitch is attached to this email.\nThey were asked to say their full name and today's date, then: ${app.voicePrompt || '(prompt not recorded)'}`
         : (audioTooBig
