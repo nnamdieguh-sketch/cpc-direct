@@ -3,8 +3,8 @@
 // application arrives, so the founder's email can show time taken and devices).
 //
 // Records live in Mission Control's private database (gm_starts), written and
-// read by the same courier login as support-ticket.js. The contact detail is
-// never stored: only a keyed hash of it, which is enough to match two devices.
+// read by the same courier login as support-ticket.js. The name and contact
+// detail are never stored: only keyed hashes, which are enough to match two devices.
 // Env: VITE_MC_REPORTER_PW or MC_REPORTER_PW. Everything here fails quietly:
 // an applicant is never blocked because this record couldn't be made.
 const crypto = require('crypto');
@@ -42,6 +42,21 @@ function whoIs(contact) {
   return crypto.createHmac('sha256', courier().password || 'none').update('gm:' + key).digest('hex').slice(0, 32);
 }
 
+// Each word of the name, hashed on its own, so "Ngozi Okafor", "OKAFOR Ngozi" and
+// "Mrs Ngozi A. Okafor" can be seen as the same name.
+const TITLES = new Set(['mr', 'mrs', 'ms', 'miss', 'dr', 'chief', 'engr', 'barr', 'prof', 'alhaji', 'alhaja', 'hajia', 'hajiya', 'pastor', 'rev', 'sir', 'madam']);
+function nameWords(name) {
+  const words = String(name || '').normalize('NFD').replace(/[\u0300-\u036f'’`]/g, '').toLowerCase()
+    .split(/[^a-z]+/).filter((w) => w.length > 1 && !TITLES.has(w));
+  return [...new Set(words)].slice(0, 6)
+    .map((w) => crypto.createHmac('sha256', courier().password || 'none').update('gm-name:' + w).digest('hex').slice(0, 16));
+}
+// Two names in common, or the same single name when that is all either one gave.
+function sameName(a, b) {
+  const both = a.filter((w) => b.includes(w)).length;
+  return both >= 2 || (both === 1 && a.length === 1 && b.length === 1);
+}
+
 const goodDevice = (d) => (/^[a-f0-9]{32}$/.test(String(d || '')) ? String(d) : '');
 
 // "Android phone, Chrome": enough for a person to recognise, nothing more.
@@ -57,7 +72,7 @@ function kindOf(ua) {
 }
 
 // One record per person per device. A second visit from the same device changes nothing.
-async function recordStart(contact, device, ua) {
+async function recordStart(contact, name, device, ua) {
   const who = whoIs(contact), dev = goodDevice(device);
   if (!who || !dev) return false;
   const token = await signIn();
@@ -67,7 +82,8 @@ async function recordStart(contact, device, ua) {
     body: JSON.stringify({ writes: [{
       update: {
         name: `${DOCS}/gm_starts/${who}_${dev}`,
-        fields: { who: { stringValue: who }, device: { stringValue: dev }, kind: { stringValue: kindOf(ua) } },
+        fields: { who: { stringValue: who }, device: { stringValue: dev }, kind: { stringValue: kindOf(ua) },
+          names: { arrayValue: { values: nameWords(name).map((w) => ({ stringValue: w })) } } },
       },
       currentDocument: { exists: false },
       updateTransforms: [{ fieldPath: 'startedAt', setToServerValue: 'REQUEST_TIME' }],
@@ -77,28 +93,41 @@ async function recordStart(contact, device, ua) {
 }
 
 // Every device that opened the questions for this person, oldest first. null = couldn't check.
-async function devicesFor(contacts) {
+// by: 'contact' when the contact detail matches, 'name' when only the name does.
+async function devicesFor(contacts, names) {
   const whos = [...new Set(contacts.map(whoIs).filter(Boolean))];
-  if (!whos.length) return null;
+  const people = names.map(nameWords).filter((n) => n.length);
+  const words = [...new Set(people.flat())];
+  if (!whos.length && !words.length) return null;
   const token = await signIn();
   if (!token) return null;
-  const r = await fetch(`${API}:runQuery`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ structuredQuery: {
-      from: [{ collectionId: 'gm_starts' }],
-      where: { fieldFilter: { field: { fieldPath: 'who' }, op: 'IN', value: { arrayValue: { values: whos.map((w) => ({ stringValue: w })) } } } },
-      limit: 50,
-    } }), ...quick(),
+  const find = async (field, op, values) => {
+    if (!values.length) return [];
+    const r = await fetch(`${API}:runQuery`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ structuredQuery: {
+        from: [{ collectionId: 'gm_starts' }],
+        where: { fieldFilter: { field: { fieldPath: field }, op, value: { arrayValue: { values: values.map((v) => ({ stringValue: v })) } } } },
+        limit: 500,
+      } }), ...quick(),
+    });
+    if (!r.ok) throw new Error('query');
+    return (await r.json()).map((x) => x.document && x.document.fields).filter((f) => f && f.startedAt);
+  };
+  const [byContact, byName] = await Promise.all([find('who', 'IN', whos), find('names', 'ARRAY_CONTAINS_ANY', words)]);
+  const found = {};
+  const add = (f, by) => {
+    const d = { device: f.device.stringValue, kind: f.kind.stringValue, at: Date.parse(f.startedAt.timestampValue), by };
+    const old = found[d.device];
+    if (!old) found[d.device] = d;
+    else if (old.by === by) old.at = Math.min(old.at, d.at);
+  };
+  byContact.forEach((f) => add(f, 'contact'));
+  byName.forEach((f) => {
+    const theirs = ((f.names.arrayValue || {}).values || []).map((v) => v.stringValue);
+    if (people.some((n) => sameName(n, theirs))) add(f, 'name');
   });
-  if (!r.ok) return null;
-  const byDevice = {};
-  (await r.json()).forEach((x) => {
-    const f = x.document && x.document.fields;
-    if (!f || !f.startedAt) return;
-    const d = { device: f.device.stringValue, kind: f.kind.stringValue, at: Date.parse(f.startedAt.timestampValue) };
-    if (!byDevice[d.device] || d.at < byDevice[d.device].at) byDevice[d.device] = d;
-  });
-  return Object.values(byDevice).sort((a, b) => a.at - b.at);
+  return Object.values(found).sort((a, b) => a.at - b.at);
 }
 
-module.exports = { recordStart, devicesFor, whoIs, kindOf, goodDevice };
+module.exports = { recordStart, devicesFor, nameWords, sameName, kindOf, goodDevice };

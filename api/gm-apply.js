@@ -134,26 +134,32 @@ function howLong(m) {
 
 // Time taken and devices, for the founder's email only. Uses the first time any of
 // their devices opened the questions, so starting again elsewhere doesn't reset it.
+// A match on the name alone is shown but doesn't change the time, because two
+// different applicants can share a name.
 const LIMIT_MIN = 49 * 60; // 48 hours plus the last hour the page allows
 function wat(ms) {
   return new Date(ms).toLocaleString('en-GB', { timeZone: 'Africa/Lagos', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
 }
 function timing(list, mine, ownMinutes, now) {
-  const first = list && list.length ? Math.round((now - list[0].at) / 60000) : null;
-  const took = Math.max(first === null ? -1 : first, ownMinutes === null ? -1 : ownMinutes);
+  const mins = (d) => Math.round((now - d.at) / 60000);
+  const sure = (list || []).filter((d) => d.by === 'contact' || d.device === mine.device);
+  const maybe = (list || []).filter((d) => !sure.includes(d));
+  const took = Math.max(sure.length ? mins(sure[0]) : -1, ownMinutes === null ? -1 : ownMinutes);
   const over = took > LIMIT_MIN;
   let t = `TIME TAKEN: ${took < 0 ? 'unknown' : howLong(took)}${over ? ' (MORE THAN THE 48 HOURS ALLOWED)' : ''}\n`;
   if (took >= 0) t += `Opened the questions: ${wat(now - took * 60000)}. Sent: ${wat(now)} (Nigerian time)\n`;
-  let count = 0;
-  if (!list) t += `DEVICES: couldn't be checked this time. Sent from: ${mine.kind}\n`;
-  else {
-    const all = list.some((d) => d.device === mine.device) ? list : list.concat([{ device: mine.device, kind: mine.kind, at: null }]);
-    count = all.length;
-    t += count === 1 ? `DEVICES: 1 (${all[0].kind})\n`
-      : `DEVICES: ${count} (two browsers on one phone or computer also count as two)\n`
-        + all.map((d, i) => `  ${i + 1}. ${d.kind}. ${d.at ? 'Opened the questions ' + wat(d.at) : 'Opening time not recorded'}${d.device === mine.device ? '. Sent from this one' : ''}\n`).join('');
+  if (!list) return { text: t + `DEVICES: couldn't be checked this time. Sent from: ${mine.kind}\n\n`, tag: over ? ' — OVER TIME' : '' };
+  const all = sure.some((d) => d.device === mine.device) ? sure : sure.concat([{ device: mine.device, kind: mine.kind, at: null }]);
+  t += all.length === 1 ? `DEVICES: 1 (${all[0].kind})\n`
+    : `DEVICES: ${all.length} (two browsers on one phone or computer also count as two)\n`
+      + all.map((d, i) => `  ${i + 1}. ${d.kind}. ${d.at ? 'Opened the questions ' + wat(d.at) : 'Opening time not recorded'}${d.device === mine.device ? '. Sent from this one' : ''}\n`).join('');
+  if (maybe.length) {
+    t += `SAME NAME, DIFFERENT CONTACT DETAIL: ${maybe.length} other device${maybe.length > 1 ? 's' : ''}\n`
+      + maybe.map((d) => `  - ${d.kind}. Opened the questions ${wat(d.at)}\n`).join('')
+      + `  This may be the same person, or someone else with the same name. Please ask.`
+      + `${mins(maybe[0]) > took ? ` If it is the same person, they took ${howLong(mins(maybe[0]))}.` : ''}\n`;
   }
-  const tag = (count > 1 ? ` — ${count} DEVICES` : '') + (over ? ' — OVER TIME' : '');
+  const tag = (all.length > 1 ? ` — ${all.length} DEVICES` : '') + (maybe.length ? ' — SAME NAME ON ANOTHER DEVICE' : '') + (over ? ' — OVER TIME' : '');
   return { text: t + '\n', tag };
 }
 
@@ -227,7 +233,7 @@ module.exports = async (req, res) => {
   const sentAt = Date.now();
   const [raw, list] = await Promise.all([
     review(app),
-    devicesFor([app.contact, String(sig.startContact || '').slice(0, 160)]).catch(() => null),
+    devicesFor([app.contact, String(sig.startContact || '').slice(0, 160)], [app.name, String(sig.startName || '').slice(0, 120)]).catch(() => null),
   ]);
   const time = timing(list, mine, app.minutes, sentAt);
   const g = grade(raw);

@@ -307,7 +307,7 @@ body.preview .card{border-color:var(--border2)}
       <div class="card">
         <h3>About you</h3>
         <p class="sub">Just the basics, so we can reach you.</p>
-        <div class="field"><label>Full name <span class="req">*</span></label><input id="name" maxlength="120" placeholder="Your name" autocomplete="name"></div>
+        <div class="field"><label>Full name <span class="req">*</span><span class="hint">First name and surname</span></label><input id="name" maxlength="120" placeholder="Your name" autocomplete="name"></div>
         <div class="two">
           <div class="field"><label for="age">Age range <span class="hint">Optional</span></label><select id="age"><option value="">Prefer not to say</option><option>Under 20</option><option>20 to 24</option><option>25 to 29</option><option>30 to 34</option><option>35 to 39</option><option>40 to 44</option><option>45 to 49</option><option>50 to 54</option><option>55 or older</option></select></div>
           <div class="field"><label>Where you're based <span class="hint">Optional — city / area</span></label><input id="location" maxlength="140" placeholder="e.g. Abuja" autocomplete="address-level2"></div>
@@ -485,7 +485,7 @@ body.preview .card{border-color:var(--border2)}
       <li><strong>Optional:</strong> your age range, location, accounting or finance background, and any links you choose to share. Your age range is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
       <li><strong>While you are applying,</strong> what you type is saved in this browser, on this device, so you can take your time and come back. We can't see it until you submit. It is removed when you submit, when you press “Delete my answers from this device”, or when you open this page after your 48 hours have ended. On a shared computer, please delete it before you leave.</li>
-      <li><strong>Time and device.</strong> When you open the questions, we record the time, the type of device and browser (for example, “Android phone, Chrome”), and a random number we give your browser, with a scrambled form of your contact detail. This shows us how long you took and whether more than one device was used. It does not change your marks. The random number stays in your browser after your answers are deleted.</li>
+      <li><strong>Time and device.</strong> When you open the questions, we record the time, the type of device and browser (for example, “Android phone, Chrome”), and a random number we give your browser, with a scrambled form of your name and contact detail. This shows us how long you took and whether more than one device was used. It does not change your marks. The random number stays in your browser after your answers are deleted.</li>
       <li><strong>A voice recording</strong> you make in your browser. It is audio only; no video or image of you is captured, and your camera is never accessed.</li>
       <li><strong>How this page is used.</strong> We use a session-analytics tool (Microsoft Clarity) that records page activity — clicks, scrolling, how long you spend on each step, and whether text was typed or pasted. It helps us improve the page and satisfy ourselves that an application was genuinely completed by the person applying. <strong>What you write is masked and is not captured in those recordings</strong> — we read your answers from the application you submit, not from a replay. It runs only on our own pages: we do not follow you to other websites, and we never sell or share this for advertising.</li>
     </ul>
@@ -563,6 +563,7 @@ function next(from){
   }
   if(from===1){
     if(!v('name')){ e.textContent='Please tell us your name.'; return; }
+    if(v('name').split(/\s+/).length<2){ e.textContent='Please give your first name and your surname.'; return; }
     if(!v('contact') || !isReach(v('contact'))){ e.textContent='Please give a valid email or phone number so we can reach you.'; return; }
     if(!v('fibrex')){ e.textContent='Please tell us if MTN FibreX reaches the area where you live.'; return; }
     if(!startedAt){ openQuestions(); return; }      // first press opens the questions; the next one continues
@@ -665,7 +666,7 @@ var KEEP='gm_draft', HOURS=48, LAST_HOUR=3600000, CLOSES=Date.parse('2027-01-31T
 function draftFields(){ return document.querySelectorAll('#gmForm input[id], #gmForm textarea[id], #gmForm select[id]'); }
 function saveDraft(){
   if(PREVIEW || SUBMITTED) return;
-  var d={f:{},saved:Date.now(),step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT,sc:START_CONTACT,sn:START_NOTED};
+  var d={f:{},saved:Date.now(),step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT,sc:START_CONTACT,nm:START_NAME,sn:START_NOTED};
   draftFields().forEach(function(el){ d.f[el.id] = el.type==='checkbox' ? el.checked : el.value; });
   try{ localStorage.setItem(KEEP,JSON.stringify(d)); SAVE_OK=true; SAVED_AT=d.saved; }catch(_){ SAVE_OK=false; }
   saveNote(SAVE_OK ? '✓ Your answers are saved on this device.' : 'This browser can’t save your answers. Please copy them somewhere safe before you leave this page.');
@@ -683,7 +684,7 @@ function readDraft(){
 function endsAt(){ var e=startedAt+HOURS*3600000; return startedAt<CLOSES ? Math.min(e,CLOSES) : e; }
 function startClock(){ if(PREVIEW) return; if(!startedAt) startedAt=Date.now(); tick(); }
 function openQuestions(){
-  startClock(); START_CONTACT=v('contact'); showQuestions(); saveDraft(); noteStart();
+  startClock(); START_CONTACT=v('contact'); START_NAME=v('name'); showQuestions(); saveDraft(); noteStart();
   var l=document.getElementById('askList'); l.scrollIntoView({block:'start',behavior:'smooth'}); l.focus({preventScroll:true});
 }
 function showQuestions(){
@@ -692,7 +693,7 @@ function showQuestions(){
 }
 /* Tells our server when, and on what kind of device, the questions were opened.
    DEVICE is a random number for this browser; it stays after the answers are deleted. */
-var START_CONTACT='', START_NOTED=false, NOTING=false, DEVICE=(function(){
+var START_CONTACT='', START_NAME='', START_NOTED=false, NOTING=false, DEVICE=(function(){
   var k='gm_device', d=''; try{ d=localStorage.getItem(k)||''; }catch(_){}
   if(!/^[a-f0-9]{32}$/.test(d)){
     d=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)),function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
@@ -703,7 +704,7 @@ var START_CONTACT='', START_NOTED=false, NOTING=false, DEVICE=(function(){
 function noteStart(){
   if(PREVIEW || START_NOTED || NOTING || !startedAt || !START_CONTACT) return;
   NOTING=true;
-  fetch('/api/gm-start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contact:START_CONTACT,device:DEVICE})})
+  fetch('/api/gm-start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contact:START_CONTACT,name:START_NAME,device:DEVICE})})
     .then(function(r){ if(r.ok){ START_NOTED=true; if(!SUBMITTED) saveDraft(); } }).catch(function(){}).then(function(){ NOTING=false; });
 }
 window.addEventListener('online',noteStart);
@@ -747,7 +748,7 @@ function restoreDraft(){
   if(!d || !d.f) return false;
   SAVED_AT=d.saved||0;
   draftFields().forEach(function(el){ if(!(el.id in d.f)) return; if(el.type==='checkbox') el.checked=!!d.f[el.id]; else el.value=d.f[el.id]||''; });
-  startedAt=d.at||0; pasted=d.pasted||{}; VOICE_PROMPT=d.voice||''; START_CONTACT=d.sc||''; START_NOTED=!!d.sn;
+  startedAt=d.at||0; pasted=d.pasted||{}; VOICE_PROMPT=d.voice||''; START_CONTACT=d.sc||''; START_NAME=d.nm||''; START_NOTED=!!d.sn;
   [['s1','cc1'],['q2','cc2'],['q3','cc3']].forEach(function(p){ cc(document.getElementById(p[0]),p[1]); });
   checkNews();
   if(startedAt){ tick(); if(SUBMITTED) return true; showQuestions(); noteStart(); }
@@ -899,7 +900,7 @@ async function submitApp(){
     x1:v('x1'), x_recent:v('x_recent'), x_excite:v('x_excite'), x_forward:v('x_forward'), x3:v('x3'), x_news:v('x_news'), x_news_take:v('x_news_take'),
     s1:v('s1'), s2:v('s2'), s3:v('s3'), q2:v('q2'), q3:v('q3'), q4:v('q4'), q5:v('q5'), q6:v('q6'), q8:v('q8'), audio:audioB64,
     voicePrompt:VOICE_PROMPT,
-    signals:{ minutes: startedAt ? Math.round((Date.now()-startedAt)/60000) : null, pasted: Object.keys(pasted), device:DEVICE, startContact:START_CONTACT }
+    signals:{ minutes: startedAt ? Math.round((Date.now()-startedAt)/60000) : null, pasted: Object.keys(pasted), device:DEVICE, startContact:START_CONTACT, startName:START_NAME }
   };
   try{
     var r=await fetch('/api/gm-apply',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });

@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (_) { body = {}; } }
   body = body || {};
   try {
-    const ok = await recordStart(String(body.contact || '').slice(0, 160), body.device, req.headers['user-agent']);
+    const ok = await recordStart(String(body.contact || '').slice(0, 160), String(body.name || '').slice(0, 120), body.device, req.headers['user-agent']);
     if (!ok) console.error('gm-start: not recorded');
   } catch (_) { console.error('gm-start: not recorded'); }
   res.status(200).json({ ok: true });
