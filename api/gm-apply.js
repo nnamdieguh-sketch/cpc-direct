@@ -8,7 +8,7 @@
 // The verdict is computed here from the scored dimensions (deterministic), NOT
 // taken from the model's own say-so — so it always tracks the scores.
 //
-// POST { name, age, location, contact, links, x1/x_recent/x_excite/
+// POST { name, age, location, contact, links, finance, fibrex, x1/x_recent/x_excite/
 //        x_forward/x3/x_news/x_news_take, q1..q9, audio(base64) } -> { ok }
 // GET  -> { configured }
 //
@@ -152,6 +152,7 @@ module.exports = async (req, res) => {
     contact: String(body.contact || '').slice(0, 160),
     links: String(body.links || '').slice(0, 500),
     finance: String(body.finance || '').slice(0, 400),
+    fibrex: String(body.fibrex || '').slice(0, 60), // for the founder only, never sent to the reviewer
     x1: String(body.x1 || '').slice(0, 3000),
     x_recent: String(body.x_recent || '').slice(0, 3000),
     x_excite: String(body.x_excite || '').slice(0, 3000),
@@ -214,6 +215,7 @@ module.exports = async (req, res) => {
   }
 
   const text = `NEW GENERAL MANAGER APPLICATION\n\n`
+    + `MTN FibreX at home: ${app.fibrex || 'not answered'}\n\n`
     + reviewBlock
     + `— CANDIDATE —\nName: ${app.name}\nAge range: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\nAccounting or finance: ${app.finance || '—'}\n\n`
     + `— A LITTLE ABOUT THEM —\nWhat draws them to the role:\n${app.x1 || '—'}\n\nThis past year (study/work + likes/dislikes):\n${app.x_recent || '—'}\n\nExcites them beyond money:\n${app.x_excite || '—'}\n\nLooking forward to:\n${app.x_forward || '—'}\n\nProud of (not on a CV):\n${app.x3 || '—'}\n\nLatest Nigerian news that caught their eye:\n${app.x_news || '—'}\n\nTheir take on it:\n${app.x_news_take || '—'}\n\n`
