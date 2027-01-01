@@ -241,8 +241,9 @@ module.exports = async (req, res) => {
 
   const cv = typeof body.cv === 'string' ? body.cv : '';
   const cvKind = cv ? kindOfFile(cv) : null;
-  if (cv && (!cvKind || !['pdf', 'docx', 'doc'].includes(cvKind[0]) || cv.length > 2900000)) {
-    res.status(400).json({ ok: false, error: 'We couldn’t use your CV file. Please go back, and choose a PDF or Word file up to 2 MB, or remove it.' }); return;
+  if (!cv) { res.status(400).json({ ok: false, error: 'Please go back and add your CV. If you can’t see a place for it, refresh this page. Your typed answers are saved.' }); return; }
+  if (!cvKind || !['pdf', 'docx', 'doc'].includes(cvKind[0]) || cv.length > 2900000) {
+    res.status(400).json({ ok: false, error: 'We couldn’t use your CV file. Please go back, and choose a PDF or Word file up to 2 MB.' }); return;
   }
 
   const rk = process.env.RESEND_API_KEY;
@@ -281,10 +282,10 @@ module.exports = async (req, res) => {
     attachments.push({ filename: `voice-${safe}.${k[0]}`, content: body.audio, content_type: k[1] });
   }
   const voiceSent = attachments.length > 0;
-  if (cv) attachments.push({ filename: `cv-${safe}.${cvKind[0]}`, content: cv, content_type: cvKind[1] });
+  attachments.push({ filename: `cv-${safe}.${cvKind[0]}`, content: cv, content_type: cvKind[1] });
 
   const text = `NEW GENERAL MANAGER APPLICATION\n\n`
-    + `MTN FibreX at home: ${app.fibrex || 'not answered'}\nCV: ${cv ? 'attached' : 'not given (it is optional)'}\n\n`
+    + `MTN FibreX at home: ${app.fibrex || 'not answered'}\nCV: attached\n\n`
     + time.text
     + reviewBlock
     + `— CANDIDATE —\nName: ${app.name}\nAge range: ${app.age || '—'}\nLocation: ${app.location || '—'}\nContact: ${app.contact}\nLinks: ${app.links || '—'}\nAccounting or finance: ${app.finance || '—'}\n\n`

@@ -261,7 +261,7 @@ body.preview .card{border-color:var(--border2)}
     <div>
       <b>You have 48 hours. Take a full day to think</b>
       <p>Read the questions today, then leave them alone. Go to the market, cook, sleep on it. Good ideas often come when you're busy with something else. Come back tomorrow and write. Nobody gets extra marks for being quick.</p>
-      <p style="margin-top:8px">Your 48 hours start when you open the questions, and the page shows how much time you have left. Your answers are saved on this phone or computer as you type, so come back on the same one, in the same browser. You'll need a microphone at the end, and your CV if you have one (PDF or Word).</p>
+      <p style="margin-top:8px">Your 48 hours start when you open the questions, and the page shows how much time you have left. Your answers are saved on this phone or computer as you type, so come back on the same one, in the same browser. You'll need your CV (PDF or Word) and a microphone at the end.</p>
       <p style="margin-top:8px"><b style="display:inline">Please use one device only.</b> Our system shows us if the questions were opened on more than one.</p>
     </div>
   </div>
@@ -277,7 +277,7 @@ body.preview .card{border-color:var(--border2)}
       <li><span class="dot"></span><span class="txt"><b>Use good tools, and a small team.</b> Software does much of the routine work here. You decide who you need, and when.</span></li>
     </ul>
     <div class="package"><b>The package:</b> salary + commission + profit-sharing, so you share directly in what you build. <b>You work from home</b> — all equipment is provided, including transport to meetings. Good home internet matters here, so please <a href="https://www.mtn.ng/fibrex-coverage/" target="_blank" rel="noopener">check that MTN FibreX reaches your area</a> before you apply. You'll have real freedom here, and you'll share in the results.</div>
-    <p><b>You don't need a particular degree or job title.</b> Experience with accounts is a plus, not a must. We particularly welcome applications from women.</p>
+    <p><b>You don't need a particular degree or job title,</b> but we do ask for your CV. Experience with accounts is a plus, not a must. We particularly welcome applications from women.</p>
     <p class="links">New to us? Look around before you answer. Start with <a href="https://www.cpc-direct.com" target="_blank" rel="noopener">cpc-direct.com</a>. Then see <a href="https://www.accessemergingmarkets.com" target="_blank" rel="noopener">accessemergingmarkets.com</a> and its <a href="https://www.accessemergingmarkets.com/planner" target="_blank" rel="noopener"><b>Events Portal</b></a>, which you would also look after. Each link opens in a new tab.</p>
   </div>
 
@@ -417,7 +417,7 @@ body.preview .card{border-color:var(--border2)}
         <h3>Your CV and your voice</h3>
         <p class="sub">This is the last step before you send. Your CV and your recording are not saved if you leave this page, so do this when you're ready to send.</p>
         <div class="field cv">
-          <label for="cv">Your CV <span class="hint">Optional. PDF or Word, up to 2 MB.</span></label>
+          <label for="cv">Your CV <span class="req">*</span><span class="hint">PDF or Word, up to 2 MB.</span></label>
           <input type="file" id="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="pickCv()">
           <div class="cvrow" id="cvRow" hidden><span id="cvName"></span><button type="button" class="wipe" onclick="dropCv()">Remove</button></div>
           <div class="rec-status" id="cvMsg" role="status"></div>
@@ -504,8 +504,8 @@ body.preview .card{border-color:var(--border2)}
 
     <h4>2. What we collect</h4>
     <ul>
-      <li><strong>Required:</strong> your name, one contact detail (email or phone), and whether MTN FibreX reaches the area where you live. That last answer is not given to the automated review.</li>
-      <li><strong>Optional:</strong> your age range, location, accounting or finance background, your CV, and any links you choose to share. Your age range and your CV are not given to the automated review. A person reads your CV.</li>
+      <li><strong>Required:</strong> your name, one contact detail (email or phone), whether MTN FibreX reaches the area where you live, and your CV. Your FibreX answer and your CV are not given to the automated review. A person reads your CV.</li>
+      <li><strong>Optional:</strong> your age range, location, accounting or finance background, and any links you choose to share. Your age range is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
       <li><strong>While you are applying,</strong> what you type is saved in this browser, on this device, so you can take your time and come back. We can't see it until you submit. It is removed when you submit, when you press “Delete my answers from this device”, or when you open this page after your 48 hours have ended. On a shared computer, please delete it before you leave.</li>
       <li><strong>Time and device.</strong> When you open the questions, we record the time, the type of device and browser (for example, “Android phone, Chrome”), and a random number we give your browser, with a scrambled form of your name and contact detail. This shows us how long you took and whether more than one device was used. It does not change your marks. The random number stays in your browser after your answers are deleted.</li>
@@ -630,6 +630,7 @@ function next(from){
   }
   if(from===5){
     // the voice pitch is required
+    if(!cvB64){ e.textContent='Please add your CV to continue. A PDF or Word file is fine.'; return; }
     if(recording()){ e.textContent='Please press Stop first.'; return; }
     if(busy){ e.textContent='Your recording is nearly ready. Please try again in a moment.'; return; }
     if(!audioB64){
