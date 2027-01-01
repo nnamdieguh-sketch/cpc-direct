@@ -34,7 +34,7 @@ SHORT IS NOT A FAULT: a clear two-line answer beats a polished page. Pidgin, pla
 - Learning: a specific tool they really taught themselves, and how. Specific and modest beats a list of names. Mark down any sign of someone who thinks they know it all. (Q8)
 - Drive: curiosity and working things out without instructions. (Q3)
 
-Then judge AUTHENTICITY: whether this reads like the candidate's own work. We ASK candidates to take a full day or more, to think away from the form, and to come back. So a long time is normal, and so is pasting in notes they wrote elsewhere: neither is a concern by itself, and neither is finishing quickly. Real concerns are in the words: generic essay-speak that never touches THIS business, or answers that contradict each other. Say plainly if nothing concerns you; most applicants are honest.
+Then judge AUTHENTICITY: whether this reads like the candidate's own work. Candidates have 48 hours, and we ASK them to take a full day to think away from the form. So a long time is normal, and so is pasting in notes they wrote elsewhere: neither is a concern by itself, and neither is finishing quickly. Real concerns are in the words: generic essay-speak that never touches THIS business, or answers that contradict each other. Say plainly if nothing concerns you; most applicants are honest.
 
 Finally write two sharp, simple questions the founder should ask this person live. At least one must ask them to make something simpler on the spot.
 
@@ -123,12 +123,11 @@ function scoreOf(txt, label) {
 // person marks. Someone must be simple, and at least sound on money and on
 // finishing things, before the suggestion is ADVANCE.
 const WEIGHTS = { Simplicity: 4, Vision: 3, Commercial: 1.5, Ownership: 1.5, Strategy: 1, Learning: 0.5, Drive: 0.5 };
-// People are asked to take a day or more, so show days and hours, not minutes.
+// People have 48 hours, so show hours, not minutes.
 function howLong(m) {
   if (m === null) return 'unknown';
   if (m < 90) return m + ' minutes';
-  if (m < 48 * 60) return Math.round(m / 60) + ' hours';
-  return Math.round(m / 1440) + ' days';
+  return Math.round(m / 60) + ' hours';
 }
 
 function grade(txt) {
