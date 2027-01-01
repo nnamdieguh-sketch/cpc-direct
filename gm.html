@@ -244,7 +244,7 @@ body.preview .card{border-color:var(--border2)}
       <li><span class="dot"></span><span class="txt"><b>Build the team behind you.</b> You decide who you need, and when.</span></li>
       <li><span class="dot"></span><span class="txt"><b>Be the face of the company.</b> Clear, articulate and credible with clients and partners.</span></li>
     </ul>
-    <div class="package"><b>The package:</b> salary + commission + profit-sharing, so you share directly in what you build. <b>You work from home</b> — all equipment is provided, including transport to meetings. This is a thinking job, not a routine one: real ownership, and real upside if you deliver.</div>
+    <div class="package"><b>The package:</b> salary + commission + profit-sharing, so you share directly in what you build. <b>You work from home</b> — all equipment is provided, including transport to meetings. Good home internet matters here, so please <a href="https://www.mtn.ng/fibrex-coverage/" target="_blank" rel="noopener">check that MTN FibreX reaches your area</a> before you apply. This is a thinking job, not a routine one: real ownership, and real upside if you deliver.</div>
     <p><b>Accountants and people with a finance background are especially encouraged to apply.</b> We also particularly welcome applications from women.</p>
     <p class="links">New to us? Take a few minutes to look around before you answer — it genuinely helps. Explore <a href="https://www.cpc-direct.com" target="_blank" rel="noopener">cpc-direct.com</a>, and on <a href="https://www.accessemergingmarkets.com" target="_blank" rel="noopener">accessemergingmarkets.com</a> be sure to open the <a href="https://www.accessemergingmarkets.com/planner" target="_blank" rel="noopener"><b>Events Portal</b></a> — it's a real part of what you'd be running day to day, so it's worth understanding how it works and who it serves. Each link opens in a new tab, so this page stays where it is.</p>
   </div>
@@ -295,6 +295,7 @@ body.preview .card{border-color:var(--border2)}
           <div class="field"><label>Where you're based <span class="hint">Optional — city / area</span></label><input id="location" maxlength="140" placeholder="e.g. Abuja" autocomplete="address-level2"></div>
         </div>
         <div class="field"><label>How we reach you <span class="req">*</span><span class="hint">Email or phone (WhatsApp is fine)</span></label><input id="contact" maxlength="160" placeholder="email@example.com or +234…"></div>
+        <div class="field"><label for="fibrex">Does MTN FibreX reach the area where you live? <span class="req">*</span><span class="hint">You'll work from home, so this matters. Not sure? <a href="https://www.mtn.ng/fibrex-coverage/" target="_blank" rel="noopener">Check your area on MTN's website</a>. It opens in a new tab and your answers stay here.</span></label><select id="fibrex"><option value="">Choose one</option><option>Yes, I already have it at home</option><option>Yes, it reaches my area</option><option>No, not yet</option><option>I checked but couldn't tell</option></select></div>
         <div class="field"><label>Accounting or finance background <span class="hint">Optional — qualifications (ICAN, ACCA, a degree) or work you've done with accounts</span></label><input id="finance" maxlength="400" placeholder="e.g. ICAN, 5 years as an accountant"></div>
         <div class="field"><label>Links <span class="hint">Optional — LinkedIn, portfolio, anything that shows your work</span></label><input id="links" maxlength="500" placeholder="https://…"></div>
         <div class="err-msg" id="e1"></div>
@@ -447,7 +448,7 @@ body.preview .card{border-color:var(--border2)}
 
     <h4>2. What we collect</h4>
     <ul>
-      <li><strong>Required:</strong> your name and one contact detail (email or phone).</li>
+      <li><strong>Required:</strong> your name, one contact detail (email or phone), and whether MTN FibreX reaches the area where you live. That last answer is not given to the automated review.</li>
       <li><strong>Optional:</strong> your age range, location, accounting or finance background, and any links you choose to share. Your age range is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
       <li><strong>While you are applying,</strong> what you type is kept in this browser tab so that a reload doesn't lose it. It is removed when you submit or close the tab.</li>
@@ -528,6 +529,7 @@ function next(from){
   if(from===1){
     if(!v('name')){ e.textContent='Please tell us your name.'; return; }
     if(!v('contact') || !isReach(v('contact'))){ e.textContent='Please give a valid email or phone number so we can reach you.'; return; }
+    if(!v('fibrex')){ e.textContent='Please tell us if MTN FibreX reaches the area where you live.'; return; }
   }
   // step 2 (a little about you) is all optional — nothing to validate
   if(from===3){
@@ -730,7 +732,7 @@ function buildReview(){
   var name=v('name'), age=v('age'), loc=v('location'), contact=v('contact'), links=v('links');
   var who = esc(name) + (age?(' · Age '+esc(age)):'') + (loc?(' · '+esc(loc)):'');
   var html='';
-  html+='<div class="review-block"><span class="edit" onclick="showStep(1)">edit</span><h4>Candidate</h4><p>'+who+'<br>'+esc(contact)+(links?('<br>'+esc(links)):'')+'</p></div>';
+  html+='<div class="review-block"><span class="edit" onclick="showStep(1)">edit</span><h4>Candidate</h4><p>'+who+'<br>'+esc(contact)+(links?('<br>'+esc(links)):'')+'<br>MTN FibreX at home: '+esc(v('fibrex'))+'</p></div>';
   var about=[];
   if(v('finance')) about.push('Accounting or finance: '+v('finance'));
   if(v('x1')) about.push('What draws you: '+v('x1'));
@@ -763,7 +765,7 @@ async function submitApp(){
   var btn=document.getElementById('submitBtn');
   btn.disabled=true; btn.textContent='Sending…';
   var payload={
-    name:v('name'), age:v('age'), location:v('location'), contact:v('contact'), links:v('links'), finance:v('finance'),
+    name:v('name'), age:v('age'), location:v('location'), contact:v('contact'), links:v('links'), finance:v('finance'), fibrex:v('fibrex'),
     x1:v('x1'), x_recent:v('x_recent'), x_excite:v('x_excite'), x_forward:v('x_forward'), x3:v('x3'), x_news:v('x_news'), x_news_take:v('x_news_take'),
     q1:v('q1'), q2:v('q2'), q3:v('q3'), q4:v('q4'), q5:v('q5'), q6:v('q6'), q7:v('q7'), q8:v('q8'), q9:v('q9'), audio:audioB64,
     voicePrompt:VOICE_PROMPT,
