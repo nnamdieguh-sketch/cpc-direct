@@ -16,7 +16,16 @@ a{color:var(--teal)}
 img{max-width:100%}
 
 .kept{background:rgba(0,196,160,0.1);border:1px solid rgba(0,196,160,0.35);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:0.9rem}
-.kept[hidden]{display:none}
+.kept[hidden],.savebar[hidden]{display:none}
+.savebar{border:1px solid rgba(0,196,160,0.25);border-radius:12px;padding:16px 18px;margin-top:16px;font-size:0.88rem;line-height:1.6}
+.savebtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}
+.wipe{background:none;border:none;color:inherit;opacity:.75;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:8px 0}
+body.preview .savebar{display:none}
+.ask{border:1px solid var(--border2);border-radius:12px;padding:14px 18px;margin:0 0 22px;font-size:0.92rem;line-height:1.6}
+.ask summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.ask ol{margin:14px 0 0;padding-left:20px}
+.ask li{margin-bottom:12px}
+.ask li b{display:block}
 
 /* Top bar */
 .bar{position:sticky;top:0;z-index:50;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,12,26,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
@@ -219,7 +228,7 @@ body.preview .card{border-color:var(--border2)}
   <!-- INTRO -->
   <div class="eyebrow">Now hiring · Abuja · Applications close 31&nbsp;January&nbsp;2027</div>
   <h1>General Manager,<br><span class="ac">CPC Direct</span></h1>
-  <p class="lede">We build apps that make everyday life and business easier in Nigeria. We need one person to run them all: someone who can take a complicated thing and make it simple, and who can picture what it could become. You'll also be the face of the company, and help it cover its costs by month 6 and make a profit by month 9. Applying takes about 30 minutes: a few questions and a short voice recording.</p>
+  <p class="lede">We build apps that make everyday life and business easier in Nigeria. We need one person to run them all: someone who can take a complicated thing and make it simple, and who can picture what it could become. You'll also be the face of the company, and help it cover its costs by month 6 and make a profit by month 9. To apply, you answer a few questions and record your voice for about a minute. Take as long as you like.</p>
   <div class="facts">
     <span class="fact"><span class="d"></span>Abuja · work from home</span>
     <span class="fact"><span class="d"></span>Salary + commission + profit-share</span>
@@ -227,10 +236,11 @@ body.preview .card{border-color:var(--border2)}
   </div>
 
   <div class="prep">
-    <span class="ico">💻📱</span>
+    <span class="ico">🌱</span>
     <div>
-      <b>Best done on a laptop, with your phone beside you</b>
-      <p>There's a good amount of writing, so a proper keyboard will make this much easier on you — and keep your phone to hand for looking around our sites as you go. You'll also need a working microphone for the short voice recording at the end; your browser will ask permission when you get there. Give yourself about 30 uninterrupted minutes somewhere quiet, and try to answer in one sitting. What you type stays saved while this tab is open, so you can look around our sites and come back. If you close the tab, you'll have to start again.</p>
+      <b>Take your time. A full day is best</b>
+      <p>Read the questions today, then leave them alone. Go to the market, cook, sleep on it. Good ideas often come when you're busy with something else. Come back tomorrow, or later, when you feel ready. There is no clock, and nobody gets extra marks for being quick.</p>
+      <p style="margin-top:8px">Your answers are saved on this phone or computer as you type. Come back on the same one, in the same browser. You'll need a microphone at the end.</p>
     </div>
   </div>
 
@@ -246,7 +256,7 @@ body.preview .card{border-color:var(--border2)}
     </ul>
     <div class="package"><b>The package:</b> salary + commission + profit-sharing, so you share directly in what you build. <b>You work from home</b> — all equipment is provided, including transport to meetings. Good home internet matters here, so please <a href="https://www.mtn.ng/fibrex-coverage/" target="_blank" rel="noopener">check that MTN FibreX reaches your area</a> before you apply. You'll have real freedom here, and you'll share in the results.</div>
     <p><b>You don't need a particular degree or job title.</b> Experience with accounts is a plus, not a must. We particularly welcome applications from women.</p>
-    <p class="links">New to us? Take a few minutes to look around before you answer — it genuinely helps. Explore <a href="https://www.cpc-direct.com" target="_blank" rel="noopener">cpc-direct.com</a>, and on <a href="https://www.accessemergingmarkets.com" target="_blank" rel="noopener">accessemergingmarkets.com</a> be sure to open the <a href="https://www.accessemergingmarkets.com/planner" target="_blank" rel="noopener"><b>Events Portal</b></a> — it's a real part of what you'd be running day to day, so it's worth understanding how it works and who it serves. Each link opens in a new tab, so this page stays where it is.</p>
+    <p class="links">New to us? Look around before you answer. Start with <a href="https://www.cpc-direct.com" target="_blank" rel="noopener">cpc-direct.com</a>. Then see <a href="https://www.accessemergingmarkets.com" target="_blank" rel="noopener">accessemergingmarkets.com</a> and its <a href="https://www.accessemergingmarkets.com/planner" target="_blank" rel="noopener"><b>Events Portal</b></a>, which you would also look after. Each link opens in a new tab.</p>
   </div>
 
   <!-- PREVIEW BANNER (founder-only) -->
@@ -268,17 +278,18 @@ body.preview .card{border-color:var(--border2)}
 
   <form id="gmForm" onsubmit="return false" data-clarity-mask="True">
 
-    <div class="kept" id="keptNote" hidden>Welcome back. Your answers are still here. If you had recorded your voice, please record it again.</div>
+    <div class="kept" id="keptNote" hidden>Welcome back. Your answers are still here. Take your time. If you had recorded your voice, please record it again.</div>
 
     <!-- STEP 0 — Start & consent -->
     <div class="step on" data-step="0">
       <div class="card">
         <h3>Before you begin</h3>
-        <p class="sub"><strong style="color:var(--white);font-weight:600">Applications close 31&nbsp;January&nbsp;2027.</strong> Your application is reviewed automatically as a first step. Based on that review, we decide on next steps — which may also be automated or handled by a member of our team. Please read and agree to continue.</p>
-        <p class="sub" style="margin-top:-14px">💻📱 One more time: this goes much better on a <strong style="color:var(--white);font-weight:600">laptop with your phone beside you</strong>, in one sitting of about 30 minutes, somewhere you can record a short voice note.</p>
-        <p class="sub" style="margin-top:-14px">🗣️ If you're chosen for the second stage, we'll <strong style="color:var(--white);font-weight:600">talk through this with you live</strong> — so please answer in your own words. It's your thinking we're interested in, not a polished essay.</p>
-        <label class="consent"><input type="checkbox" id="c1"><span>I consent to CPC Direct reviewing my written answers and voice recording for this hiring process. I understand the first step is reviewed automatically, and later steps may be automated or reviewed by a person.</span></label>
-        <label class="consent"><input type="checkbox" id="c2"><span>I confirm my answers are my own work and truthful, and I agree to the <a href="#terms" onclick="openTerms(event)">terms of this process</a>. My information will be used only to assess my application and kept confidential.</span></label>
+        <p class="sub"><strong style="color:var(--white);font-weight:600">Applications close 31&nbsp;January&nbsp;2027.</strong> You can start today and send it any time before then.</p>
+        <p class="sub" style="margin-top:-14px">🌱 <strong style="color:var(--white);font-weight:600">Please take at least a full day.</strong> Read the questions now, carry them around with you, and write when you feel ready.</p>
+        <p class="sub" style="margin-top:-14px">🗣️ Use your own words. If you reach the next stage, we'll <strong style="color:var(--white);font-weight:600">talk about your answers together</strong>.</p>
+        <details class="ask" id="askList"><summary>Read the main questions first</summary><ol id="askItems"></ol></details>
+        <label class="consent"><input type="checkbox" id="c1"><span>I agree that CPC Direct may review my answers and my voice recording for this job. I understand that a computer reads the written answers first. Later steps may be done by a computer or a person.</span></label>
+        <label class="consent"><input type="checkbox" id="c2"><span>My answers are true and are my own work. I agree to the <a href="#terms" onclick="openTerms(event)">terms of this process</a>. My information is used only for this application and is kept private.</span></label>
         <div class="err-msg" id="e0"></div>
         <div class="nav-row"><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(0)">Start application →</button></div>
       </div>
@@ -288,7 +299,7 @@ body.preview .card{border-color:var(--border2)}
     <div class="step" data-step="1">
       <div class="card">
         <h3>About you</h3>
-        <p class="sub">The basics. We'll reach out on the contact you give.</p>
+        <p class="sub">Just the basics, so we can reach you.</p>
         <div class="field"><label>Full name <span class="req">*</span></label><input id="name" maxlength="120" placeholder="Your name" autocomplete="name"></div>
         <div class="two">
           <div class="field"><label for="age">Age range <span class="hint">Optional</span></label><select id="age"><option value="">Prefer not to say</option><option>Under 20</option><option>20 to 24</option><option>25 to 29</option><option>30 to 34</option><option>35 to 39</option><option>40 to 44</option><option>45 to 49</option><option>50 to 54</option><option>55 or older</option></select></div>
@@ -307,14 +318,14 @@ body.preview .card{border-color:var(--border2)}
     <div class="step" data-step="2">
       <div class="card">
         <h3>A little about you 😊</h3>
-        <p class="sub">Relax — this part is just a friendly chat. ✨ There are no right answers, nothing is being marked, and you can skip anything you'd rather not share. We simply like to know the person behind the application.</p>
-        <div class="field"><label>What draws you to a role like this? 💡 <span class="hint">Optional</span></label><textarea id="x1" maxlength="3000" placeholder="What makes this one interesting to you…"></textarea></div>
-        <div class="field"><label>Tell us about your last year — what have you been studying or doing? 🌱 <span class="hint">Optional — it doesn't have to be a formal job. A role, a hustle, a project, school — all count. What do you enjoy about it, and what frustrates you?</span></label><textarea id="x_recent" maxlength="3000" placeholder="What you've been up to, and what you like or dislike about it…"></textarea></div>
-        <div class="field"><label>Other than money, what gets you excited? ⚡ <span class="hint">Optional</span></label><textarea id="x_excite" maxlength="3000" placeholder="What genuinely energises you…"></textarea></div>
-        <div class="field"><label>What are you looking forward to? 🌟 <span class="hint">Optional — near or far, work or life.</span></label><textarea id="x_forward" maxlength="3000" placeholder="Something you're looking forward to…"></textarea></div>
-        <div class="field"><label>Something you're proud of that wouldn't show up on a CV? 🙌 <span class="hint">Optional</span></label><textarea id="x3" maxlength="3000" placeholder="Something you built, led, or figured out…"></textarea></div>
-        <div class="field"><label>What's the latest thing in Nigerian news that caught your attention? 📰 <span class="hint">Optional — anything at all, and why it stuck with you.</span></label><textarea id="x_news" maxlength="3000" oninput="checkNews()" placeholder="A story you've been following…"></textarea></div>
-        <div class="field" id="newsFollow" hidden><label>Oh, that's close to what we work on — what's your take on it? 💬 <span class="hint">No pressure — just your honest read. Where's the opportunity or the risk, and what might a company like ours do about it?</span></label><textarea id="x_news_take" maxlength="3000" placeholder="Your read on it…"></textarea></div>
+        <p class="sub">This part is just a chat. There are no marks here, and you can skip anything. We'd simply like to know you.</p>
+        <div class="field"><label>What do you like about this job? 💡<span class="hint">Optional</span></label><textarea id="x1" maxlength="3000" placeholder="What I like is…"></textarea></div>
+        <div class="field"><label>What have you been doing this past year? 🌱<span class="hint">Optional. A job, a business, school, raising children: it all counts. What did you enjoy, and what annoyed you?</span></label><textarea id="x_recent" maxlength="3000" placeholder="This past year, I…"></textarea></div>
+        <div class="field"><label>Apart from money, what makes you happy? ⚡<span class="hint">Optional</span></label><textarea id="x_excite" maxlength="3000" placeholder="I love…"></textarea></div>
+        <div class="field"><label>What are you looking forward to? 🌟<span class="hint">Optional. Big or small.</span></label><textarea id="x_forward" maxlength="3000" placeholder="I can't wait for…"></textarea></div>
+        <div class="field"><label>What are you proud of that is not on your CV? 🙌<span class="hint">Optional</span></label><textarea id="x3" maxlength="3000" placeholder="I once…"></textarea></div>
+        <div class="field"><label>Which news story in Nigeria caught your attention lately? 📰<span class="hint">Optional. Tell us why it stayed with you.</span></label><textarea id="x_news" maxlength="3000" oninput="checkNews()" placeholder="I read that…"></textarea></div>
+        <div class="field" id="newsFollow" hidden><label>That is close to what we do. What do you think about it? 💬<span class="hint">Optional. What could a company like ours do about it?</span></label><textarea id="x_news_take" maxlength="3000" placeholder="I think…"></textarea></div>
         <div class="err-msg" id="e2"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(2)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(2)">Continue →</button></div>
       </div>
@@ -324,7 +335,7 @@ body.preview .card{border-color:var(--border2)}
     <div class="step" data-step="3">
       <div class="card">
         <h3>Make it simple</h3>
-        <p class="sub">No big grammar needed. Short and clear beats long and clever. Pidgin is welcome. Look around our apps and site first, then tell us what you see.</p>
+        <p class="sub">No big grammar needed. Short and clear is better than long. Pidgin is welcome. Not ready? Leave it and come back another day.</p>
         <div class="field">
           <label>1. Explain it. <span class="req">*</span><span class="hint">A woman who sells tomatoes in Wuse Market asks you what CPC Direct does. Tell her in about three sentences, using words she would use herself.</span></label>
           <textarea id="s1" maxlength="400" oninput="cc(this,'cc1')" placeholder="Madam, you know how…"></textarea>
@@ -352,27 +363,27 @@ body.preview .card{border-color:var(--border2)}
     <div class="step" data-step="4">
       <div class="card">
         <h3>Running the business</h3>
-        <p class="sub">Five practical ones. These are the real things the job throws at you — answer them the way you'd talk them through with a colleague, not the way you'd write an exam. 🙂</p>
+        <p class="sub">These are real things you would deal with in this job. Answer the way you would talk to a friend. 🙂</p>
         <div class="field">
-          <label>1. Here's something we actually think about. <span class="req">*</span><span class="hint">We sell a service for ₦500,000. Each one costs us ₦300,000 to deliver. We also spend ₦200,000 every month on things like tools, data and pay, however many we sell. How many must we sell in a month before we start to make a profit? And what would you change to make it easier? Show us how you think it through. That matters more than the exact number.</span></label>
-          <textarea id="q4" maxlength="4000" placeholder="How you'd work it out, and what you'd change…"></textarea>
+          <label>1. Do the sums. <span class="req">*</span><span class="hint">We sell a service for ₦500,000. Each one costs us ₦300,000 to deliver. We also spend ₦200,000 every month on things like tools, data and pay, however many we sell. How many must we sell in a month before we start to make a profit? And what would you change to make it easier? Show us how you thought about it. That matters more than the exact number.</span></label>
+          <textarea id="q4" maxlength="4000" placeholder="This is how I see it…"></textarea>
         </div>
         <div class="field">
-          <label>2. Picture month four. <span class="req">*</span><span class="hint">Sales are slower than we hoped, and we're away for two weeks and can't be reached. What do you get on with until we're back?</span></label>
-          <textarea id="q5" maxlength="4000" placeholder="What you'd do, and in what order…"></textarea>
+          <label>2. You are in charge. <span class="req">*</span><span class="hint">It is your fourth month. Sales are slow. We are away for two weeks and you can't reach us. What do you do?</span></label>
+          <textarea id="q5" maxlength="4000" placeholder="First, I would…"></textarea>
         </div>
         <div class="field">
-          <label>3. Think of something you genuinely love. <span class="hint">Optional but recommended — one of our products, a business you admire, even your favourite spot to eat. Now tell a friend in Abuja who's never heard of it why they should try it. Just write it the way you'd actually say it out loud.</span></label>
-          <textarea id="q6" maxlength="4000" placeholder="Say it in your own voice…"></textarea>
+          <label>3. Tell a friend.<span class="hint">Optional, but we would love to read it. Think of something you love: a shop, an app, a place to eat. Tell a friend in Abuja why they should try it. Write it the way you would say it.</span></label>
+          <textarea id="q6" maxlength="4000" placeholder="You have to try…"></textarea>
         </div>
         <div class="field">
-          <label>4. Tell us about a time you figured something out on your own. <span class="hint">Optional but recommended. What happened, and what did you do?</span></label>
-          <textarea id="q3" maxlength="5000" oninput="cc(this,'cc3')" placeholder="A short, real story…"></textarea>
+          <label>4. You worked it out yourself.<span class="hint">Optional, but we would love to read it. Tell us about a time nobody showed you how, and you found a way.</span></label>
+          <textarea id="q3" maxlength="5000" oninput="cc(this,'cc3')" placeholder="Nobody told me how to…"></textarea>
           <div class="count" id="cc3">0 / 5000</div>
         </div>
         <div class="field">
-          <label>5. What's the last new tool you taught yourself? <span class="req">*</span><span class="hint">Anything counts — software, an app, a system at work, something for a side project. Tell us what it was, why you picked it up, and how you went about learning it. We're not after a long list; we want to see how you learn something new, because you'll be doing plenty of that here.</span></label>
-          <textarea id="q8" maxlength="4000" placeholder="What it was, why, and how you got to grips with it…"></textarea>
+          <label>5. Something new you learned. <span class="req">*</span><span class="hint">What is the last app, tool or skill you taught yourself? Why did you want it, and how did you learn it?</span></label>
+          <textarea id="q8" maxlength="4000" placeholder="I taught myself…"></textarea>
         </div>
         <div class="err-msg" id="e4"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(4)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" onclick="next(4)">Continue →</button></div>
@@ -382,12 +393,12 @@ body.preview .card{border-color:var(--border2)}
     <!-- STEP 5 — Voice pitch -->
     <div class="step" data-step="5">
       <div class="card">
-        <h3>Your voice pitch <span class="req">*</span></h3>
-        <p class="sub">Last step — and the easy one. 🎧 It's audio only, so <b>no camera and nobody sees you</b>. Take as many attempts as you like; only the take you keep gets sent.</p>
+        <h3>Your voice <span class="req">*</span></h3>
+        <p class="sub">This is the last step. It's sound only, so <b>nobody sees you</b>. Try as many times as you like. We only get the one you keep. The recording is not saved if you leave this page, so do this when you're ready to send.</p>
         <div class="rec">
           <div class="rec-prompt"><span class="rp-step">First</span>say your <b>full name</b> and <b>today's date</b> — <span id="todayDate"></span>.</div>
           <div class="rec-prompt rp-live"><span class="rp-step">Then</span><span id="voicePromptText">…</span></div>
-          <div class="rec-note">Aim for <b>60–90 seconds</b>, and once you've covered that, feel free to <b>talk about anything else you like</b>. 😊 There's no script and no wrong answer — we just want to hear you in your own voice, so relax and be yourself. <b>This counts for a large part of your result:</b> a person listens for your ideas and how simply you explain them.</div>
+          <div class="rec-note">Talk for <b>about a minute</b>, the way you talk to a friend. When you finish, you can add anything else you like. 😊 <b>This is a big part of your result.</b> A person listens for your ideas, and for how simply you explain them.</div>
           <div class="dial" id="dial">🎙️</div>
           <div class="timer" id="timer">0:00</div>
           <div class="rec-hint" id="recHint">Up to 100 seconds · required · your mic stays on this page only</div>
@@ -407,7 +418,7 @@ body.preview .card{border-color:var(--border2)}
     <div class="step" data-step="6">
       <div class="card">
         <h3>Review &amp; submit</h3>
-        <p class="sub">One last look. When you're happy, send it in.</p>
+        <p class="sub">Read it once more. Not sure yet? Sleep on it. Send it when you're happy.</p>
         <div id="reviewBox" data-clarity-mask="True"></div>
         <div class="err-msg" id="e6"></div>
         <div class="nav-row"><button class="btn btn-o" type="button" onclick="back(6)">← Back</button><span class="spacer"></span><button class="btn btn-g" type="button" id="submitBtn" onclick="submitApp()">Submit application</button></div>
@@ -424,6 +435,11 @@ body.preview .card{border-color:var(--border2)}
       </div>
     </div>
 
+    <div class="savebar" id="saveBar" hidden>
+      <div id="saveMsg" role="status">✓ Your answers are saved on this device.</div>
+      <div class="savebtns"><button type="button" class="btn btn-o btn-sm" onclick="comeBack()">Save and come back later</button><button type="button" class="wipe" onclick="wipeDraft()">Delete my answers from this device</button></div>
+    </div>
+
   </form>
 
   <div class="foot">CPC Direct · Abuja, Nigeria<br>Your recording and answers are used only for this hiring process. <span class="tlink" onclick="openTerms(event)">Terms of this process</span> &nbsp;·&nbsp; <a href="/">Back to cpc-direct.com</a></div>
@@ -434,7 +450,7 @@ body.preview .card{border-color:var(--border2)}
 <div class="tv" id="termsOverlay" onclick="closeTerms()"></div>
 <div class="tp" id="termsPanel" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
   <div class="tp-hdr">
-    <h3 id="termsTitle">Terms of this application process<span class="when">CPC Direct Ventures Ltd · Abuja, Nigeria · December 2026</span></h3>
+    <h3 id="termsTitle">Terms of this application process<span class="when">CPC Direct Ventures Ltd · Abuja, Nigeria · January 2027</span></h3>
     <button class="tp-x" type="button" onclick="closeTerms()" aria-label="Close">×</button>
   </div>
   <div class="tp-body">
@@ -451,7 +467,7 @@ body.preview .card{border-color:var(--border2)}
       <li><strong>Required:</strong> your name, one contact detail (email or phone), and whether MTN FibreX reaches the area where you live. That last answer is not given to the automated review.</li>
       <li><strong>Optional:</strong> your age range, location, accounting or finance background, and any links you choose to share. Your age range is not given to the automated review.</li>
       <li><strong>Your answers</strong> to the written questions, including the conversational ones — all of which you may skip.</li>
-      <li><strong>While you are applying,</strong> what you type is kept in this browser tab so that a reload doesn't lose it. It is removed when you submit or close the tab.</li>
+      <li><strong>While you are applying,</strong> what you type is saved in this browser, on this device, so you can take your time and come back. We can't see it until you submit. It is removed when you submit, when you press “Delete my answers from this device”, or the next time you open this page after 30 days. On a shared computer, please delete it before you leave.</li>
       <li><strong>A voice recording</strong> you make in your browser. It is audio only; no video or image of you is captured, and your camera is never accessed.</li>
       <li><strong>How this page is used.</strong> We use a session-analytics tool (Microsoft Clarity) that records page activity — clicks, scrolling, how long you spend on each step, and whether text was typed or pasted. It helps us improve the page and satisfy ourselves that an application was genuinely completed by the person applying. <strong>What you write is masked and is not captured in those recordings</strong> — we read your answers from the application you submit, not from a replay. It runs only on our own pages: we do not follow you to other websites, and we never sell or share this for advertising.</li>
     </ul>
@@ -498,6 +514,7 @@ function showStep(n){
   STEP=n; if(n>MAXVISITED)MAXVISITED=n;
   // progress: steps 0..6 map to dots; 7 (done) keeps all lit
   CUR=n; if(booted) saveDraft();
+  document.getElementById('saveBar').hidden = n<1 || n>6;
   var pi = n>=7 ? 7 : n;
   document.querySelectorAll('#prog .pstep').forEach(function(st){
     var s=+st.dataset.s;
@@ -539,16 +556,16 @@ function next(from){
     if(v('q2').length<40){ e.textContent='Please answer question 4. A few sentences are enough.'; return; }
   }
   if(from===4){
-    if(v('q4').length<40){ e.textContent='Please have a go at the first one — rough thinking is genuinely fine.'; return; }
-    if(v('q5').length<40){ e.textContent='Please answer the month-four question — a few sentences is plenty.'; return; }
-    if(v('q8').length<25){ e.textContent='Please tell us about the last tool you taught yourself — a short honest answer is fine.'; return; }
+    if(v('q4').length<40){ e.textContent='Please try question 1. Rough thinking is fine.'; return; }
+    if(v('q5').length<40){ e.textContent='Please answer question 2. A few sentences are enough.'; return; }
+    if(v('q8').length<25){ e.textContent='Please answer question 5. A short, honest answer is fine.'; return; }
     if(!VOICE_PROMPT) buildVoicePrompt();   // drawn from their own answers, revealed only now
     showToday();
   }
   if(from===5){
     // the voice pitch is required
     if(!audioB64){
-      e.textContent='Please record your voice pitch to continue 🎙️ — it takes about a minute, you can talk about anything you like, and you can re-record as many times as you want.';
+      e.textContent='Please record your voice to continue 🎙️. About a minute is enough, and you can try again as many times as you want.';
       return;
     }
     buildReview();
@@ -560,7 +577,7 @@ function back(from){ showStep(from-1); }
 /* ---------- Authenticity: randomised voice prompt + light signals ----------
    The spoken prompt is drawn from what THIS candidate just wrote and is only
    revealed at the recording step, so a stand-in (or a clip prepared in advance)
-   can't anticipate it. We also note how long the form took and whether text was
+   can't anticipate it. We also note the time from start to finish and whether text was
    pasted — a signal for the founder, never a verdict. Both are disclosed in the
    terms. */
 var VOICE_PROMPT='', startedAt=0, pasted={};
@@ -573,18 +590,18 @@ document.addEventListener('paste', function(e){
 function buildVoicePrompt(){
   var pool=[];
   function add(cond,txt){ if(cond) pool.push(txt); }
-  add(v('x3'),      'you told us about something you’re proud of that wouldn’t show up on a CV. Tell us that story out loud — what happened, and why it stayed with you.');
-  add(v('x_recent'),'you described what you’ve been doing this past year. Talk us through it in your own words — what you enjoyed, and what frustrated you.');
-  add(v('x_excite'),'you told us what excites you beyond money. Say more about that out loud.');
-  add(v('x_news'),  'you mentioned a Nigerian news story that caught your attention. Talk us through why it stuck with you.');
-  add(v('q5'),      'you wrote what you’d get on with in month four while we’re unreachable. Say it out loud — as if you were leaving us a voicemail update.');
-  add(v('q4'),      'explain out loud how you’d get this business making money — as if you were explaining it to a friend who isn’t in business.');
-  add(v('q6'),      'you wrote about something you love. Say that same thing out loud, the way you’d actually say it to a friend.');
-  add(v('q8'),      'you told us about the last new tool you taught yourself. Talk us through that out loud — what it was, and how you got to grips with it.');
+  add(v('x3'),      'you told us about something you’re proud of. Tell us that story out loud. What happened, and why does it matter to you?');
+  add(v('x_recent'),'you told us about your past year. Talk us through it. What did you enjoy, and what annoyed you?');
+  add(v('x_excite'),'you told us what makes you happy apart from money. Tell us more.');
+  add(v('x_news'),  'you told us about a news story. Tell us why it stayed with you.');
+  add(v('q5'),      'you told us what you would do in month four while we’re away. Say it as if you were leaving us a voice note.');
+  add(v('q4'),      'tell us how you would help this business make money, as if you were talking to a friend who isn’t in business.');
+  add(v('q6'),      'you wrote about something you love. Now say it out loud, the way you’d tell a friend.');
+  add(v('q8'),      'you told us about something you taught yourself. Tell us what it was and how you learned it.');
   add(v('s1'),      'you explained CPC Direct to a woman in Wuse Market. Now explain it out loud to a ten-year-old. No big words.');
   add(v('s2'),      'you pictured one week in somebody’s life with our apps. Tell us that story out loud, as if that person were your neighbour.');
   add(v('s3'),      'you told us what you would remove, join together or rename. Say it out loud, and persuade us.');
-  if(!pool.length) pool.push('introduce yourself and tell us why you’re the right person to run CPC Direct and take it to a profit.');
+  if(!pool.length) pool.push('introduce yourself and tell us why you’re the right person for this job.');
   VOICE_PROMPT = pool[Math.floor(Math.random()*pool.length)];
   var el=document.getElementById('voicePromptText'); if(el) el.textContent=VOICE_PROMPT;
 }
@@ -621,22 +638,38 @@ function checkNews(){
   f.hidden = !NEWS_RE.test(el.value||'');
 }
 
-/* ---------- Keep what is typed while the tab is open ----------
-   A phone often reloads this page after the candidate visits our other sites.
-   Kept in this tab only (sessionStorage), so a shared computer forgets it when
-   the tab closes; cleared on submit. The recording is not kept. */
-var KEEP='gm_draft', CUR=0;
+/* ---------- Keep what is typed, so people can think and come back ----------
+   Saved in this browser on this device (localStorage) for up to 30 days, and
+   sent nowhere until they submit. Cleared on submit, or with the delete button
+   on a shared computer. The recording is not kept. */
+var KEEP='gm_draft', KEEP_DAYS=30, CUR=0, SAVED_AT=0, SAVE_OK=false, SUBMITTED=false;
 function draftFields(){ return document.querySelectorAll('#gmForm input[id], #gmForm textarea[id], #gmForm select[id]'); }
 function saveDraft(){
   if(PREVIEW || SUBMITTED) return;
-  var d={f:{},step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT};
+  var d={f:{},saved:Date.now(),step:CUR,at:startedAt,pasted:pasted,voice:VOICE_PROMPT};
   draftFields().forEach(function(el){ d.f[el.id] = el.type==='checkbox' ? el.checked : el.value; });
-  try{ sessionStorage.setItem(KEEP,JSON.stringify(d)); }catch(_){}
+  try{ localStorage.setItem(KEEP,JSON.stringify(d)); SAVE_OK=true; SAVED_AT=d.saved; }catch(_){ SAVE_OK=false; }
+  saveNote(SAVE_OK ? '✓ Your answers are saved on this device.' : 'This browser can’t save your answers. Please copy them somewhere safe before you leave this page.');
 }
-function clearDraft(){ try{ sessionStorage.removeItem(KEEP); }catch(_){} }
+function saveNote(t){ var m=document.getElementById('saveMsg'); if(m.textContent!==t) m.textContent=t; }
+function readDraft(){
+  var d=null; try{ d=JSON.parse(localStorage.getItem(KEEP)||'null'); }catch(_){}
+  if(d && Date.now()-(d.saved||0) > KEEP_DAYS*86400000){ clearDraft(); d=null; }
+  return d;
+}
+function comeBack(){
+  saveDraft();
+  if(SAVE_OK) saveNote('✓ Saved. You can close this page now. Open the same link on this same device and browser when you’re ready, before 31 January 2027.'+(audioB64?' You will need to record your voice again.':''));
+}
+function wipeDraft(){
+  if(!window.confirm('Delete everything you have typed here? You can’t get it back.')) return;
+  SUBMITTED=true; clearDraft(); location.reload();   // SUBMITTED stops a last save on the way out
+}
+function clearDraft(){ try{ localStorage.removeItem(KEEP); }catch(_){} }
 function restoreDraft(){
-  var d=null; try{ d=JSON.parse(sessionStorage.getItem(KEEP)||'null'); }catch(_){}
+  var d=readDraft();
   if(!d || !d.f) return false;
+  SAVED_AT=d.saved||0;
   draftFields().forEach(function(el){ if(!(el.id in d.f)) return; if(el.type==='checkbox') el.checked=!!d.f[el.id]; else el.value=d.f[el.id]||''; });
   startedAt=d.at||0; pasted=d.pasted||{}; VOICE_PROMPT=d.voice||'';
   [['s1','cc1'],['q2','cc2'],['q3','cc3']].forEach(function(p){ cc(document.getElementById(p[0]),p[1]); });
@@ -650,6 +683,24 @@ function restoreDraft(){
 }
 document.getElementById('gmForm').addEventListener('input',saveDraft);
 document.getElementById('gmForm').addEventListener('change',saveDraft);
+/* Left open in two tabs? When someone returns to an older one, show the newer answers. */
+function catchUp(){
+  if(PREVIEW || SUBMITTED || document.hidden || audioB64 || (mediaRec && mediaRec.state==='recording')) return;
+  var d=readDraft(); if(d && (d.saved||0)>SAVED_AT) restoreDraft();
+}
+document.addEventListener('visibilitychange',catchUp);
+window.addEventListener('focus',catchUp);
+
+/* The list of main questions is copied from the form itself, so the two always match. */
+function listQuestions(){
+  var ol=document.getElementById('askItems');
+  ['s1','s2','s3','q2','q4','q5','q6','q3','q8'].forEach(function(id){
+    var l=document.getElementById(id).closest('.field').querySelector('label'), li=document.createElement('li'), b=document.createElement('b');
+    b.textContent=l.firstChild.textContent.replace(/^\d+\.\s*/,'').trim(); li.appendChild(b);
+    li.appendChild(document.createTextNode(l.querySelector('.hint').textContent)); ol.appendChild(li);
+  });
+}
+listQuestions();
 
 /* ---------- Recording ---------- */
 function fmt(s){ var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
@@ -662,7 +713,7 @@ async function toggleRec(){
   var st=document.getElementById('recStatus');
   if(mediaRec && mediaRec.state==='recording'){ stopRec(); return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
-    st.className='rec-status err'; st.textContent='Your browser can’t record here. Please try Chrome or Safari on another device — or continue without a recording.'; return;
+    st.className='rec-status err'; st.textContent='This browser can’t record. Please copy your answers first, then open this page in Chrome or Safari and paste them in.'; return;
   }
   try{
     stream = await navigator.mediaDevices.getUserMedia({audio:true});
@@ -750,12 +801,12 @@ function buildReview(){
   html+=rblock('Picture it', v('s2'), 3);
   html+=rblock('Cut it', v('s3'), 3);
   html+=rblock('Your first 90 days', v('q2'), 3);
-  html+=rblock('Running the business · Covering our costs', v('q4'), 4);
-  html+=rblock('Running the business · Month four, on your own', v('q5'), 4);
-  html+=rblock('Running the business · Telling a friend', v('q6'), 4);
-  html+=rblock('Running the business · Figured it out', v('q3'), 4);
-  html+=rblock('Running the business · Learning something new', v('q8'), 4);
-  html+='<div class="review-block"><span class="edit" onclick="showStep(5)">edit</span><h4>Voice pitch</h4><p>'+(audioB64?('Recorded ('+fmt(seconds)+') ✓'):'<span class="empty">— no recording —</span>')+(VOICE_PROMPT?('<br><span class="empty">You were asked to: '+esc(VOICE_PROMPT)+'</span>'):'')+'</p></div>';
+  html+=rblock('Running the business · Do the sums', v('q4'), 4);
+  html+=rblock('Running the business · You are in charge', v('q5'), 4);
+  html+=rblock('Running the business · Tell a friend', v('q6'), 4);
+  html+=rblock('Running the business · You worked it out yourself', v('q3'), 4);
+  html+=rblock('Running the business · Something new you learned', v('q8'), 4);
+  html+='<div class="review-block"><span class="edit" onclick="showStep(5)">edit</span><h4>Your voice</h4><p>'+(audioB64?('Recorded ('+fmt(seconds)+') ✓'):'<span class="empty">— no recording —</span>')+(VOICE_PROMPT?('<br><span class="empty">You were asked to: '+esc(VOICE_PROMPT)+'</span>'):'')+'</p></div>';
   document.getElementById('reviewBox').innerHTML=html;
 }
 
@@ -795,13 +846,10 @@ function previewAll(){
   document.querySelectorAll('.step').forEach(function(s){ s.classList.add('on'); });
 }
 
-/* Closing the tab throws away a part-finished application, so warn first. */
-var SUBMITTED=false;
+/* Typed answers are saved, so leaving is fine. Warn only if a recording would be lost, or this browser can't save. */
 window.addEventListener('beforeunload', function(e){
   if(SUBMITTED || PREVIEW) return;
-  var fields=['name','contact','s1','s2','s3','q2','q3','q4','q5','q6','q8','x1','x_recent','x_excite','x_forward','x3','x_news'];
-  var hasWork = audioB64 || fields.some(function(id){ return v(id).length > 0; });
-  if(!hasWork) return;
+  if(!audioB64 && (SAVE_OK || !['name','s1','s2','s3','q2','q4','q5'].some(function(id){ return v(id); }))) return;
   e.preventDefault(); e.returnValue='';
 });
 

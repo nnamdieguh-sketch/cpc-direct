@@ -34,7 +34,7 @@ SHORT IS NOT A FAULT: a clear two-line answer beats a polished page. Pidgin, pla
 - Learning: a specific tool they really taught themselves, and how. Specific and modest beats a list of names. Mark down any sign of someone who thinks they know it all. (Q8)
 - Drive: curiosity and working things out without instructions. (Q3)
 
-Then judge AUTHENTICITY: whether this reads like the candidate's own work. You are given light signals: how long they spent and which fields were pasted rather than typed. Weigh them sensibly: pasting one link or their own draft means nothing, and a slow, thoughtful applicant is a good sign. Real concerns look like generic essay-speak that never touches THIS business, answers that contradict each other, or several long answers pasted in within a very short time. Say plainly if nothing concerns you; most applicants are honest.
+Then judge AUTHENTICITY: whether this reads like the candidate's own work. We ASK candidates to take a full day or more, to think away from the form, and to come back. So a long time is normal, and so is pasting in notes they wrote elsewhere: neither is a concern by itself, and neither is finishing quickly. Real concerns are in the words: generic essay-speak that never touches THIS business, or answers that contradict each other. Say plainly if nothing concerns you; most applicants are honest.
 
 Finally write two sharp, simple questions the founder should ask this person live. At least one must ask them to make something simpler on the spot.
 
@@ -93,7 +93,7 @@ Q8 — The last new tool they taught themselves, and how they went about learnin
 ${app.q8 || '—'}
 
 COMPLETION SIGNALS (context for AUTHENTICITY only — never score these):
-Time spent on the form: ${app.minutes === null ? 'unknown' : app.minutes + ' minutes'}
+Time from starting to sending, including breaks: ${howLong(app.minutes)}
 Fields pasted into rather than typed: ${app.pastedList || 'none detected'}`;
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
@@ -123,6 +123,14 @@ function scoreOf(txt, label) {
 // person marks. Someone must be simple, and at least sound on money and on
 // finishing things, before the suggestion is ADVANCE.
 const WEIGHTS = { Simplicity: 4, Vision: 3, Commercial: 1.5, Ownership: 1.5, Strategy: 1, Learning: 0.5, Drive: 0.5 };
+// People are asked to take a day or more, so show days and hours, not minutes.
+function howLong(m) {
+  if (m === null) return 'unknown';
+  if (m < 90) return m + ' minutes';
+  if (m < 48 * 60) return Math.round(m / 60) + ' hours';
+  return Math.round(m / 1440) + ' days';
+}
+
 function grade(txt) {
   if (!txt) return null;
   const s = {
@@ -182,9 +190,6 @@ module.exports = async (req, res) => {
   app.minutes = (typeof sig.minutes === 'number' && isFinite(sig.minutes)) ? Math.max(0, Math.round(sig.minutes)) : null;
   const pastedArr = Array.isArray(sig.pasted) ? sig.pasted.filter((x) => typeof x === 'string').slice(0, 30) : [];
   app.pastedList = pastedArr.length ? pastedArr.join(', ') : '';
-  // Hard flag: several long answers pasted in, in implausibly little time.
-  const taskPasted = pastedArr.filter((f) => /^(s[1-3]|q[2-8])$/.test(f)).length;
-  app.rushFlag = (app.minutes !== null && app.minutes < 8 && taskPasted >= 3);
 
   if (!app.name || !app.contact || !app.s1 || !app.q2) { res.status(400).json({ ok: false, error: 'Some answers are missing. If this page has been open for a while, please refresh it and check every question.' }); return; }
 
@@ -194,7 +199,6 @@ module.exports = async (req, res) => {
 
   const raw = await review(app);
   const g = grade(raw);
-  if (g && app.rushFlag && g.verdict === 'ADVANCE') { g.verdict = 'MAYBE'; g.downgraded = true; }
   const tag = g ? ' — ' + g.verdict : '';
 
   let reviewBlock;
@@ -204,8 +208,7 @@ module.exports = async (req, res) => {
       + `Written answers: ${g.written}/60 (simplicity counts most, then vision)\n`
       + `Voice: ___/40 — you mark this after listening: their ideas /15, simple and easy to follow /15, confidence /10\n`
       + `Scores: ${Object.keys(g.scores).map((k) => `${k} ${g.scores[k]}/10`).join(' · ')}\n\n`
-      + `${raw}\n\n`
-      + (g.downgraded ? `[Held back from ADVANCE: several long answers were pasted in within a very short time. Scores were strong — worth a look, but verify it is their own work.]\n\n` : '');
+      + `${raw}\n\n`;
   } else if (raw) {
     reviewBlock = `— AUTOMATED FIRST-PASS REVIEW —\n${raw}\n\n(Verdict not computed — scores couldn't be read; judge the notes above.)\n\n`;
   } else {
@@ -226,7 +229,7 @@ module.exports = async (req, res) => {
     + `— A LITTLE ABOUT THEM —\nWhat draws them to the role:\n${app.x1 || '—'}\n\nThis past year (study/work + likes/dislikes):\n${app.x_recent || '—'}\n\nExcites them beyond money:\n${app.x_excite || '—'}\n\nLooking forward to:\n${app.x_forward || '—'}\n\nProud of (not on a CV):\n${app.x3 || '—'}\n\nLatest Nigerian news that caught their eye:\n${app.x_news || '—'}\n\nTheir take on it:\n${app.x_news_take || '—'}\n\n`
     + `— MAKE IT SIMPLE —\nExplaining CPC Direct to a woman in Wuse Market:\n${app.s1}\n\nOne week in one Nigerian's life, with our apps:\n${app.s2 || '—'}\n\nWhat they would remove, join or rename:\n${app.s3 || '—'}\n\nFirst 90 days:\n${app.q2}\n\n`
     + `— RUNNING THE BUSINESS —\nCovering our costs (one sale covers them, profit starts with the second):\n${app.q4 || '—'}\n\nMonth four, founder unreachable:\n${app.q5 || '—'}\n\nTelling a friend about something they love:\n${app.q6 || '—'}\n\nA time they figured something out:\n${app.q3 || '—'}\n\nLast tool they taught themselves:\n${app.q8 || '—'}\n\n`
-    + `— HOW IT WAS COMPLETED —\nTime on the form: ${app.minutes === null ? 'unknown' : app.minutes + ' minutes'}\nPasted rather than typed: ${app.pastedList || 'none detected'}\n\n`
+    + `— HOW IT WAS COMPLETED —\nFrom starting to sending, including breaks: ${howLong(app.minutes)}\nPasted rather than typed: ${app.pastedList || 'none detected'}\n\n`
     + (attachments.length
         ? `A voice pitch is attached to this email.\nThey were asked to say their full name and today's date, then: ${app.voicePrompt || '(prompt not recorded)'}`
         : (audioTooBig
